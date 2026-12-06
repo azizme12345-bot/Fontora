@@ -39,79 +39,90 @@ export function FontCard({
     <a
       href={detailUrl}
       onClick={handleCardClick}
-      className="group bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200/90 dark:border-neutral-800 shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden cursor-pointer hover:border-indigo-200 dark:hover:border-indigo-500/50 block text-left"
+      className="group bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:shadow-indigo-950/5 dark:hover:shadow-black/50 hover:-translate-y-1 transition-all duration-200 flex flex-col overflow-hidden cursor-pointer hover:border-indigo-300/90 dark:hover:border-indigo-500/60 text-left"
     >
-      {/* Card Header */}
-      <div className="p-4 pb-2.5 flex items-start justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/80">
-        <div>
-          <div className="flex items-center gap-1.5 mb-1">
-            <span className="px-2 py-0.5 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800/50 text-[11px] font-semibold rounded-full border border-indigo-100/80">
+      {/* Compact Card Header */}
+      <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-start justify-between gap-2.5 border-b border-neutral-100 dark:border-neutral-800/90 bg-neutral-50/70 dark:bg-neutral-900/90">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium leading-tight">
+            <span className="text-indigo-700 dark:text-indigo-300 font-semibold">
               {font.language}
             </span>
-            <span className="px-2 py-0.5 bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700 text-[11px] font-medium rounded-full border border-neutral-200/60">
+            <span className="text-neutral-300 dark:text-neutral-600" aria-hidden="true">·</span>
+            <span className="text-neutral-600 dark:text-neutral-400 truncate max-w-[120px] sm:max-w-none">
               {font.category}
             </span>
-          </div>
-          <h3 className="font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors text-base">
-            <span className="hover:underline font-bold">
-              {font.name}
+            <span className="text-neutral-300 dark:text-neutral-600" aria-hidden="true">·</span>
+            <span className="text-neutral-500 dark:text-neutral-400 font-mono text-[10px]">
+              {font.fontFormat}
             </span>
+          </div>
+          <h3 className="font-bold text-neutral-900 dark:text-neutral-50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors text-sm sm:text-base truncate">
+            {font.name}
           </h3>
         </div>
 
         <button
           type="button"
           onClick={(e) => onToggleFavorite(font.id, e)}
-          className={`p-2 rounded-xl transition-all cursor-pointer ${
+          className={`p-1.5 sm:p-2 rounded-lg sm:rounded-xl transition-all duration-200 cursor-pointer shrink-0 ${
             isFavorite
-              ? 'bg-rose-50 text-rose-500 scale-105 dark:bg-rose-950/60 dark:text-rose-400'
-              : 'bg-white text-neutral-400 hover:text-rose-500 hover:bg-rose-50 border border-neutral-200 dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/50'
+              ? 'bg-rose-50 text-rose-600 border border-rose-200/80 dark:bg-rose-950/70 dark:text-rose-400 dark:border-rose-800/70'
+              : 'bg-white text-neutral-400 hover:text-rose-500 hover:bg-rose-50 border border-neutral-200/90 dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-400 dark:hover:text-rose-400 dark:hover:bg-rose-950/60'
           }`}
           title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          aria-label={isFavorite ? `Remove ${font.name} from favorites` : `Save ${font.name} to favorites`}
         >
-          <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500' : ''}`} />
+          <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`} />
         </button>
       </div>
 
-      {/* Font Live Preview Box */}
-      <div className="px-5 pt-6 pb-8 bg-white dark:bg-neutral-950 flex-1 flex flex-col justify-center min-h-[140px] relative border-b border-neutral-100 dark:border-neutral-800">
+      {/* Font Live Preview Box (Non-overlapping layout sized for 5-word previews) */}
+      <div className="px-4 py-3.5 sm:px-5 sm:py-4 bg-white dark:bg-neutral-950/90 flex-1 flex flex-col justify-between gap-2 min-h-[116px] sm:min-h-[128px] border-b border-neutral-100 dark:border-neutral-800/90">
         <div
-          className={`text-xl sm:text-2xl text-neutral-800 dark:text-neutral-100 transition-all leading-[2.2] ${
-            isRTL ? 'text-right' : 'text-left'
+          className={`w-full my-auto py-1 text-[17px] sm:text-xl text-neutral-800 dark:text-neutral-100 transition-colors break-words ${
+            isRTL ? 'text-right leading-[2.3]' : 'text-left leading-[2.1]'
           }`}
           dir={isRTL ? 'rtl' : 'ltr'}
           style={{ fontFamily: font.cssFontFamily }}
         >
           {font.previewText}
         </div>
-        <div className="absolute bottom-2 right-3 text-[10px] text-neutral-400 dark:text-neutral-500 font-mono">
-          {font.fontFormat} • {font.fileSize}
+
+        <div className="flex items-center justify-between gap-2 pt-0.5 text-[10px] text-neutral-400 dark:text-neutral-500 font-mono tabular-nums">
+          <span className="truncate">{font.designer}</span>
+          <span className="shrink-0">
+            {font.fileSize} · {font.weights.length} {font.weights.length === 1 ? 'style' : 'styles'}
+          </span>
         </div>
       </div>
 
-      {/* Card Footer */}
-      <div className="p-3.5 bg-white dark:bg-neutral-900 flex items-center justify-between gap-3" onClick={(e) => e.stopPropagation()}>
+      {/* Compact Mobile-Friendly Card Footer */}
+      <div
+        className="px-3.5 py-2.5 sm:px-4 sm:py-3 bg-white dark:bg-neutral-900 flex items-center justify-between gap-2"
+        onClick={(e) => e.stopPropagation()}
+      >
         <span
           onClick={handleCardClick}
-          className="flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-600 dark:text-neutral-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors cursor-pointer py-1 whitespace-nowrap"
         >
-          <span>Preview & Details</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span>Preview</span>
+          <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
         </span>
 
         <button
           type="button"
           onClick={handleDownloadClick}
-          className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-xs font-semibold transition-all duration-200 shadow-2xs cursor-pointer whitespace-nowrap shrink-0 ${
             downloaded
               ? 'bg-emerald-600 text-white'
-              : 'bg-neutral-900 hover:bg-indigo-600 text-white dark:bg-neutral-800 dark:hover:bg-indigo-600 dark:text-neutral-100'
+              : 'bg-neutral-900 hover:bg-indigo-600 text-white dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:text-white'
           }`}
         >
           {downloaded ? (
             <>
               <Check className="w-3.5 h-3.5" />
-              <span>Downloaded!</span>
+              <span>Downloaded</span>
             </>
           ) : (
             <>

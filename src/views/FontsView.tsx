@@ -97,16 +97,16 @@ export function FontsView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Page Title */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-6">
         <div>
-          <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             {popularOnly ? 'Featured Collection' : 'Font Directory'}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 mt-1">
+          <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white mt-1 tracking-tight">
             {currentTitle}
           </h1>
-          <p className="text-neutral-600 text-sm mt-1">
+          <p className="text-neutral-600 dark:text-neutral-300 text-sm mt-1">
             {currentSubtitle}
           </p>
           {pageDetail && (
@@ -115,14 +115,14 @@ export function FontsView({
         </div>
 
         {/* Sort dropdown */}
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-neutral-500 flex items-center gap-1.5">
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
             <ArrowUpDown className="w-3.5 h-3.5" /> Sort by:
           </span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-white border border-neutral-300 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+            className="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-xl px-3 py-2 text-xs font-semibold text-neutral-800 dark:text-neutral-100 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
           >
             <option value="popularity">Most Popular</option>
             <option value="name">Alphabetical (A-Z)</option>
@@ -131,21 +131,23 @@ export function FontsView({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white p-6 rounded-3xl border border-neutral-200/90 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-neutral-900 p-6 rounded-3xl border border-neutral-200/90 dark:border-neutral-800 shadow-sm space-y-6">
         {/* Search Input */}
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral-400 dark:text-neutral-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search fonts by name, style, or keywords (e.g., Nastaleeq, Amiri, Sans)..."
-            className="w-full bg-neutral-50 border border-neutral-200 rounded-2xl pl-12 pr-10 py-3.5 text-neutral-900 placeholder:text-neutral-400 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+            className="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl pl-12 pr-10 py-3.5 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-neutral-600 rounded-full"
+              className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 rounded-full cursor-pointer"
+              aria-label="Clear search"
             >
               <X className="w-4 h-4" />
             </button>
@@ -155,16 +157,17 @@ export function FontsView({
         {/* Language Tabs */}
         {!popularOnly && (
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
+            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block">
               Filter by Language:
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => handleLanguageChange('All')}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer tabular-nums ${
                   selectedLanguage === 'All'
-                    ? 'bg-neutral-900 text-white shadow-sm'
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                    ? 'bg-neutral-900 text-white shadow-sm dark:bg-indigo-600 dark:text-white'
+                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
                 }`}
               >
                 All Languages ({fonts.length})
@@ -174,11 +177,12 @@ export function FontsView({
                 return (
                   <button
                     key={lang}
+                    type="button"
                     onClick={() => handleLanguageChange(lang)}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer tabular-nums ${
                       selectedLanguage === lang
                         ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
+                        : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700'
                     }`}
                   >
                     {lang} ({count})
@@ -191,17 +195,18 @@ export function FontsView({
 
         {/* Category Chips (if language is selected) */}
         {categoriesForLang.length > 0 && (
-          <div className="space-y-2 pt-2 border-t border-neutral-100">
-            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block">
+          <div className="space-y-2 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block">
               {selectedLanguage} Categories:
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <button
+                type="button"
                 onClick={() => setSelectedCategory('All')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   selectedCategory === 'All'
-                    ? 'bg-neutral-800 text-white'
-                    : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
+                    ? 'bg-neutral-800 text-white dark:bg-indigo-600'
+                    : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-800/80 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-700'
                 }`}
               >
                 All {selectedLanguage}
@@ -209,11 +214,12 @@ export function FontsView({
               {categoriesForLang.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                     selectedCategory === cat
                       ? 'bg-indigo-600 text-white'
-                      : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100'
+                      : 'bg-neutral-50 text-neutral-600 border border-neutral-200 hover:bg-neutral-100 dark:bg-neutral-800/80 dark:text-neutral-300 dark:border-neutral-700 dark:hover:bg-neutral-700'
                   }`}
                 >
                   {cat}
@@ -225,20 +231,21 @@ export function FontsView({
       </div>
 
       {/* Active filters status */}
-      <div className="flex items-center justify-between text-xs text-neutral-500 font-medium px-2">
-        <span>
-          Showing <strong className="text-neutral-900">{filteredFonts.length}</strong> fonts
+      <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400 font-medium px-2">
+        <span className="tabular-nums">
+          Showing <strong className="text-neutral-900 dark:text-white">{filteredFonts.length}</strong> fonts
           {selectedLanguage !== 'All' && ` in ${selectedLanguage}`}
           {selectedCategory !== 'All' && ` (${selectedCategory})`}
         </span>
         {(selectedLanguage !== 'All' || selectedCategory !== 'All' || searchQuery) && (
           <button
+            type="button"
             onClick={() => {
               setSelectedLanguage('All');
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="text-indigo-600 hover:text-indigo-700 font-semibold"
+            className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-semibold cursor-pointer"
           >
             Clear all filters
           </button>
@@ -260,21 +267,22 @@ export function FontsView({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-3xl border border-neutral-200 p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-neutral-400">
+        <div className="bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-12 text-center space-y-4">
+          <div className="w-12 h-12 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center mx-auto text-neutral-400 dark:text-neutral-500">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-neutral-800">No fonts found</h3>
-          <p className="text-neutral-500 text-sm max-w-md mx-auto">
+          <h3 className="text-lg font-bold text-neutral-800 dark:text-neutral-100">No fonts found</h3>
+          <p className="text-neutral-500 dark:text-neutral-400 text-sm max-w-md mx-auto">
             We couldn't find any fonts matching your current search and filter criteria. Try clearing some filters.
           </p>
           <button
+            type="button"
             onClick={() => {
               setSelectedLanguage('All');
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-500 transition-colors"
+            className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-500 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Font } from '../data/fonts';
-import { Type, RotateCcw, Copy, Check, AlignLeft, AlignCenter, AlignRight, Bold, Download } from 'lucide-react';
+import { Type, RotateCcw, Copy, Check, AlignLeft, AlignCenter, AlignRight, Bold, Download, ArrowUpRight } from 'lucide-react';
 
 interface LivePreviewToolProps {
   fonts: Font[];
@@ -9,44 +9,64 @@ interface LivePreviewToolProps {
   onDownload?: (font: Font, e?: React.MouseEvent) => void;
 }
 
+function getDefaultSampleForLanguage(font: Font): string {
+  if (font.previewText) return font.previewText;
+  switch (font.language) {
+    case 'Urdu':
+      return 'خوشخطی فکر کا خوبصورت اظہار';
+    case 'Arabic':
+      return 'الخط العربي فن وجمال أصيل';
+    case 'Hindi':
+      return 'सत्यमेव जयते ज्ञान ही शक्ति';
+    case 'Roman Urdu':
+      return 'Apni zuban aur apna style';
+    default:
+      return 'Clean typography for modern interfaces';
+  }
+}
+
 export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownload }: LivePreviewToolProps) {
   const [activeFontId, setActiveFontId] = useState<string>(
     selectedFontId || fonts[0]?.id || 'jameel-noori-nastaleeq'
   );
   const currentFont = fonts.find((f) => f.id === activeFontId) || fonts[0];
+  const isRTL = currentFont.language === 'Urdu' || currentFont.language === 'Arabic';
 
-  const defaultSampleText =
-    currentFont.language === 'Urdu'
-      ? 'اپنا متن یہاں لکھیں اور اردو خوش خطی کا جادو دیکھیں'
-      : currentFont.language === 'Arabic'
-      ? 'اكتب النص الخاص بك هنا واستمتع بجمال الخط العربي'
-      : currentFont.language === 'Hindi'
-      ? 'यहाँ अपना पाठ लिखें और सुंदर देवनागरी फॉन्ट का आनंद लें'
-      : currentFont.language === 'Roman Urdu'
-      ? 'Yahan apna text likhein aur Fontora ka kamaal dekhein!'
-      : 'Type your custom typography preview here and experience perfection.';
-
-  const [customText, setCustomText] = useState(defaultSampleText);
+  const [customText, setCustomText] = useState(() => getDefaultSampleForLanguage(currentFont));
   const [fontSize, setFontSize] = useState(32);
   const [isBold, setIsBold] = useState(false);
-  const [letterSpacing, setLetterSpacing] = useState(0);
-  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>('center');
+  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>(() =>
+    isRTL ? 'right' : 'left'
+  );
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (selectedFontId && selectedFontId !== activeFontId) {
+      const nextFont = fonts.find((f) => f.id === selectedFontId);
+      if (nextFont) {
+        const nextRTL = nextFont.language === 'Urdu' || nextFont.language === 'Arabic';
+        setActiveFontId(nextFont.id);
+        setCustomText(getDefaultSampleForLanguage(nextFont));
+        setTextAlign(nextRTL ? 'right' : 'left');
+      }
+    }
+  }, [selectedFontId, fonts, activeFontId]);
 
   const handleFontChange = (fontId: string) => {
     setActiveFontId(fontId);
     const newF = fonts.find((f) => f.id === fontId);
     if (newF) {
-      setCustomText(newF.previewText);
+      const nextRTL = newF.language === 'Urdu' || newF.language === 'Arabic';
+      setCustomText(getDefaultSampleForLanguage(newF));
+      setTextAlign(nextRTL ? 'right' : 'left');
     }
   };
 
   const handleReset = () => {
-    setCustomText(currentFont.previewText);
+    setCustomText(getDefaultSampleForLanguage(currentFont));
     setFontSize(32);
     setIsBold(false);
-    setLetterSpacing(0);
-    setTextAlign('center');
+    setTextAlign(isRTL ? 'right' : 'left');
   };
 
   const handleCopyText = () => {
@@ -55,41 +75,38 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const isRTL = currentFont.language === 'Urdu' || currentFont.language === 'Arabic';
-
   return (
     <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200/90 dark:border-neutral-800 shadow-sm overflow-hidden my-4">
       {/* Compact Tool Header */}
-      <div className="bg-neutral-900 dark:bg-neutral-900 text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-800">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-indigo-600/90 flex items-center justify-center text-white shrink-0">
-            <Type className="w-3.5 h-3.5" />
+      <div className="bg-neutral-900 dark:bg-neutral-950 text-white px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-xs">
+            <Type className="w-4 h-4" />
           </div>
-          <div>
-            <h2 className="text-base font-bold text-white">Live Font Tester</h2>
-            <p className="text-neutral-400 text-xs">Preview typefaces with live custom text</p>
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold text-white truncate">Live Font Tester</h2>
+            <p className="text-neutral-400 text-[11px] sm:text-xs truncate">
+              Preview typefaces with live custom text
+            </p>
           </div>
         </div>
 
-        {/* Font Selector & Action */}
-        <div className="flex items-center gap-2.5">
-          <select
-            value={activeFontId}
-            onChange={(e) => handleFontChange(e.target.value)}
-            className="bg-neutral-800 text-white border border-neutral-700 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-hidden focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+        {/* Header Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onSelectFont(currentFont)}
+            className="flex items-center gap-1 px-2.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 rounded-lg text-xs font-medium border border-neutral-700 transition-colors cursor-pointer whitespace-nowrap"
           >
-            {fonts.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name} ({f.language})
-              </option>
-            ))}
-          </select>
+            <span>Details</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
 
           {onDownload && (
             <button
               type="button"
               onClick={(e) => onDownload(currentFont, e)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
               title={`Download ${currentFont.name}`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -99,115 +116,159 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
         </div>
       </div>
 
-      {/* Compact Controls Toolbar */}
-      <div className="bg-neutral-50 dark:bg-neutral-900/80 border-b border-neutral-200 dark:border-neutral-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-        {/* Size Slider */}
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-neutral-600 dark:text-neutral-300 text-[11px] uppercase tracking-wider">Size:</span>
-          <input
-            type="range"
-            min="18"
-            max="64"
-            value={fontSize}
-            onChange={(e) => setFontSize(Number(e.target.value))}
-            className="w-24 sm:w-32 accent-indigo-600 cursor-pointer h-1.5"
-          />
-          <span className="text-neutral-500 dark:text-neutral-400 font-mono text-[11px] w-8">{fontSize}px</span>
+      {/* Streamlined Responsive Toolbar */}
+      <div className="bg-neutral-50/90 dark:bg-neutral-900/90 border-b border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
+        {/* Font Selector & Size Slider */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
+          <select
+            aria-label="Select font typeface"
+            value={activeFontId}
+            onChange={(e) => handleFontChange(e.target.value)}
+            className="w-full sm:w-56 md:w-64 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-indigo-500 cursor-pointer truncate"
+          >
+            {fonts.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.name} ({f.language})
+              </option>
+            ))}
+          </select>
+
+          <div className="flex items-center gap-2 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-1.5">
+            <span className="font-semibold text-neutral-500 dark:text-neutral-400 text-[11px] uppercase tracking-wider shrink-0">
+              Size
+            </span>
+            <input
+              aria-label="Preview font size"
+              type="range"
+              min="18"
+              max="64"
+              value={fontSize}
+              onChange={(e) => setFontSize(Number(e.target.value))}
+              className="flex-1 sm:w-28 accent-indigo-600 cursor-pointer h-1.5"
+            />
+            <span className="text-neutral-700 dark:text-neutral-200 font-mono tabular-nums text-[11px] font-semibold w-9 text-right shrink-0">
+              {fontSize}px
+            </span>
+          </div>
         </div>
 
-        {/* Alignment */}
-        <div className="flex items-center gap-1 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-lg p-0.5">
-          <button
-            type="button"
-            onClick={() => setTextAlign('left')}
-            className={`p-1 rounded flex items-center justify-center transition-colors ${
-              textAlign === 'left' ? 'bg-indigo-600 text-white' : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
-            }`}
-            title="Align Left"
-          >
-            <AlignLeft className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setTextAlign('center')}
-            className={`p-1 rounded flex items-center justify-center transition-colors ${
-              textAlign === 'center' ? 'bg-indigo-600 text-white' : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
-            }`}
-            title="Align Center"
-          >
-            <AlignCenter className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setTextAlign('right')}
-            className={`p-1 rounded flex items-center justify-center transition-colors ${
-              textAlign === 'right' ? 'bg-indigo-600 text-white' : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
-            }`}
-            title="Align Right"
-          >
-            <AlignRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        {/* Alignment, Bold & Copy/Reset Actions */}
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+          <div className="flex items-center gap-1.5">
+            {/* Alignment */}
+            <div className="flex items-center gap-0.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-0.5">
+              <button
+                type="button"
+                onClick={() => setTextAlign('left')}
+                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  textAlign === 'left'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                }`}
+                title="Align Left"
+                aria-label="Align Left"
+              >
+                <AlignLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setTextAlign('center')}
+                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  textAlign === 'center'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                }`}
+                title="Align Center"
+                aria-label="Align Center"
+              >
+                <AlignCenter className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setTextAlign('right')}
+                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                  textAlign === 'right'
+                    ? 'bg-indigo-600 text-white'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                }`}
+                title="Align Right"
+                aria-label="Align Right"
+              >
+                <AlignRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
-        {/* Bold Toggle */}
-        <button
-          type="button"
-          onClick={() => setIsBold(!isBold)}
-          className={`px-2 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1 transition-colors ${
-            isBold
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700'
-          }`}
-        >
-          <Bold className="w-3 h-3" />
-          <span>Bold</span>
-        </button>
+            {/* Bold Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsBold(!isBold)}
+              className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                isBold
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+              }`}
+            >
+              <Bold className="w-3 h-3" />
+              <span>Bold</span>
+            </button>
+          </div>
 
-        {/* Quick Actions: Copy & Reset */}
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={handleCopyText}
-            className="px-2.5 py-1 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs"
-            title="Copy text"
-          >
-            {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="p-1.5 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700 rounded-lg transition-colors shadow-2xs"
-            title="Reset"
-          >
-            <RotateCcw className="w-3 h-3" />
-          </button>
+          {/* Copy & Reset */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleCopyText}
+              className="px-2.5 py-1.5 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+              title="Copy text"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-2.5 py-1.5 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+              title="Reset preview"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Reset</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Compact Input Box */}
-      <div className="p-3 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
-        <input
-          type="text"
+      {/* Language-Aware Editable Textarea (RTL for Urdu/Arabic, LTR for English/Hindi/Roman Urdu) */}
+      <div className="p-3 sm:p-4 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+        <textarea
+          rows={2}
           value={customText}
           onChange={(e) => setCustomText(e.target.value)}
-          placeholder="Type or paste custom text to preview..."
-          className="w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3 py-2 text-neutral-800 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-sm shadow-inner"
+          placeholder={
+            isRTL
+              ? 'اپنا متن یہاں لکھیں...'
+              : 'Type or paste custom text to preview...'
+          }
           dir={isRTL ? 'rtl' : 'ltr'}
+          className={`w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-neutral-800 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-sm resize-none shadow-inner ${
+            isRTL ? 'text-right leading-[2.0]' : 'text-left leading-relaxed'
+          }`}
         />
       </div>
 
-      {/* Compact Live Display Pane */}
-      <div className="p-6 bg-white dark:bg-neutral-950 min-h-[140px] flex items-center justify-center overflow-x-auto relative">
+      {/* Live Display Pane (Non-overlapping caption & full RTL clearance) */}
+      <div className="px-4 pt-6 pb-4 sm:px-6 sm:pt-7 sm:pb-5 bg-white dark:bg-neutral-950 min-h-[140px] flex flex-col justify-between gap-4">
         <div
-          className={`w-full text-neutral-900 dark:text-neutral-100 transition-all ${
-            textAlign === 'left' ? 'text-left' : textAlign === 'right' ? 'text-right' : 'text-center'
+          className={`w-full my-auto text-neutral-900 dark:text-neutral-100 transition-all break-words ${
+            textAlign === 'left'
+              ? 'text-left'
+              : textAlign === 'right'
+              ? 'text-right'
+              : 'text-center'
           }`}
           style={{
             fontFamily: currentFont.cssFontFamily,
             fontSize: `${fontSize}px`,
             fontWeight: isBold ? 700 : 400,
-            letterSpacing: `${letterSpacing}px`,
             lineHeight: 2.2,
           }}
           dir={isRTL ? 'rtl' : 'ltr'}
@@ -215,8 +276,11 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
           {customText || 'Type above to preview font...'}
         </div>
 
-        <div className="absolute bottom-2 right-3 text-[10px] text-neutral-400 dark:text-neutral-400 bg-neutral-100/90 dark:bg-neutral-900/90 px-2 py-0.5 rounded-full border border-neutral-200 dark:border-neutral-800 font-mono">
-          {currentFont.name} • {currentFont.language}
+        <div className="flex items-center justify-between text-[11px] text-neutral-400 dark:text-neutral-500 font-mono border-t border-neutral-100 dark:border-neutral-900 pt-2.5">
+          <span>{isRTL ? 'RTL Script' : 'LTR Script'}</span>
+          <span className="truncate ml-2">
+            {currentFont.name} · {currentFont.language}
+          </span>
         </div>
       </div>
     </div>

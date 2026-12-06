@@ -21,34 +21,64 @@ export const CORE_PAGES = [
   { path: 'privacy-policy', title: 'Privacy Policy - Zero Tracking & Local Storage | Fontora', desc: "Read Fontora's transparent privacy policy: zero account registration, no tracking cookies, and local client storage.", priority: '0.6', changefreq: 'monthly' },
   { path: 'terms', title: 'Terms of Use | Fontora', desc: 'Read the Fontora terms of use, including font license rules, website use, and copyright requests.', priority: '0.5', changefreq: 'monthly' },
   { path: 'contact', title: 'Contact Us & Font Submissions | Fontora', desc: 'Get in touch with Fontora for font submissions, designer attribution updates, DMCA inquiries, or feedback.', priority: '0.7', changefreq: 'monthly' },
-  { path: 'favorites', title: 'My Saved Fonts - Fontora Collection', desc: 'View and test your saved collection of favorite Urdu, Arabic, and English typefaces.', priority: '0.5', changefreq: 'weekly' }
+  { path: 'favorites', title: 'My Saved Fonts - Fontora Collection', desc: 'View and test your saved collection of favorite Urdu, Arabic, and English typefaces.', priority: '0.5', changefreq: 'weekly', excludeFromSitemap: true, robots: 'noindex, nofollow' }
 ];
 
-// 1. Generate Sitemap XML
+const PUBLIC_SITEMAP_PAGES = CORE_PAGES.filter((page) => !page.excludeFromSitemap);
+
+const seenFontSlugs = new Set();
+const VALID_FONTS = FONTS_DATA.filter((font) => {
+  const slug = typeof font?.slug === 'string' ? font.slug.trim() : '';
+  const name = typeof font?.name === 'string' ? font.name.trim() : '';
+  if (!slug || !name || seenFontSlugs.has(slug)) {
+    return false;
+  }
+  seenFontSlugs.add(slug);
+  return true;
+});
+
+const today = new Date().toISOString().split('T')[0];
+
+const escapeXml = (str) =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const escapeAttr = (str) =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+// 1. Generate Sitemap XML (public routes and valid font pages only)
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-CORE_PAGES.forEach(page => {
+PUBLIC_SITEMAP_PAGES.forEach(page => {
   const url = page.path ? `${baseUrl}/${page.path}` : `${baseUrl}/`;
   xml += `  <url>\n`;
-  xml += `    <loc>${url}</loc>\n`;
-  xml += `    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n`;
+  xml += `    <loc>${escapeXml(url)}</loc>\n`;
+  xml += `    <lastmod>${today}</lastmod>\n`;
   xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
   xml += `    <priority>${page.priority}</priority>\n`;
   xml += `  </url>\n`;
 });
 
-FONTS_DATA.forEach(font => {
+VALID_FONTS.forEach(font => {
   const url = `${baseUrl}/fonts/${font.slug}`;
   xml += `  <url>\n`;
-  xml += `    <loc>${url}</loc>\n`;
-  xml += `    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n`;
+  xml += `    <loc>${escapeXml(url)}</loc>\n`;
+  xml += `    <lastmod>${today}</lastmod>\n`;
   xml += `    <changefreq>weekly</changefreq>\n`;
   xml += `    <priority>0.8</priority>\n`;
   xml += `  </url>\n`;
 });
 
-xml += `</urlset>`;
+xml += `</urlset>\n`;
 
 const robots = `User-agent: *
 Allow: /
@@ -72,7 +102,7 @@ if (fs.existsSync(distDir)) {
   if (fs.existsSync(templatePath)) {
     const template = fs.readFileSync(templatePath, 'utf8');
 
-    const renderAndSave = (routePath, title, desc, canonical) => {
+    const renderAndSave = (routePath, title, desc, canonical, robotsMeta = 'index, follow') => {
       global.window = {
         location: { pathname: routePath ? `/${routePath}` : '/' },
         addEventListener: () => {},
@@ -91,10 +121,10 @@ if (fs.existsSync(distDir)) {
           if (selector === 'meta[name="description"]') {
             return { setAttribute: (k, v) => { capturedDesc = v; } };
           }
-          if (selector === 'metaproperty="og:title"' || selector === 'meta[property="og:title"]') {
+          if (selector === 'meta[property="og:title"]') {
             return { setAttribute: (k, v) => { capturedTitle = v; } };
           }
-          if (selector === 'meta property="og:description"' || selector === 'meta[property="og:description"]') {
+          if (selector === 'meta[property="og:description"]') {
             return { setAttribute: (k, v) => { capturedDesc = v; } };
           }
           if (selector === 'link[rel="canonical"]') {
@@ -116,13 +146,20 @@ if (fs.existsSync(distDir)) {
         console.warn(`SSR render warning for ${routePath}:`, err.message);
       }
 
+      const safeTitle = escapeAttr(capturedTitle);
+      const safeDesc = escapeAttr(capturedDesc);
+      const safeCanonical = escapeAttr(capturedCanonical);
+
       let html = template
-        .replace(/<title>.*?<\/title>/, `<title>${capturedTitle}</title>`)
-        .replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${capturedDesc}" />`)
-        .replace(/<link rel="canonical" href=".*?"\s*\/?>/, `<link rel="canonical" href="${capturedCanonical}" />`)
-        .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${capturedTitle}" />`)
-        .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${capturedDesc}" />`)
-        .replace(/<meta property="og:url" content=".*?"\s*\/?>/, `<meta property="og:url" content="${capturedCanonical}" />`)
+        .replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
+        .replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${safeDesc}" />`)
+        .replace(/<meta name="robots" content=".*?"\s*\/?>/, `<meta name="robots" content="${robotsMeta}" />`)
+        .replace(/<link rel="canonical" href=".*?"\s*\/?>/, `<link rel="canonical" href="${safeCanonical}" />`)
+        .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${safeTitle}" />`)
+        .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${safeDesc}" />`)
+        .replace(/<meta property="og:url" content=".*?"\s*\/?>/, `<meta property="og:url" content="${safeCanonical}" />`)
+        .replace(/<meta name="twitter:title" content=".*?"\s*\/?>/, `<meta name="twitter:title" content="${safeTitle}" />`)
+        .replace(/<meta name="twitter:description" content=".*?"\s*\/?>/, `<meta name="twitter:description" content="${safeDesc}" />`)
         .replace(/<div id="root">.*?<\/div>/, `<div id="root">${appHtml}</div>`)
         .replace(/<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`);
 
@@ -139,11 +176,11 @@ if (fs.existsSync(distDir)) {
     // Prerender core pages
     CORE_PAGES.forEach(page => {
       const canonical = page.path ? `${baseUrl}/${page.path}` : `${baseUrl}/`;
-      renderAndSave(page.path, page.title, page.desc, canonical);
+      renderAndSave(page.path, page.title, page.desc, canonical, page.robots || 'index, follow');
     });
 
-    // Prerender font detail pages
-    FONTS_DATA.forEach(font => {
+    // Prerender valid font detail pages
+    VALID_FONTS.forEach(font => {
       const routePath = `fonts/${font.slug}`;
       const title = `${font.name} - Free Download & Live Preview | Fontora`;
       const desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
@@ -151,8 +188,8 @@ if (fs.existsSync(distDir)) {
       renderAndSave(routePath, title, desc, canonical);
     });
 
-    console.log(`Successfully prerendered ${CORE_PAGES.length} core pages and ${FONTS_DATA.length} font detail pages into dist/`);
+    console.log(`Successfully prerendered ${CORE_PAGES.length} core pages and ${VALID_FONTS.length} font detail pages into dist/`);
   }
 }
 
-console.log(`Sitemap generated with ${CORE_PAGES.length + FONTS_DATA.length} URLs.`);
+console.log(`Sitemap generated with ${PUBLIC_SITEMAP_PAGES.length + VALID_FONTS.length} URLs (excluded ${CORE_PAGES.length - PUBLIC_SITEMAP_PAGES.length} non-public route(s)).`);
