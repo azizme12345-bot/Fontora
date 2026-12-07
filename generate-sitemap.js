@@ -24,7 +24,10 @@ export const CORE_PAGES = [
   { path: 'favorites', title: 'My Saved Fonts - Fontora Collection', desc: 'View and test your saved collection of favorite Urdu, Arabic, and English typefaces.', priority: '0.5', changefreq: 'weekly', excludeFromSitemap: true, robots: 'noindex, nofollow' }
 ];
 
-const PUBLIC_SITEMAP_PAGES = CORE_PAGES.filter((page) => !page.excludeFromSitemap);
+const NON_INDEXABLE_ROUTES = new Set(['favorites', 'profile', 'settings']);
+const PUBLIC_SITEMAP_PAGES = CORE_PAGES.filter(
+  (page) => !page.excludeFromSitemap && !NON_INDEXABLE_ROUTES.has(page.path)
+);
 
 const seenFontSlugs = new Set();
 const VALID_FONTS = FONTS_DATA.filter((font) => {

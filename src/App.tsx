@@ -79,6 +79,7 @@ function updateMetadata(route: string, font: Font | null) {
   let title = 'Fontora - Multilingual Font Platform & Typography Preview';
   let desc = 'Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization.';
   let canonical = baseUrl + '/';
+  let robots = 'index, follow';
 
   if (route === 'font-detail' && font) {
     title = `${font.name} - Free Download & Live Preview | Fontora`;
@@ -136,11 +137,14 @@ function updateMetadata(route: string, font: Font | null) {
     title = 'My Saved Fonts - Fontora Collection';
     desc = 'View and test your saved collection of favorite Urdu, Arabic, and English typefaces.';
     canonical = `${baseUrl}/favorites`;
+    robots = 'noindex, nofollow';
   }
 
   document.title = title;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', desc);
+  const metaRobots = document.querySelector('meta[name="robots"]');
+  if (metaRobots) metaRobots.setAttribute('content', robots);
   const ogTitle = document.querySelector('meta[property="og:title"]');
   if (ogTitle) ogTitle.setAttribute('content', title);
   const ogDesc = document.querySelector('meta[property="og:description"]');

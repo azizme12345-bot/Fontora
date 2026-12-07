@@ -41,28 +41,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-50 bg-[#0A2540] dark:bg-[#061322] text-white border-b border-white/10 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Brand Logo & Wordmark */}
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNav('home');
-          }}
-          className="flex items-center gap-2.5 cursor-pointer group shrink-0 min-w-0"
-          aria-label="Fontora Home"
-        >
-          <img
-            src="/logo.png"
-            alt="Fontora Logo"
-            className="h-10 w-auto max-w-full rounded-lg object-contain bg-white/95 p-0.5 shadow-xs transition-transform duration-150 group-hover:scale-[1.03]"
-            referrerPolicy="no-referrer"
-          />
-          <span className="font-bold text-lg sm:text-xl tracking-tight text-white whitespace-nowrap">
-            Fontora
-          </span>
-        </a>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-end md:justify-between gap-3 sm:gap-6">
         {/* Primary Single-Line Navigation */}
         <nav className="hidden md:flex items-center gap-6 font-medium text-sm" aria-label="Main Navigation">
           <a
