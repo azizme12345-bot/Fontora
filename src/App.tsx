@@ -297,13 +297,12 @@ export default function App({ initialRoute }: AppProps) {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans selection:bg-indigo-600 selection:text-white transition-colors ${
-      darkMode ? 'bg-neutral-950 text-neutral-100 dark' : 'bg-neutral-50 text-neutral-900'
+    <div className={`min-h-screen flex flex-col font-sans selection:bg-[#0070F3] selection:text-white transition-colors ${
+      darkMode ? 'bg-[#061322] text-slate-100 dark' : 'bg-[#F7F9FC] text-slate-800'
     }`}>
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-neutral-900 dark:bg-neutral-800 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border border-neutral-700 dark:border-neutral-600">
-          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#0A2540] dark:bg-[#0B1E33] text-white px-5 py-3 rounded-lg shadow-card-hover flex items-center gap-3 text-sm font-semibold border border-white/15">
           <span>{toastMessage}</span>
         </div>
       )}

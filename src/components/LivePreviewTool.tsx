@@ -101,16 +101,16 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
   };
 
   return (
-    <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200/90 dark:border-neutral-800 shadow-sm overflow-hidden my-4">
-      {/* Compact Tool Header */}
-      <div className="bg-neutral-900 dark:bg-neutral-950 text-white px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-xs">
+    <div className="fontora-card overflow-hidden my-4">
+      {/* Navy Tool Header */}
+      <div className="bg-[#0A2540] dark:bg-[#08192B] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-[#0070F3] flex items-center justify-center text-white shrink-0">
             <Type className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-bold text-white truncate">Live Font Tester</h2>
-            <p className="text-neutral-400 text-[11px] sm:text-xs truncate">
+            <h2 className="text-sm sm:text-base font-bold !text-white truncate">Live Font Tester</h2>
+            <p className="text-slate-300 text-xs truncate">
               Preview typefaces with live custom text
             </p>
           </div>
@@ -121,7 +121,7 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
           <button
             type="button"
             onClick={() => onSelectFont(currentFont)}
-            className="flex items-center gap-1 px-2.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 rounded-lg text-xs font-medium border border-neutral-700 transition-colors cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1 px-3 py-1.5 bg-white/10 hover:bg-white/15 text-slate-100 rounded-lg text-xs font-medium border border-white/15 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Details</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
             <button
               type="button"
               onClick={(e) => onDownload(currentFont, e)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0070F3] hover:bg-[#005CC8] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               title={`Download ${currentFont.name}`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -141,15 +141,14 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
         </div>
       </div>
 
-      {/* Streamlined Responsive Toolbar */}
-      <div className="bg-neutral-50/90 dark:bg-neutral-900/90 border-b border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs">
-        {/* Font Selector & Size Slider */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1 min-w-0">
+      {/* Responsive Toolbar */}
+      <div className="bg-[#F7F9FC] dark:bg-[#08192B] border-b border-slate-200 dark:border-[#1B3552] px-4 py-3 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 min-w-0">
           <select
             aria-label="Select font typeface"
             value={activeFontId}
             onChange={(e) => handleFontChange(e.target.value)}
-            className="w-full sm:w-56 md:w-64 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-indigo-500 cursor-pointer truncate"
+            className="w-full sm:w-56 md:w-64 bg-white dark:bg-[#0B1E33] text-[#0A2540] dark:text-slate-100 border border-slate-200 dark:border-[#1B3552] rounded-lg px-3 py-2 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-[#0070F3] cursor-pointer truncate"
           >
             {fonts.map((f) => (
               <option key={f.id} value={f.id}>
@@ -158,8 +157,8 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
             ))}
           </select>
 
-          <div className="flex items-center gap-2 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-1.5">
-            <span className="font-semibold text-neutral-500 dark:text-neutral-400 text-[11px] uppercase tracking-wider shrink-0">
+          <div className="flex items-center gap-2.5 bg-white dark:bg-[#0B1E33] border border-slate-200 dark:border-[#1B3552] rounded-lg px-3 py-2">
+            <span className="font-semibold text-slate-500 dark:text-slate-400 text-[11px] shrink-0">
               Size
             </span>
             <input
@@ -169,26 +168,24 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
               max="64"
               value={fontSize}
               onChange={(e) => setFontSize(Number(e.target.value))}
-              className="flex-1 sm:w-28 accent-indigo-600 cursor-pointer h-1.5"
+              className="flex-1 sm:w-28 accent-[#0070F3] cursor-pointer h-1.5"
             />
-            <span className="text-neutral-700 dark:text-neutral-200 font-mono tabular-nums text-[11px] font-semibold w-9 text-right shrink-0">
+            <span className="text-[#0A2540] dark:text-slate-200 font-mono tabular-nums text-[11px] font-semibold w-9 text-right shrink-0">
               {fontSize}px
             </span>
           </div>
         </div>
 
-        {/* Alignment, Bold & Copy/Reset Actions */}
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
-          <div className="flex items-center gap-1.5">
-            {/* Alignment */}
-            <div className="flex items-center gap-0.5 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-0.5">
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5 bg-white dark:bg-[#0B1E33] border border-slate-200 dark:border-[#1B3552] rounded-lg p-0.5">
               <button
                 type="button"
                 onClick={() => setTextAlign('left')}
-                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                className={`p-1.5 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                   textAlign === 'left'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                    ? 'bg-[#0070F3] text-white'
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-[#F7F9FC] dark:hover:bg-[#102A45]'
                 }`}
                 title="Align Left"
                 aria-label="Align Left"
@@ -198,10 +195,10 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
               <button
                 type="button"
                 onClick={() => setTextAlign('center')}
-                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                className={`p-1.5 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                   textAlign === 'center'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                    ? 'bg-[#0070F3] text-white'
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-[#F7F9FC] dark:hover:bg-[#102A45]'
                 }`}
                 title="Align Center"
                 aria-label="Align Center"
@@ -211,10 +208,10 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
               <button
                 type="button"
                 onClick={() => setTextAlign('right')}
-                className={`p-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                className={`p-1.5 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                   textAlign === 'right'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                    ? 'bg-[#0070F3] text-white'
+                    : 'text-slate-500 dark:text-slate-400 hover:bg-[#F7F9FC] dark:hover:bg-[#102A45]'
                 }`}
                 title="Align Right"
                 aria-label="Align Right"
@@ -223,14 +220,13 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
               </button>
             </div>
 
-            {/* Bold Toggle */}
             <button
               type="button"
               onClick={() => setIsBold(!isBold)}
-              className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                 isBold
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-700'
+                  ? 'bg-[#0070F3] text-white border-[#0070F3]'
+                  : 'bg-white dark:bg-[#0B1E33] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[#1B3552] hover:bg-[#F7F9FC] dark:hover:bg-[#102A45]'
               }`}
             >
               <Bold className="w-3 h-3" />
@@ -238,12 +234,11 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
             </button>
           </div>
 
-          {/* Copy & Reset */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleCopyText}
-              className="px-2.5 py-1.5 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 bg-white dark:bg-[#0B1E33] hover:bg-[#F7F9FC] dark:hover:bg-[#102A45] text-[#0A2540] dark:text-slate-200 border border-slate-200 dark:border-[#1B3552] rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
               title="Copy text"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -252,7 +247,7 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
             <button
               type="button"
               onClick={handleReset}
-              className="px-2.5 py-1.5 bg-white dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 bg-white dark:bg-[#0B1E33] hover:bg-[#F7F9FC] dark:hover:bg-[#102A45] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#1B3552] rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
               title="Reset preview"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -262,28 +257,24 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
         </div>
       </div>
 
-      {/* Language-Aware Editable Textarea (RTL for Urdu/Arabic, LTR for English/Hindi/Roman Urdu) */}
-      <div className="p-3 sm:p-4 bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+      {/* Editable Textarea */}
+      <div className="p-4 sm:p-5 bg-white dark:bg-[#0B1E33] border-b border-slate-200 dark:border-[#1B3552]">
         <textarea
           rows={2}
           value={customText}
           onChange={(e) => setCustomText(e.target.value)}
-          placeholder={
-            isRTL
-              ? 'اپنا متن یہاں لکھیں...'
-              : 'Type or paste custom text to preview...'
-          }
+          placeholder={isRTL ? 'اپنا متن یہاں لکھیں...' : 'Type or paste custom text to preview...'}
           dir={isRTL ? 'rtl' : 'ltr'}
-          className={`w-full bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl px-3.5 py-2.5 text-neutral-800 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 text-sm resize-none shadow-inner ${
+          className={`w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg px-4 py-3 text-[#0A2540] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3] text-sm resize-none ${
             isRTL ? 'text-right leading-[2.0]' : 'text-left leading-relaxed'
           }`}
         />
       </div>
 
-      {/* Live Display Pane (Non-overlapping caption & full RTL clearance) */}
-      <div className="px-4 pt-6 pb-4 sm:px-6 sm:pt-7 sm:pb-5 bg-white dark:bg-neutral-950 min-h-[140px] flex flex-col justify-between gap-4">
+      {/* Live Display Pane */}
+      <div className="px-5 pt-7 pb-5 sm:px-7 bg-white dark:bg-[#0B1E33] min-h-[150px] flex flex-col justify-between gap-4">
         <div
-          className={`w-full my-auto text-neutral-900 dark:text-neutral-100 transition-all break-words ${
+          className={`w-full my-auto text-[#0A2540] dark:text-slate-100 transition-all break-words ${
             textAlign === 'left'
               ? 'text-left'
               : textAlign === 'right'
@@ -301,7 +292,7 @@ export function LivePreviewTool({ fonts, selectedFontId, onSelectFont, onDownloa
           {customText || 'Type above to preview font...'}
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-neutral-400 dark:text-neutral-500 font-mono border-t border-neutral-100 dark:border-neutral-900 pt-2.5">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono border-t border-slate-100 dark:border-[#1B3552] pt-3">
           <span>{isRTL ? 'RTL Script' : 'LTR Script'}</span>
           <span className="truncate ml-2">
             {currentFont.name} · {currentFont.language}
