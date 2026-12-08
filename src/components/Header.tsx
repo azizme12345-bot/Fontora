@@ -61,7 +61,7 @@ export function Header({
         </a>
 
         {/* Primary Single-Line Navigation */}
-        <nav className="hidden md:flex items-center gap-6 font-medium text-sm" aria-label="Main Navigation">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-5 font-medium text-xs lg:text-sm" aria-label="Main Navigation">
           <a
             href="/"
             onClick={(e) => {
@@ -93,16 +93,6 @@ export function Header({
             Categories
           </a>
           <a
-            href="/popular-fonts"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('popular-fonts');
-            }}
-            className={navLinkClass('popular-fonts')}
-          >
-            Popular
-          </a>
-          <a
             href="/about"
             onClick={(e) => {
               e.preventDefault();
@@ -111,6 +101,26 @@ export function Header({
             className={navLinkClass('about')}
           >
             About
+          </a>
+          <a
+            href="/privacy-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('privacy-policy');
+            }}
+            className={navLinkClass('privacy-policy')}
+          >
+            Privacy
+          </a>
+          <a
+            href="/terms"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('terms');
+            }}
+            className={navLinkClass('terms')}
+          >
+            Terms
           </a>
           <a
             href="/contact"
@@ -125,7 +135,7 @@ export function Header({
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleDarkMode}
@@ -142,7 +152,7 @@ export function Header({
               e.preventDefault();
               handleNav('favorites');
             }}
-            className={`hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors border whitespace-nowrap shrink-0 ${
+            className={`hidden sm:flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors border whitespace-nowrap shrink-0 ${
               currentRoute === 'favorites'
                 ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-[#0A2540] dark:border-white'
                 : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border-neutral-200 dark:bg-white/10 dark:hover:bg-white/15 dark:text-slate-100 dark:border-white/15'
@@ -150,7 +160,7 @@ export function Header({
             title="My Saved Fonts"
           >
             <Heart className={`w-3.5 h-3.5 ${favoritesCount > 0 ? 'fill-rose-500 text-rose-500 dark:fill-rose-400 dark:text-rose-400' : 'text-neutral-600 dark:text-slate-300'}`} />
-            <span>Saved</span>
+            <span className="hidden lg:inline">Saved</span>
             {favoritesCount > 0 && (
               <span className="ml-0.5 text-xs font-bold tabular-nums opacity-90">
                 ({favoritesCount})
@@ -207,16 +217,16 @@ export function Header({
             Popular Fonts
           </a>
           <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className={mobileLinkClass('about')}>
-            About &amp; Licenses
+            About Us
           </a>
           <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); handleNav('privacy-policy'); }} className={mobileLinkClass('privacy-policy')}>
             Privacy Policy
           </a>
           <a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} className={mobileLinkClass('terms')}>
-            Terms of Use
+            Terms of Service
           </a>
           <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} className={mobileLinkClass('contact')}>
-            Contact &amp; Support
+            Contact Us
           </a>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { Lock, ShieldCheck, Database, EyeOff, FileText, CheckCircle2 } from 'lucide-react';
+import { Lock, ShieldCheck, Database, EyeOff, FileText, CheckCircle2, Globe } from 'lucide-react';
 
 export function PrivacyPolicyView() {
   return (
@@ -12,93 +12,96 @@ export function PrivacyPolicyView() {
           Privacy Policy
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          At Fontora, we are committed to providing a clean, safe, and transparent font discovery experience with zero unnecessary data collection.
+          At Fontora, accessible from https://fontora-ten.vercel.app/, protecting visitor privacy is a core priority. This Privacy Policy outlines the types of information handled on our platform and complies with standard web and Google AdSense disclosures.
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Last Updated: November 2026 • Effective Worldwide
+          Last Updated: December 2026 • Effective Worldwide
         </p>
       </div>
 
       {/* Policy Content Sections */}
       <div className="space-y-6 text-slate-600 dark:text-slate-300 leading-relaxed">
-        <div className="fontora-card p-8 space-y-4">
+        <section className="fontora-card p-8 space-y-4">
           <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
             <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
               <EyeOff className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold">1. Zero Account Registration</h2>
+            <h2 className="text-xl font-bold">1. Information We Collect &amp; Zero Account Policy</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Fontora does not require user accounts, email addresses, passwords, phone numbers, or billing information. You can freely search, preview, customize, and download all available fonts without creating an account or providing sensitive personal information.
+            Fontora does not require user registration, passwords, billing details, or user accounts to browse, preview, or download fonts. If you contact us directly via our Contact Us page or email (<span className="font-mono text-xs">azizme12345@gmail.com</span>), we receive only the name, email address, and message details you voluntarily provide to respond to your request.
           </p>
-        </div>
+        </section>
 
-        <div className="fontora-card p-8 space-y-4">
+        <section className="fontora-card p-8 space-y-4">
           <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
             <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
               <Database className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold">2. Local Storage Usage</h2>
+            <h2 className="text-xl font-bold">2. Browser Local Storage &amp; Log Files</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            To provide a seamless typography experience, Fontora stores certain non-personal preferences locally on your device using browser <code className="bg-[#F7F9FC] dark:bg-[#08192B] dark:text-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">localStorage</code>:
+            To preserve your saved font bookmarks and theme preferences without requiring user accounts, Fontora uses browser <code className="bg-[#F7F9FC] dark:bg-[#08192B] dark:text-slate-200 px-1.5 py-0.5 rounded text-xs font-mono">localStorage</code> strictly on your own device:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-            <li><strong className="text-[#0A2540] dark:text-slate-100">Favorites Collection:</strong> Identifiers of the fonts you bookmark for quick access.</li>
-            <li><strong className="text-[#0A2540] dark:text-slate-100">Tester Settings:</strong> Custom preview text strings and slider preferences during testing.</li>
+            <li><strong className="text-[#0A2540] dark:text-slate-100">Favorites Collection:</strong> Font IDs you save locally for quick access.</li>
+            <li><strong className="text-[#0A2540] dark:text-slate-100">Display Preferences:</strong> Light/dark theme choice and tester preview strings.</li>
+            <li><strong className="text-[#0A2540] dark:text-slate-100">Standard Log Files:</strong> Like most websites, our hosting provider records standard server log details (IP address, browser type, ISP, date/time stamp, and referring pages) for security, performance, and abuse prevention.</li>
           </ul>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            This data never leaves your browser and is never uploaded to any remote server or third-party database. You can clear this data at any time via your browser settings.
-          </p>
-        </div>
+        </section>
 
-        <div className="fontora-card p-8 space-y-4">
+        <section className="fontora-card p-8 space-y-4">
           <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
             <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold">3. Cookies and Analytics</h2>
+            <h2 className="text-xl font-bold">3. Google AdSense &amp; DoubleClick DART Cookies</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            We do not use invasive third-party cross-site tracking cookies. Standard server access logs (including IP address, browser user-agent, and requested file path) may be retained temporarily by our hosting infrastructure solely to ensure network security, defend against DDoS attacks, and monitor uptime.
+            Fontora uses Google AdSense to help support free font discovery and hosting operations. Third-party vendors, including Google, use cookies to serve advertisements based on a visitor&apos;s prior visits to Fontora and other websites on the Internet.
           </p>
-        </div>
+          <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <li>Google&apos;s use of advertising cookies (including the DoubleClick DART cookie) enables Google and its partners to serve ads to visitors based on their visits to this site and/or other websites across the Internet.</li>
+            <li>Visitors may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#0070F3] dark:text-[#60A5FA] underline">Google Ads Settings</a>.</li>
+            <li>Alternatively, visitors can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-[#0070F3] dark:text-[#60A5FA] underline">www.aboutads.info/choices</a>.</li>
+          </ul>
+        </section>
 
-        <div className="fontora-card p-8 space-y-4">
+        <section className="fontora-card p-8 space-y-4">
           <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
             <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold">4. Third-Party CDNs &amp; Assets</h2>
+            <h2 className="text-xl font-bold">4. Third-Party CDNs &amp; External Privacy Policies</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Font files and web-font stylesheets are served through reputable, high-speed public content delivery networks (Google Fonts and jsDelivr). When your browser loads a font preview or downloads a font file, your browser connects directly to these CDN providers under their respective standard terms.
+            Fontora&apos;s Privacy Policy does not apply to other advertisers, font repositories, or public CDNs (such as Google Fonts and jsDelivr) used to deliver webfont stylesheets and downloadable files. We advise you to consult the respective Privacy Policies of these third-party services for more detailed information regarding their practices and opt-out instructions.
           </p>
-        </div>
+        </section>
 
-        <div className="fontora-card p-8 space-y-4">
+        <section className="fontora-card p-8 space-y-4">
+          <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
+            <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
+              <Globe className="w-5 h-5" />
+            </div>
+            <h2 className="text-xl font-bold">5. GDPR &amp; CCPA Privacy Rights</h2>
+          </div>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Depending on your region (including the EEA under GDPR or California under CCPA), you have the right to request access to, correction of, or deletion of any personal information you have shared with us via email, and to manage or withdraw cookie consent through your browser settings or Google Ads Settings.
+          </p>
+        </section>
+
+        <section className="fontora-card p-8 space-y-4">
           <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
             <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5" />
             </div>
-            <h2 className="text-xl font-bold">5. Children's Online Privacy Protection</h2>
+            <h2 className="text-xl font-bold">6. Children&apos;s Information &amp; Consent</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Fontora is an open educational and creative tool for typography discovery. We do not knowingly collect personal identifiable information from children or adults alike.
+            Fontora does not knowingly collect any Personal Identifiable Information from children under the age of 13. By using our website, you hereby consent to our Privacy Policy and agree to its Terms of Service. For any privacy questions, contact <span className="font-mono text-xs">azizme12345@gmail.com</span>.
           </p>
-        </div>
-
-        <div className="fontora-card p-8 space-y-4">
-          <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
-            <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
-              <Lock className="w-5 h-5" />
-            </div>
-            <h2 className="text-xl font-bold">6. Advertising</h2>
-          </div>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Fontora does not currently show third-party advertisements. If we add advertising in the future, this policy will be updated before any ads are shown. It will explain which advertising providers are used, which cookies they set, and how you can control them. For example, you can manage ad personalization at https://adssettings.google.com and opt out of third-party ad cookies at https://www.aboutads.info/choices/.
-          </p>
-        </div>
+        </section>
       </div>
     </div>
   );

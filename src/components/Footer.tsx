@@ -97,7 +97,7 @@ export function Footer({ navigate }: FooterProps) {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a href="/about" onClick={(e) => { e.preventDefault(); navigate('about'); }} className="hover:text-white transition-colors">
-                  About Us &amp; Licensing
+                  About Us
                 </a>
               </li>
               <li>
@@ -107,12 +107,12 @@ export function Footer({ navigate }: FooterProps) {
               </li>
               <li>
                 <a href="/terms" onClick={(e) => { e.preventDefault(); navigate('terms'); }} className="hover:text-white transition-colors">
-                  Terms of Use
+                  Terms of Service
                 </a>
               </li>
               <li>
                 <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="hover:text-white transition-colors">
-                  Contact &amp; DMCA
+                  Contact Us &amp; DMCA
                 </a>
               </li>
             </ul>

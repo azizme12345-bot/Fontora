@@ -47,16 +47,16 @@ function parseRouteFromUrl(): { route: string; font: Font | null; params?: { lan
   if (path === '/roman-urdu-fonts') {
     return { route: 'roman-urdu-fonts', font: null, params: { language: 'Roman Urdu' } };
   }
-  if (path === '/about') {
+  if (path === '/about' || path === '/about-us') {
     return { route: 'about', font: null };
   }
   if (path === '/privacy-policy') {
     return { route: 'privacy-policy', font: null };
   }
-  if (path === '/terms') {
+  if (path === '/terms' || path === '/terms-of-service') {
     return { route: 'terms', font: null };
   }
-  if (path === '/contact') {
+  if (path === '/contact' || path === '/contact-us') {
     return { route: 'contact', font: null };
   }
   if (path === '/favorites') {
@@ -119,19 +119,19 @@ function updateMetadata(route: string, font: Font | null) {
     canonical = `${baseUrl}/roman-urdu-fonts`;
   } else if (route === 'about') {
     title = 'About Us - Fontora Multilingual Typography Platform';
-    desc = 'Learn about the Fontora platform, our mission to elevate non-Latin typography, and our open-source licensing standards.';
+    desc = 'Learn about Fontora, our interactive multilingual font tester, CSS tools, and open-source licensing standards.';
     canonical = `${baseUrl}/about`;
   } else if (route === 'privacy-policy') {
-    title = 'Privacy Policy - Zero Tracking & Local Storage | Fontora';
-    desc = 'Read Fontora\'s transparent privacy policy: zero account registration, no tracking cookies, and local client storage.';
+    title = 'Privacy Policy - Google AdSense & User Data | Fontora';
+    desc = "Read Fontora's Privacy Policy covering local storage, log files, third-party CDNs, and Google AdSense cookie disclosures.";
     canonical = `${baseUrl}/privacy-policy`;
   } else if (route === 'terms') {
-    title = 'Terms of Use | Fontora';
-    desc = 'Read the Fontora terms of use, including font license rules, website use, and copyright requests.';
+    title = 'Terms of Service | Fontora';
+    desc = 'Read Fontora Terms of Service, including font licensing rules, acceptable use, advertising disclaimers, and copyright requests.';
     canonical = `${baseUrl}/terms`;
   } else if (route === 'contact') {
     title = 'Contact Us & Font Submissions | Fontora';
-    desc = 'Get in touch with Fontora for font submissions, designer attribution updates, DMCA inquiries, or feedback.';
+    desc = 'Get in touch with Fontora for font submissions, designer attribution updates, DMCA inquiries, or technical feedback.';
     canonical = `${baseUrl}/contact`;
   } else if (route === 'favorites') {
     title = 'My Saved Fonts - Fontora Collection';

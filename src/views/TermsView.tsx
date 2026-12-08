@@ -1,4 +1,4 @@
-import { FileText, ShieldCheck, Scale, AlertTriangle, Copyright, HelpCircle } from 'lucide-react';
+import { FileText, ShieldCheck, Scale, AlertTriangle, Copyright, HelpCircle, Globe } from 'lucide-react';
 
 export function TermsView() {
   return (
@@ -9,13 +9,13 @@ export function TermsView() {
           Legal Agreement
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540] dark:text-white tracking-tight">
-          Terms of Use
+          Terms of Service
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Please review these terms carefully before exploring, testing, or downloading fonts from Fontora.
+          Please review these Terms of Service carefully before browsing, testing, or downloading fonts from Fontora.
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Last Updated: November 2026 • Effective Worldwide
+          Last Updated: December 2026 • Effective Worldwide
         </p>
       </div>
 
@@ -25,62 +25,62 @@ export function TermsView() {
           {
             icon: FileText,
             title: '1. Acceptance of Terms',
-            body: 'By using Fontora, you agree to these terms. If you do not agree, please do not use the website.',
+            body: 'By accessing or using Fontora (https://fontora-ten.vercel.app/), you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree with any part of these terms, please discontinue use of the website.',
           },
           {
             icon: ShieldCheck,
-            title: '2. Use of the Website',
-            body: 'Fontora is provided to find, preview, and download fonts for lawful purposes. Do not try to disrupt the site, misuse it, or copy it in bulk.',
+            title: '2. Acceptable Use of the Website',
+            body: 'Fontora is provided for lawful discovery, live previewing, and individual font downloading. You agree not to scrape, mirror, automate bulk asset extraction, interfere with site security, or attempt to disrupt service availability.',
           },
           {
             icon: Scale,
-            title: '3. Font Licenses',
-            body: 'Each font has its own license, shown on its font page (for example SIL Open Font License, Apache License 2.0, Ubuntu Font License, or a free community license). You must follow the license of each font. Some fonts may limit commercial use, so check the license before using a font in a commercial project.',
+            title: '3. Font Licenses & Commercial Usage',
+            body: 'Each font listed on Fontora carries its own license specified on its detail page (such as the SIL Open Font License 1.1, Apache License 2.0, Ubuntu Font License, or a freeware community license). You are responsible for reviewing and complying with the applicable license terms prior to commercial deployment.',
           },
           {
             icon: Copyright,
-            title: '4. Ownership',
-            body: "Fonts belong to their designers and foundries. Fontora does not claim ownership of any font. Do not sell font files on their own unless the font's license allows it.",
+            title: '4. Intellectual Property & Ownership',
+            body: 'All typefaces, glyph designs, and brand marks remain the intellectual property of their respective designers, foundries, and copyright holders. Fontora does not claim ownership over listed typefaces and prohibits reselling or repackaging downloaded font files unless expressly permitted by the font’s license.',
           },
           {
             icon: FileText,
-            title: '5. Accuracy of Information',
-            body: 'Font names, designer names, and license details come from public sources and may contain mistakes. Check the original source before commercial use.',
+            title: '5. Accuracy of Font Metadata',
+            body: 'Designer credits, file sizes, weights, and license classifications are compiled from public repositories and documentation. While we strive for accuracy, always verify the official license text bundled with or linked from the original source before commercial distribution.',
           },
           {
-            icon: ShieldCheck,
-            title: '6. Third-Party Services',
-            body: 'Font files are served through public content delivery networks and original font sources. Fontora is not responsible for the availability of those services.',
+            icon: Globe,
+            title: '6. Third-Party Links, CDNs & Advertising',
+            body: 'Fontora utilizes public font CDNs (such as Google Fonts and jsDelivr) and displays third-party advertisements (including Google AdSense). We do not control and are not responsible for the content, availability, or privacy practices of external websites or advertisers.',
           },
           {
             icon: AlertTriangle,
-            title: '7. Disclaimer',
-            body: 'The website and fonts are provided "as is", without warranties of any kind.',
+            title: '7. Disclaimer of Warranties',
+            body: 'The Fontora website, interactive Type Tester, and downloadable font files are provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied, including fitness for a particular purpose or uninterrupted availability.',
           },
           {
             icon: AlertTriangle,
             title: '8. Limitation of Liability',
-            body: 'Fontora is not liable for any loss that comes from using the website or its fonts.',
+            body: 'To the fullest extent permitted by law, Fontora and its operators shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of the website, typography tools, or downloaded font files.',
           },
           {
             icon: Copyright,
-            title: '9. Copyright and Removal Requests',
-            body: 'If you believe any content infringes your rights, contact us through the Contact & DMCA page. We review valid requests.',
+            title: '9. Copyright & DMCA Removal Requests',
+            body: 'If you are a font creator or copyright holder and believe any listing infringes your intellectual property rights or requires attribution updates, please contact us via the Contact Us page or at azizme12345@gmail.com for prompt review.',
           },
           {
             icon: FileText,
-            title: '10. Changes to These Terms',
-            body: 'We may update these terms from time to time. The "Last Updated" date at the top shows the latest version.',
+            title: '10. Modifications to These Terms',
+            body: 'We reserve the right to revise these Terms of Service at any time. Updated terms take effect immediately upon posting with a revised "Last Updated" date at the top of this page.',
           },
           {
             icon: HelpCircle,
-            title: '11. Contact',
-            body: 'For questions about these terms, use the Contact page.',
+            title: '11. Contact Information',
+            body: 'If you have questions regarding these Terms of Service, please reach out through our Contact Us page or email azizme12345@gmail.com.',
           },
         ].map((section) => {
           const Icon = section.icon;
           return (
-            <div key={section.title} className="fontora-card p-8 space-y-3">
+            <section key={section.title} className="fontora-card p-8 space-y-3">
               <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
                 <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
@@ -90,7 +90,7 @@ export function TermsView() {
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 {section.body}
               </p>
-            </div>
+            </section>
           );
         })}
       </div>
