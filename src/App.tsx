@@ -14,6 +14,8 @@ import { TermsView } from './views/TermsView';
 import { ContactView } from './views/ContactView';
 import { GuidesView } from './views/GuidesView';
 import { GuideDetailView } from './views/GuideDetailView';
+import { CompareView } from './views/CompareView';
+import { GlyphInspector } from './components/GlyphInspector';
 import { TYPOGRAPHY_GUIDES, TypographyGuide, getGuideBySlug } from './data/guides';
 import { downloadFontFile } from './utils/downloadFont';
 
@@ -46,6 +48,9 @@ function parseRouteFromUrl(): {
   }
   if (path === '/categories') {
     return { route: 'categories', font: null, guide: null };
+  }
+  if (path === '/compare') {
+    return { route: 'compare', font: null, guide: null };
   }
   if (path === '/popular-fonts') {
     return { route: 'popular-fonts', font: null, guide: null };
@@ -124,6 +129,10 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
     title = `${guide.title} | Fontora`;
     desc = guide.metaDescription;
     canonical = `${baseUrl}/guides/${guide.slug}`;
+  } else if (route === 'compare') {
+    title = 'Side-by-Side Font Comparison Tool | Fontora';
+    desc = 'Compare any two Urdu, Arabic, Hindi, or English typefaces simultaneously with synchronized custom text and sizing.';
+    canonical = `${baseUrl}/compare`;
   } else if (route === 'fonts') {
     title = 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora';
     desc = 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.';
@@ -518,6 +527,17 @@ export default function App({ initialRoute }: AppProps) {
             allFonts={FONTS_DATA}
             navigate={navigate}
             onSelectFont={handleSelectFont}
+          />
+        )}
+
+        {currentRoute === 'compare' && (
+          <CompareView
+            fonts={FONTS_DATA}
+            favorites={favorites}
+            onToggleFavorite={handleToggleFavorite}
+            onSelectFont={handleSelectFont}
+            onDownload={handleDownloadFont}
+            navigate={navigate}
           />
         )}
 

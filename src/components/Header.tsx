@@ -106,6 +106,16 @@ export function Header({
             Guides
           </a>
           <a
+            href="/compare"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('compare');
+            }}
+            className={navLinkClass('compare')}
+          >
+            Compare
+          </a>
+          <a
             href="/about"
             onClick={(e) => {
               e.preventDefault();
@@ -231,6 +241,9 @@ export function Header({
           </a>
           <a href="/guides" onClick={(e) => { e.preventDefault(); handleNav('guides'); }} className={mobileLinkClass('guides')}>
             Typography Guides
+          </a>
+          <a href="/compare" onClick={(e) => { e.preventDefault(); handleNav('compare'); }} className={mobileLinkClass('compare')}>
+            Compare Fonts
           </a>
           <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className={mobileLinkClass('about')}>
             About Us

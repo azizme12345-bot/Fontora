@@ -58,6 +58,11 @@ export function Footer({ navigate }: FooterProps) {
                   Typography Guides
                 </a>
               </li>
+              <li>
+                <a href="/compare" onClick={(e) => { e.preventDefault(); navigate('compare'); }} className="hover:text-white transition-colors">
+                  Compare Fonts Tool
+                </a>
+              </li>
             </ul>
           </div>
 

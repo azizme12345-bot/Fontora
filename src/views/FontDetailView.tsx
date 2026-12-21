@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Font } from '../data/fonts';
 import { FontCard } from '../components/FontCard';
+import { GlyphInspector } from '../components/GlyphInspector';
 import { getRichFontDetailContent } from '../utils/fontDetailsContent';
 import {
   Heart,
@@ -273,6 +274,9 @@ export function FontDetailView({
           </div>
         </div>
       </div>
+
+      {/* Glyph & Character Inspector */}
+      <GlyphInspector font={font} />
 
       {/* Rich Structured Article Sections */}
       <article className="space-y-8">

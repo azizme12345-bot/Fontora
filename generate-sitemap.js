@@ -11,6 +11,7 @@ const baseUrl = 'https://fontora-ten.vercel.app';
 export const CORE_PAGES = [
   { path: '', title: 'Fontora - Multilingual Font Platform & Typography Preview', desc: 'Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization.', priority: '1.0', changefreq: 'daily' },
   { path: 'guides', title: 'Typography Guides & Multilingual Font Tutorials | Fontora', desc: 'Original guides on Urdu Nastaleeq vs. Naskh, Arabic calligraphy styles, Hindi Devanagari CSS, font licensing, and mobile installation.', priority: '0.95', changefreq: 'weekly' },
+  { path: 'compare', title: 'Side-by-Side Font Comparison Tool | Fontora', desc: 'Compare any two Urdu, Arabic, Hindi, or English typefaces simultaneously with synchronized custom text and sizing.', priority: '0.9', changefreq: 'weekly' },
   { path: 'fonts', title: 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora', desc: 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.', priority: '0.9', changefreq: 'daily' },
   { path: 'categories', title: 'Font Categories - Nastaleeq, Naskh, Calligraphy & Display | Fontora', desc: 'Browse fonts categorized by artistic style: Nastaleeq, Naskh, Arabic Calligraphy, Serif, Sans-Serif, and Handwriting.', priority: '0.8', changefreq: 'weekly' },
   { path: 'popular-fonts', title: 'Popular Fonts - Multilingual Typefaces | Fontora', desc: 'Explore popular Urdu Nastaleeq, Arabic, Hindi, and English fonts on Fontora.', priority: '0.9', changefreq: 'daily' },
