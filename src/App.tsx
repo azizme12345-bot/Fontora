@@ -12,68 +12,97 @@ import { AboutView } from './views/AboutView';
 import { PrivacyPolicyView } from './views/PrivacyPolicyView';
 import { TermsView } from './views/TermsView';
 import { ContactView } from './views/ContactView';
+import { GuidesView } from './views/GuidesView';
+import { GuideDetailView } from './views/GuideDetailView';
+import { TYPOGRAPHY_GUIDES, TypographyGuide, getGuideBySlug } from './data/guides';
 import { downloadFontFile } from './utils/downloadFont';
 
-function parseRouteFromUrl(): { route: string; font: Font | null; params?: { language?: string; category?: string } } {
+// Map each unique fontFileUrl to its single highest-popularity canonical font page
+const PRIMARY_FONT_BY_URL = new Map<string, Font>();
+[...FONTS_DATA]
+  .sort((a, b) => b.popularity - a.popularity)
+  .forEach((f) => {
+    if (!PRIMARY_FONT_BY_URL.has(f.fontFileUrl)) {
+      PRIMARY_FONT_BY_URL.set(f.fontFileUrl, f);
+    }
+  });
+
+function parseRouteFromUrl(): {
+  route: string;
+  font: Font | null;
+  guide: TypographyGuide | null;
+  params?: { language?: string; category?: string };
+} {
   if (typeof window === 'undefined' || !window.location) {
-    return { route: 'home', font: null };
+    return { route: 'home', font: null, guide: null };
   }
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
 
   if (path === '' || path === '/' || path === '/home') {
-    return { route: 'home', font: null };
+    return { route: 'home', font: null, guide: null };
   }
   if (path === '/fonts') {
-    return { route: 'fonts', font: null };
+    return { route: 'fonts', font: null, guide: null };
   }
   if (path === '/categories') {
-    return { route: 'categories', font: null };
+    return { route: 'categories', font: null, guide: null };
   }
   if (path === '/popular-fonts') {
-    return { route: 'popular-fonts', font: null };
+    return { route: 'popular-fonts', font: null, guide: null };
   }
   if (path === '/urdu-fonts') {
-    return { route: 'urdu-fonts', font: null, params: { language: 'Urdu' } };
+    return { route: 'urdu-fonts', font: null, guide: null, params: { language: 'Urdu' } };
   }
   if (path === '/arabic-fonts') {
-    return { route: 'arabic-fonts', font: null, params: { language: 'Arabic' } };
+    return { route: 'arabic-fonts', font: null, guide: null, params: { language: 'Arabic' } };
   }
   if (path === '/hindi-fonts') {
-    return { route: 'hindi-fonts', font: null, params: { language: 'Hindi' } };
+    return { route: 'hindi-fonts', font: null, guide: null, params: { language: 'Hindi' } };
   }
   if (path === '/english-fonts') {
-    return { route: 'english-fonts', font: null, params: { language: 'English' } };
+    return { route: 'english-fonts', font: null, guide: null, params: { language: 'English' } };
   }
   if (path === '/roman-urdu-fonts') {
-    return { route: 'roman-urdu-fonts', font: null, params: { language: 'Roman Urdu' } };
+    return { route: 'roman-urdu-fonts', font: null, guide: null, params: { language: 'Roman Urdu' } };
+  }
+  if (path === '/guides') {
+    return { route: 'guides', font: null, guide: null };
+  }
+  if (path.startsWith('/guides/')) {
+    const slug = path.replace('/guides/', '');
+    const foundGuide = getGuideBySlug(slug);
+    if (foundGuide) {
+      return { route: 'guide-detail', font: null, guide: foundGuide };
+    }
+    return { route: 'guides', font: null, guide: null };
   }
   if (path === '/about' || path === '/about-us') {
-    return { route: 'about', font: null };
+    return { route: 'about', font: null, guide: null };
   }
   if (path === '/privacy-policy') {
-    return { route: 'privacy-policy', font: null };
+    return { route: 'privacy-policy', font: null, guide: null };
   }
   if (path === '/terms' || path === '/terms-of-service') {
-    return { route: 'terms', font: null };
+    return { route: 'terms', font: null, guide: null };
   }
   if (path === '/contact' || path === '/contact-us') {
-    return { route: 'contact', font: null };
+    return { route: 'contact', font: null, guide: null };
   }
   if (path === '/favorites') {
-    return { route: 'favorites', font: null };
+    return { route: 'favorites', font: null, guide: null };
   }
   if (path.startsWith('/fonts/')) {
     const slug = path.replace('/fonts/', '');
     const found = FONTS_DATA.find((f) => f.slug === slug || f.id === slug);
     if (found) {
-      return { route: 'font-detail', font: found };
+      return { route: 'font-detail', font: found, guide: null };
     }
-    return { route: 'fonts', font: null };
+    return { route: 'fonts', font: null, guide: null };
   }
-  return { route: 'home', font: null };
+  return { route: 'home', font: null, guide: null };
 }
 
-function updateMetadata(route: string, font: Font | null) {
+function updateMetadata(route: string, font: Font | null, guide: TypographyGuide | null) {
   if (typeof document === 'undefined') return;
   const baseUrl = 'https://fontora-ten.vercel.app';
   let title = 'Fontora - Multilingual Font Platform & Typography Preview';
@@ -84,7 +113,17 @@ function updateMetadata(route: string, font: Font | null) {
   if (route === 'font-detail' && font) {
     title = `${font.name} - Free Download & Live Preview | Fontora`;
     desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
-    canonical = `${baseUrl}/fonts/${font.slug}`;
+    const primaryFont = PRIMARY_FONT_BY_URL.get(font.fontFileUrl) || font;
+    canonical = `${baseUrl}/fonts/${primaryFont.slug}`;
+    robots = primaryFont.slug === font.slug ? 'index, follow' : 'noindex, follow';
+  } else if (route === 'guides') {
+    title = 'Typography Guides & Multilingual Font Tutorials | Fontora';
+    desc = 'Original guides on Urdu Nastaleeq vs. Naskh, Arabic calligraphy styles, Hindi Devanagari CSS, font licensing, and mobile installation.';
+    canonical = `${baseUrl}/guides`;
+  } else if (route === 'guide-detail' && guide) {
+    title = `${guide.title} | Fontora`;
+    desc = guide.metaDescription;
+    canonical = `${baseUrl}/guides/${guide.slug}`;
   } else if (route === 'fonts') {
     title = 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora';
     desc = 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.';
@@ -149,6 +188,8 @@ function updateMetadata(route: string, font: Font | null) {
   if (ogTitle) ogTitle.setAttribute('content', title);
   const ogDesc = document.querySelector('meta[property="og:description"]');
   if (ogDesc) ogDesc.setAttribute('content', desc);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', canonical);
   const canonicalTag = document.querySelector('link[rel="canonical"]');
   if (canonicalTag) canonicalTag.setAttribute('href', canonical);
 }
@@ -162,6 +203,7 @@ export default function App({ initialRoute }: AppProps) {
   const [currentRoute, setCurrentRoute] = useState<string>(initialRoute || initial.route);
   const [routeParams, setRouteParams] = useState<{ language?: string; category?: string }>(initial.params || {});
   const [selectedFont, setSelectedFont] = useState<Font | null>(initial.font);
+  const [selectedGuide, setSelectedGuide] = useState<TypographyGuide | null>(initial.guide);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -212,6 +254,7 @@ export default function App({ initialRoute }: AppProps) {
       const parsed = parseRouteFromUrl();
       setCurrentRoute(parsed.route);
       setSelectedFont(parsed.font);
+      setSelectedGuide(parsed.guide);
       setRouteParams(parsed.params || {});
     };
     window.addEventListener('popstate', handlePopState);
@@ -220,8 +263,8 @@ export default function App({ initialRoute }: AppProps) {
 
   // Update dynamic document title, description, and canonical URL
   useEffect(() => {
-    updateMetadata(currentRoute, selectedFont);
-  }, [currentRoute, selectedFont]);
+    updateMetadata(currentRoute, selectedFont, selectedGuide);
+  }, [currentRoute, selectedFont, selectedGuide]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -246,8 +289,27 @@ export default function App({ initialRoute }: AppProps) {
   }, []);
 
   const navigate = (route: string, params?: { language?: string; category?: string }) => {
+    if (route.startsWith('guides/')) {
+      const slug = route.replace('guides/', '');
+      const foundGuide = getGuideBySlug(slug);
+      if (foundGuide) {
+        setSelectedFont(null);
+        setSelectedGuide(foundGuide);
+        setCurrentRoute('guide-detail');
+        setRouteParams({});
+        const path = `/guides/${foundGuide.slug}`;
+        if (typeof window !== 'undefined' && window.location.pathname !== path) {
+          window.history.pushState({}, '', path);
+        }
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+    }
     setCurrentRoute(route);
     setSelectedFont(null);
+    setSelectedGuide(null);
     if (params) {
       setRouteParams(params);
     } else {
@@ -264,6 +326,7 @@ export default function App({ initialRoute }: AppProps) {
 
   const handleSelectFont = (font: Font) => {
     setSelectedFont(font);
+    setSelectedGuide(null);
     setCurrentRoute('font-detail');
     const path = `/fonts/${font.slug}`;
     if (typeof window !== 'undefined' && window.location.pathname !== path) {
@@ -444,6 +507,17 @@ export default function App({ initialRoute }: AppProps) {
             onSelectFont={handleSelectFont}
             onDownload={handleDownloadFont}
             navigate={navigate}
+          />
+        )}
+
+        {currentRoute === 'guides' && <GuidesView navigate={navigate} />}
+
+        {currentRoute === 'guide-detail' && selectedGuide && (
+          <GuideDetailView
+            guide={selectedGuide}
+            allFonts={FONTS_DATA}
+            navigate={navigate}
+            onSelectFont={handleSelectFont}
           />
         )}
 

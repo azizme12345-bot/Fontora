@@ -15,11 +15,8 @@ export function Footer({ navigate }: FooterProps) {
                 e.preventDefault();
                 navigate('home');
               }}
-              className="flex items-center gap-2.5 group"
+              className="flex items-center group"
             >
-              <span className="w-8 h-8 rounded-lg bg-[#0070F3] text-white flex items-center justify-center font-extrabold text-base shadow-xs group-hover:bg-[#1A7EF7] transition-colors">
-                F
-              </span>
               <span className="font-bold text-xl text-white tracking-tight">
                 Fontora
               </span>
@@ -54,6 +51,11 @@ export function Footer({ navigate }: FooterProps) {
               <li>
                 <a href="/popular-fonts" onClick={(e) => { e.preventDefault(); navigate('popular-fonts'); }} className="hover:text-white transition-colors">
                   Popular &amp; Top Fonts
+                </a>
+              </li>
+              <li>
+                <a href="/guides" onClick={(e) => { e.preventDefault(); navigate('guides'); }} className="hover:text-white transition-colors">
+                  Typography Guides
                 </a>
               </li>
             </ul>

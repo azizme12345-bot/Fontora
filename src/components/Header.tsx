@@ -25,19 +25,25 @@ export function Header({
     setMobileMenuOpen(false);
   };
 
-  const navLinkClass = (route: string) =>
-    `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-neutral-900 dark:hover:text-white ${
-      currentRoute === route
+  const navLinkClass = (route: string) => {
+    const isActive =
+      currentRoute === route || (route === 'guides' && currentRoute === 'guide-detail');
+    return `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-neutral-900 dark:hover:text-white ${
+      isActive
         ? 'text-neutral-900 dark:text-white font-semibold after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#0070F3]'
         : 'text-neutral-600 dark:text-slate-300'
     }`;
+  };
 
-  const mobileLinkClass = (route: string) =>
-    `block w-full text-left px-4 py-3 rounded-lg font-medium text-sm transition-colors ${
-      currentRoute === route
+  const mobileLinkClass = (route: string) => {
+    const isActive =
+      currentRoute === route || (route === 'guides' && currentRoute === 'guide-detail');
+    return `block w-full text-left px-4 py-3 rounded-lg font-medium text-sm transition-colors ${
+      isActive
         ? 'bg-[#0070F3] text-white font-semibold'
         : 'text-neutral-700 hover:bg-neutral-100 dark:text-slate-200 dark:hover:bg-white/10'
     }`;
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-white dark:bg-[#061322] text-neutral-900 dark:text-white border-b border-slate-200 dark:border-white/10 shadow-sm transition-colors">
@@ -49,12 +55,9 @@ export function Header({
             e.preventDefault();
             handleNav('home');
           }}
-          className="flex items-center gap-2.5 cursor-pointer group shrink-0"
+          className="flex items-center cursor-pointer group shrink-0"
           aria-label="Fontora Home"
         >
-          <span className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-[#0070F3] text-white flex items-center justify-center font-extrabold text-base shadow-xs group-hover:bg-neutral-800 dark:group-hover:bg-[#1A7EF7] transition-colors">
-            F
-          </span>
           <span className="font-bold text-lg sm:text-xl tracking-tight text-neutral-900 dark:text-white whitespace-nowrap">
             Fontora
           </span>
@@ -91,6 +94,16 @@ export function Header({
             className={navLinkClass('categories')}
           >
             Categories
+          </a>
+          <a
+            href="/guides"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('guides');
+            }}
+            className={navLinkClass('guides')}
+          >
+            Guides
           </a>
           <a
             href="/about"
@@ -215,6 +228,9 @@ export function Header({
           </a>
           <a href="/popular-fonts" onClick={(e) => { e.preventDefault(); handleNav('popular-fonts'); }} className={mobileLinkClass('popular-fonts')}>
             Popular Fonts
+          </a>
+          <a href="/guides" onClick={(e) => { e.preventDefault(); handleNav('guides'); }} className={mobileLinkClass('guides')}>
+            Typography Guides
           </a>
           <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className={mobileLinkClass('about')}>
             About Us

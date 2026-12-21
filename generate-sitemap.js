@@ -4,11 +4,13 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './src/App.tsx';
 import { FONTS_DATA } from './src/data/fonts.ts';
+import { TYPOGRAPHY_GUIDES } from './src/data/guides.ts';
 
 const baseUrl = 'https://fontora-ten.vercel.app';
 
 export const CORE_PAGES = [
   { path: '', title: 'Fontora - Multilingual Font Platform & Typography Preview', desc: 'Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization.', priority: '1.0', changefreq: 'daily' },
+  { path: 'guides', title: 'Typography Guides & Multilingual Font Tutorials | Fontora', desc: 'Original guides on Urdu Nastaleeq vs. Naskh, Arabic calligraphy styles, Hindi Devanagari CSS, font licensing, and mobile installation.', priority: '0.95', changefreq: 'weekly' },
   { path: 'fonts', title: 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora', desc: 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.', priority: '0.9', changefreq: 'daily' },
   { path: 'categories', title: 'Font Categories - Nastaleeq, Naskh, Calligraphy & Display | Fontora', desc: 'Browse fonts categorized by artistic style: Nastaleeq, Naskh, Arabic Calligraphy, Serif, Sans-Serif, and Handwriting.', priority: '0.8', changefreq: 'weekly' },
   { path: 'popular-fonts', title: 'Popular Fonts - Multilingual Typefaces | Fontora', desc: 'Explore popular Urdu Nastaleeq, Arabic, Hindi, and English fonts on Fontora.', priority: '0.9', changefreq: 'daily' },
@@ -39,6 +41,17 @@ const VALID_FONTS = FONTS_DATA.filter((font) => {
   seenFontSlugs.add(slug);
   return true;
 });
+
+// Select one single canonical primary font per unique fontFileUrl for sitemap & indexing
+const PRIMARY_FONT_BY_URL = new Map();
+[...VALID_FONTS]
+  .sort((a, b) => b.popularity - a.popularity)
+  .forEach((font) => {
+    if (!PRIMARY_FONT_BY_URL.has(font.fontFileUrl)) {
+      PRIMARY_FONT_BY_URL.set(font.fontFileUrl, font);
+    }
+  });
+const CANONICAL_SITEMAP_FONTS = Array.from(PRIMARY_FONT_BY_URL.values());
 
 const today = new Date().toISOString().split('T')[0];
 
@@ -71,13 +84,23 @@ PUBLIC_SITEMAP_PAGES.forEach(page => {
   xml += `  </url>\n`;
 });
 
-VALID_FONTS.forEach(font => {
+TYPOGRAPHY_GUIDES.forEach(guide => {
+  const url = `${baseUrl}/guides/${guide.slug}`;
+  xml += `  <url>\n`;
+  xml += `    <loc>${escapeXml(url)}</loc>\n`;
+  xml += `    <lastmod>${guide.updatedDate || today}</lastmod>\n`;
+  xml += `    <changefreq>monthly</changefreq>\n`;
+  xml += `    <priority>0.9</priority>\n`;
+  xml += `  </url>\n`;
+});
+
+CANONICAL_SITEMAP_FONTS.forEach(font => {
   const url = `${baseUrl}/fonts/${font.slug}`;
   xml += `  <url>\n`;
   xml += `    <loc>${escapeXml(url)}</loc>\n`;
   xml += `    <lastmod>${today}</lastmod>\n`;
   xml += `    <changefreq>weekly</changefreq>\n`;
-  xml += `    <priority>0.8</priority>\n`;
+  xml += `    <priority>0.75</priority>\n`;
   xml += `  </url>\n`;
 });
 
@@ -143,6 +166,8 @@ if (fs.existsSync(distDir)) {
         let activeRoute = routePath === '' ? 'home' : routePath;
         if (routePath.startsWith('fonts/')) {
           activeRoute = 'font-detail';
+        } else if (routePath.startsWith('guides/')) {
+          activeRoute = 'guide-detail';
         }
         appHtml = renderToString(React.createElement(App, { initialRoute: activeRoute }));
       } catch (err) {
@@ -182,17 +207,28 @@ if (fs.existsSync(distDir)) {
       renderAndSave(page.path, page.title, page.desc, canonical, page.robots || 'index, follow');
     });
 
-    // Prerender valid font detail pages
+    // Prerender original typography guides
+    TYPOGRAPHY_GUIDES.forEach(guide => {
+      const routePath = `guides/${guide.slug}`;
+      const title = `${guide.title} | Fontora`;
+      const desc = guide.metaDescription;
+      const canonical = `${baseUrl}/guides/${guide.slug}`;
+      renderAndSave(routePath, title, desc, canonical, 'index, follow');
+    });
+
+    // Prerender font detail pages (canonical + index only for unique font files)
     VALID_FONTS.forEach(font => {
       const routePath = `fonts/${font.slug}`;
       const title = `${font.name} - Free Download & Live Preview | Fontora`;
       const desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
-      const canonical = `${baseUrl}/fonts/${font.slug}`;
-      renderAndSave(routePath, title, desc, canonical);
+      const primary = PRIMARY_FONT_BY_URL.get(font.fontFileUrl) || font;
+      const canonical = `${baseUrl}/fonts/${primary.slug}`;
+      const robots = primary.slug === font.slug ? 'index, follow' : 'noindex, follow';
+      renderAndSave(routePath, title, desc, canonical, robots);
     });
 
-    console.log(`Successfully prerendered ${CORE_PAGES.length} core pages and ${VALID_FONTS.length} font detail pages into dist/`);
+    console.log(`Successfully prerendered ${CORE_PAGES.length} core pages, ${TYPOGRAPHY_GUIDES.length} typography guides, and ${VALID_FONTS.length} font pages into dist/`);
   }
 }
 
-console.log(`Sitemap generated with ${PUBLIC_SITEMAP_PAGES.length + VALID_FONTS.length} URLs (excluded ${CORE_PAGES.length - PUBLIC_SITEMAP_PAGES.length} non-public route(s)).`);
+console.log(`Sitemap generated with ${PUBLIC_SITEMAP_PAGES.length + TYPOGRAPHY_GUIDES.length + CANONICAL_SITEMAP_FONTS.length} high-value URLs (${VALID_FONTS.length - CANONICAL_SITEMAP_FONTS.length} duplicate-file font aliases set to noindex, follow).`);

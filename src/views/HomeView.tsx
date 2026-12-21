@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Font } from '../data/fonts';
 import { FontCard } from '../components/FontCard';
 import { SeoHelpfulContent } from '../components/SeoHelpfulContent';
-import { Search, ArrowRight, ShieldCheck, Zap, Globe2 } from 'lucide-react';
+import { TYPOGRAPHY_GUIDES } from '../data/guides';
+import { Search, ArrowRight, ShieldCheck, Zap, Globe2, Clock } from 'lucide-react';
 
 interface HomeViewProps {
   fonts: Font[];
@@ -158,6 +159,64 @@ export function HomeView({
               onSelectFont={onSelectFont}
               onDownload={onDownload}
             />
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Typography Guides Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex items-end justify-between border-b border-slate-200 dark:border-[#1B3552] pb-4 gap-4">
+          <div>
+            <h2 className="text-2xl font-bold text-[#0A2540] dark:text-white tracking-tight">
+              Typography Guides &amp; Tutorials
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-1">
+              Original articles on Urdu Nastaleeq, Arabic scripts, Devanagari shaping, CSS performance, and font licensing
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate('guides')}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A2540] hover:bg-[#103457] dark:bg-[#0070F3] dark:hover:bg-[#005CC8] text-white text-xs font-semibold transition-colors cursor-pointer group whitespace-nowrap shrink-0 shadow-2xs"
+          >
+            <span>All Guides</span>
+            <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {TYPOGRAPHY_GUIDES.slice(0, 4).map((guide) => (
+            <a
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigate(`guides/${guide.slug}`);
+              }}
+              className="fontora-card p-5 flex flex-col justify-between gap-4 hover:border-[#0070F3]/60 transition-all duration-150 group"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#0070F3] dark:text-[#60A5FA]">
+                    {guide.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                    <Clock className="w-3 h-3" />
+                    {guide.readTime}
+                  </span>
+                </div>
+                <h3 className="font-bold text-sm text-[#0A2540] dark:text-white leading-snug group-hover:text-[#0070F3] dark:group-hover:text-[#60A5FA] transition-colors">
+                  {guide.shortTitle}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                  {guide.excerpt}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0070F3] dark:text-[#60A5FA] pt-2 border-t border-slate-100 dark:border-[#1B3552]">
+                <span>Read article</span>
+                <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </a>
           ))}
         </div>
       </section>
