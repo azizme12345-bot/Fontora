@@ -51,14 +51,14 @@ export function ContactView() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       {/* Header */}
-      <div className="text-center space-y-3 border-b border-slate-200 dark:border-[#1B3552] pb-8">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#0070F3] dark:text-[#60A5FA]">
+      <div className="text-center space-y-3 border-b border-slate-200 dark:border-[#27272A] pb-8">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-[#818CF8]">
           Get in Touch
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540] dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] dark:text-white tracking-tight">
           Contact Us &amp; Support
         </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-600 dark:text-zinc-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Have feedback, a font submission, a privacy question, or a licensing inquiry? Reach out to the Fontora team directly.
         </p>
       </div>
@@ -67,45 +67,45 @@ export function ContactView() {
         {/* Info Column */}
         <div className="space-y-6 md:col-span-1">
           <div className="fontora-card p-6 space-y-4">
-            <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-[#FAFAFA] dark:bg-[#18181B] text-[#4F46E5] dark:text-[#818CF8] border border-slate-200 dark:border-[#27272A] flex items-center justify-center">
               <MessageSquare className="w-5 h-5" />
             </div>
-            <h2 className="font-bold text-[#0A2540] dark:text-white text-lg">Inquiry Types</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <h2 className="font-bold text-[#18181B] dark:text-white text-lg">Inquiry Types</h2>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
               We welcome inquiries from typography designers, creators, and publishers for:
             </p>
-            <ul className="text-xs space-y-2.5 text-slate-600 dark:text-slate-300">
+            <ul className="text-xs space-y-2.5 text-slate-600 dark:text-zinc-300">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] dark:text-[#60A5FA] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8] shrink-0" />
                 <span>Font Submissions &amp; Updates</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] dark:text-[#60A5FA] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8] shrink-0" />
                 <span>Designer Attribution Queries</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] dark:text-[#60A5FA] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8] shrink-0" />
                 <span>DMCA &amp; Copyright Notices</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] dark:text-[#60A5FA] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4F46E5] dark:text-[#818CF8] shrink-0" />
                 <span>Privacy &amp; Technical Feedback</span>
               </li>
             </ul>
           </div>
 
           <div className="fontora-card p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[#0A2540] dark:text-white font-bold text-sm">
-              <Mail className="w-4 h-4 text-[#0070F3] dark:text-[#60A5FA]" />
+            <div className="flex items-center gap-2 text-[#18181B] dark:text-white font-bold text-sm">
+              <Mail className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />
               <span>Direct Support Email</span>
             </div>
-            <p className="text-xs font-mono text-slate-700 dark:text-slate-200 break-all">
+            <p className="text-xs font-mono text-slate-700 dark:text-zinc-200 break-all">
               {contactEmail}
             </p>
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="w-full py-2 px-3 bg-[#F7F9FC] hover:bg-slate-100 dark:bg-[#08192B] dark:hover:bg-[#102A45] text-[#0A2540] dark:text-slate-200 border border-slate-200 dark:border-[#1B3552] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-2 px-3 bg-[#FAFAFA] hover:bg-slate-100 dark:bg-[#18181B] dark:hover:bg-[#18181B] text-[#18181B] dark:text-zinc-200 border border-slate-200 dark:border-[#27272A] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
@@ -113,11 +113,11 @@ export function ContactView() {
           </div>
 
           <div className="fontora-card p-6 space-y-3">
-            <div className="flex items-center gap-2 text-[#0A2540] dark:text-white font-bold text-sm">
-              <ShieldCheck className="w-4 h-4 text-[#0070F3] dark:text-[#60A5FA]" />
+            <div className="flex items-center gap-2 text-[#18181B] dark:text-white font-bold text-sm">
+              <ShieldCheck className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />
               <span>Response Commitment</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
               We prioritize copyright, licensing, and privacy verification inquiries and aim to respond to all legitimate requests within 2 business days.
             </p>
           </div>
@@ -125,8 +125,8 @@ export function ContactView() {
 
         {/* Contact Form Column */}
         <div className="fontora-card p-8 md:col-span-2 space-y-6">
-          <div className="flex items-center gap-2 text-[#0A2540] dark:text-white font-bold text-lg border-b border-slate-100 dark:border-[#1B3552] pb-4">
-            <Send className="w-5 h-5 text-[#0070F3] dark:text-[#60A5FA]" />
+          <div className="flex items-center gap-2 text-[#18181B] dark:text-white font-bold text-lg border-b border-slate-100 dark:border-[#27272A] pb-4">
+            <Send className="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8]" />
             <h2>Send a Direct Message</h2>
           </div>
 
@@ -149,7 +149,7 @@ export function ContactView() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="text-xs font-semibold text-[#0A2540] dark:text-slate-200 block mb-1.5">
+                  <label htmlFor="contact-name" className="text-xs font-semibold text-[#18181B] dark:text-zinc-200 block mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -159,11 +159,11 @@ export function ContactView() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Ali Khan"
-                    className="w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg px-4 py-2.5 text-sm text-[#0A2540] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3]"
+                    className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-[#18181B] dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="text-xs font-semibold text-[#0A2540] dark:text-slate-200 block mb-1.5">
+                  <label htmlFor="contact-email" className="text-xs font-semibold text-[#18181B] dark:text-zinc-200 block mb-1.5">
                     Your Email Address *
                   </label>
                   <input
@@ -173,20 +173,20 @@ export function ContactView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg px-4 py-2.5 text-sm text-[#0A2540] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3]"
+                    className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-[#18181B] dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-subject" className="text-xs font-semibold text-[#0A2540] dark:text-slate-200 block mb-1.5">
+                <label htmlFor="contact-subject" className="text-xs font-semibold text-[#18181B] dark:text-zinc-200 block mb-1.5">
                   Subject / Topic *
                 </label>
                 <select
                   id="contact-subject"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg px-4 py-2.5 text-sm text-[#0A2540] dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3]"
+                  className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-[#18181B] dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
                 >
                   <option value="General Inquiry">General Typography Inquiry</option>
                   <option value="Font Submission">New Font Submission</option>
@@ -198,7 +198,7 @@ export function ContactView() {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="text-xs font-semibold text-[#0A2540] dark:text-slate-200 block mb-1.5">
+                <label htmlFor="contact-message" className="text-xs font-semibold text-[#18181B] dark:text-zinc-200 block mb-1.5">
                   Message Details *
                 </label>
                 <textarea
@@ -208,13 +208,13 @@ export function ContactView() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Describe your inquiry, requested font name, or question in detail..."
-                  className="w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg p-4 text-sm text-[#0A2540] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3] resize-none"
+                  className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg p-4 text-sm text-[#18181B] dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 bg-[#0070F3] hover:bg-[#005CC8] text-white rounded-lg text-sm font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white rounded-lg text-sm font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Inquiry</span>

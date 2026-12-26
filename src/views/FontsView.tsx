@@ -95,17 +95,17 @@ export function FontsView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       {/* Page Title */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#1B3552] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#27272A] pb-6">
         <div>
-          <span className="text-xs font-semibold text-[#0070F3] dark:text-[#60A5FA] uppercase tracking-wider block">
+          <span className="text-xs font-semibold text-[#4F46E5] dark:text-[#818CF8] uppercase tracking-wider block">
             {popularOnly ? 'Featured Collection' : 'Font Directory'}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540] dark:text-white mt-1.5 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] dark:text-white mt-1.5 tracking-tight">
             {currentTitle}
           </h1>
-          <p className="text-slate-600 dark:text-slate-300 text-sm mt-1.5">{currentSubtitle}</p>
+          <p className="text-slate-600 dark:text-zinc-300 text-sm mt-1.5">{currentSubtitle}</p>
           {pageDetail && (
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl mt-3">
+            <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-3xl mt-3">
               {pageDetail}
             </p>
           )}
@@ -113,13 +113,13 @@ export function FontsView({
 
         {/* Sort dropdown */}
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 flex items-center gap-1.5">
             <ArrowUpDown className="w-3.5 h-3.5" /> Sort by:
           </span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-white dark:bg-[#0B1E33] border border-slate-200 dark:border-[#1B3552] rounded-lg px-3 py-2 text-xs font-semibold text-[#0A2540] dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-[#0070F3] cursor-pointer shadow-2xs"
+            className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-[#27272A] rounded-lg px-3 py-2 text-xs font-semibold text-[#18181B] dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] cursor-pointer shadow-2xs"
           >
             <option value="popularity">Most Popular</option>
             <option value="name">Alphabetical (A-Z)</option>
@@ -130,19 +130,19 @@ export function FontsView({
       {/* Filter and Search Card */}
       <div className="fontora-card p-6 space-y-6">
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 dark:text-slate-500" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 dark:text-zinc-500" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search fonts by name, style, or keywords (e.g., Nastaleeq, Amiri, Sans)..."
-            className="w-full bg-[#F7F9FC] dark:bg-[#061322] border border-slate-200 dark:border-[#1B3552] rounded-lg pl-12 pr-10 py-3 text-[#0A2540] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-[#0070F3]"
+            className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg pl-12 pr-10 py-3 text-[#18181B] dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#0A2540] dark:hover:text-slate-200 rounded-lg cursor-pointer"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#18181B] dark:hover:text-slate-200 rounded-lg cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-4 h-4" />
@@ -153,7 +153,7 @@ export function FontsView({
         {/* Language Tabs */}
         {!popularOnly && (
           <div className="space-y-2.5">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
+            <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 block">
               Filter by Language
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -162,8 +162,8 @@ export function FontsView({
                 onClick={() => handleLanguageChange('All')}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
                   selectedLanguage === 'All'
-                    ? 'bg-[#0070F3] text-white shadow-2xs'
-                    : 'bg-[#F7F9FC] text-[#0A2540] border border-slate-200 hover:bg-slate-100 dark:bg-[#08192B] dark:text-slate-300 dark:border-[#1B3552] dark:hover:bg-[#102A45]'
+                    ? 'bg-[#4F46E5] text-white shadow-2xs'
+                    : 'bg-[#FAFAFA] text-[#18181B] border border-slate-200 hover:bg-slate-100 dark:bg-[#18181B] dark:text-zinc-300 dark:border-[#27272A] dark:hover:bg-[#18181B]'
                 }`}
               >
                 All Languages ({fonts.length})
@@ -177,8 +177,8 @@ export function FontsView({
                     onClick={() => handleLanguageChange(lang)}
                     className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
                       selectedLanguage === lang
-                        ? 'bg-[#0070F3] text-white shadow-2xs'
-                        : 'bg-[#F7F9FC] text-[#0A2540] border border-slate-200 hover:bg-slate-100 dark:bg-[#08192B] dark:text-slate-300 dark:border-[#1B3552] dark:hover:bg-[#102A45]'
+                        ? 'bg-[#4F46E5] text-white shadow-2xs'
+                        : 'bg-[#FAFAFA] text-[#18181B] border border-slate-200 hover:bg-slate-100 dark:bg-[#18181B] dark:text-zinc-300 dark:border-[#27272A] dark:hover:bg-[#18181B]'
                     }`}
                   >
                     {lang} ({count})
@@ -191,8 +191,8 @@ export function FontsView({
 
         {/* Category Tabs */}
         {categoriesForLang.length > 0 && (
-          <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-[#1B3552]">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block">
+          <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-[#27272A]">
+            <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 block">
               {selectedLanguage} Categories
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -201,8 +201,8 @@ export function FontsView({
                 onClick={() => setSelectedCategory('All')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   selectedCategory === 'All'
-                    ? 'bg-[#0A2540] text-white dark:bg-[#0070F3]'
-                    : 'bg-[#F7F9FC] text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-[#08192B] dark:text-slate-300 dark:border-[#1B3552] dark:hover:bg-[#102A45]'
+                    ? 'bg-[#18181B] text-white dark:bg-[#4F46E5]'
+                    : 'bg-[#FAFAFA] text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-[#18181B] dark:text-zinc-300 dark:border-[#27272A] dark:hover:bg-[#18181B]'
                 }`}
               >
                 All {selectedLanguage}
@@ -214,8 +214,8 @@ export function FontsView({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#0070F3] text-white'
-                      : 'bg-[#F7F9FC] text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-[#08192B] dark:text-slate-300 dark:border-[#1B3552] dark:hover:bg-[#102A45]'
+                      ? 'bg-[#4F46E5] text-white'
+                      : 'bg-[#FAFAFA] text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-[#18181B] dark:text-zinc-300 dark:border-[#27272A] dark:hover:bg-[#18181B]'
                   }`}
                 >
                   {cat}
@@ -227,9 +227,9 @@ export function FontsView({
       </div>
 
       {/* Active filters status */}
-      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium px-1">
+      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 font-medium px-1">
         <span className="tabular-nums">
-          Showing <strong className="text-[#0A2540] dark:text-white">{filteredFonts.length}</strong> fonts
+          Showing <strong className="text-[#18181B] dark:text-white">{filteredFonts.length}</strong> fonts
           {selectedLanguage !== 'All' && ` in ${selectedLanguage}`}
           {selectedCategory !== 'All' && ` (${selectedCategory})`}
         </span>
@@ -241,7 +241,7 @@ export function FontsView({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="text-[#0070F3] dark:text-[#60A5FA] hover:underline font-semibold cursor-pointer"
+            className="text-[#4F46E5] dark:text-[#818CF8] hover:underline font-semibold cursor-pointer"
           >
             Clear all filters
           </button>
@@ -264,11 +264,11 @@ export function FontsView({
         </div>
       ) : (
         <div className="fontora-card p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-[#F7F9FC] dark:bg-[#08192B] rounded-lg flex items-center justify-center mx-auto text-slate-400 dark:text-slate-500">
+          <div className="w-12 h-12 bg-[#FAFAFA] dark:bg-[#18181B] rounded-lg flex items-center justify-center mx-auto text-slate-400 dark:text-zinc-500">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-[#0A2540] dark:text-slate-100">No fonts found</h3>
-          <p className="text-slate-500 dark:text-slate-400 text-sm max-w-md mx-auto">
+          <h3 className="text-lg font-bold text-[#18181B] dark:text-zinc-100">No fonts found</h3>
+          <p className="text-slate-500 dark:text-zinc-400 text-sm max-w-md mx-auto">
             We couldn't find any fonts matching your current search and filter criteria. Try clearing some filters.
           </p>
           <button
@@ -278,7 +278,7 @@ export function FontsView({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 bg-[#0070F3] text-white rounded-lg text-xs font-semibold hover:bg-[#005CC8] transition-colors cursor-pointer"
+            className="px-4 py-2 bg-[#4F46E5] text-white rounded-lg text-xs font-semibold hover:bg-[#4338CA] transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

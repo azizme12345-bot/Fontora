@@ -135,7 +135,7 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
     canonical = `${baseUrl}/compare`;
   } else if (route === 'fonts') {
     title = 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora';
-    desc = 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.';
+    desc = 'Browse 340+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.';
     canonical = `${baseUrl}/fonts`;
   } else if (route === 'categories') {
     title = 'Font Categories - Nastaleeq, Naskh, Calligraphy & Display | Fontora';
@@ -227,14 +227,14 @@ export default function App({ initialRoute }: AppProps) {
     }
   });
 
-  // Dark / Black mode state with localStorage persistence
+  // Dark / Black mode state with localStorage persistence (Dark theme is default on first visit)
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      if (typeof window === 'undefined') return false;
+      if (typeof window === 'undefined') return true;
       const saved = localStorage.getItem('fontora_dark_mode');
-      return saved ? JSON.parse(saved) : false;
+      return saved !== null ? JSON.parse(saved) !== false : true;
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -373,12 +373,12 @@ export default function App({ initialRoute }: AppProps) {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans selection:bg-[#0070F3] selection:text-white transition-colors ${
-      darkMode ? 'bg-[#061322] text-slate-100 dark' : 'bg-[#F7F9FC] text-slate-800'
+    <div className={`min-h-screen flex flex-col font-sans selection:bg-[#6366F1] selection:text-white transition-colors ${
+      darkMode ? 'bg-[#09090B] text-zinc-100 dark' : 'bg-[#FAFAFA] text-zinc-900'
     }`}>
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#0A2540] dark:bg-[#0B1E33] text-white px-5 py-3 rounded-lg shadow-card-hover flex items-center gap-3 text-sm font-semibold border border-white/15">
+        <div className="fixed bottom-6 right-6 z-50 bg-[#18181B] dark:bg-[#18181B] text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-semibold border border-zinc-700/80">
           <span>{toastMessage}</span>
         </div>
       )}

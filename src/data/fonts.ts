@@ -1,3 +1,5 @@
+import { EXTRA_FONTS_DATA } from './extraFonts';
+
 export interface Font {
   id: string;
   name: string;
@@ -2899,5 +2901,6 @@ export const FONTS_DATA: Font[] = [
     isPopular: false,
     fileSize: '1.6 MB',
     weights: ['Light', 'Regular', 'Bold']
-  }
+  },
+  ...EXTRA_FONTS_DATA,
 ];

@@ -4,23 +4,23 @@ export function TermsView() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       {/* Header */}
-      <div className="text-center space-y-3 border-b border-slate-200 dark:border-[#1B3552] pb-8">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#0070F3] dark:text-[#60A5FA]">
+      <div className="text-center space-y-3 border-b border-slate-200 dark:border-[#27272A] pb-8">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-[#818CF8]">
           Legal Agreement
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540] dark:text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] dark:text-white tracking-tight">
           Terms of Service
         </h1>
-        <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-600 dark:text-zinc-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Please review these Terms of Service carefully before browsing, testing, or downloading fonts from Fontora.
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-slate-500 dark:text-zinc-400">
           Last Updated: December 2026 • Effective Worldwide
         </p>
       </div>
 
       {/* Terms Content Sections */}
-      <div className="space-y-6 text-slate-600 dark:text-slate-300 leading-relaxed">
+      <div className="space-y-6 text-slate-600 dark:text-zinc-300 leading-relaxed">
         {[
           {
             icon: FileText,
@@ -81,13 +81,13 @@ export function TermsView() {
           const Icon = section.icon;
           return (
             <section key={section.title} className="fontora-card p-8 space-y-3">
-              <div className="flex items-center gap-3 text-[#0A2540] dark:text-white">
-                <div className="w-10 h-10 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0070F3] dark:text-[#60A5FA] border border-slate-200 dark:border-[#1B3552] flex items-center justify-center">
+              <div className="flex items-center gap-3 text-[#18181B] dark:text-white">
+                <div className="w-10 h-10 rounded-lg bg-[#FAFAFA] dark:bg-[#18181B] text-[#4F46E5] dark:text-[#818CF8] border border-slate-200 dark:border-[#27272A] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h2 className="text-xl font-bold">{section.title}</h2>
               </div>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300">
                 {section.body}
               </p>
             </section>

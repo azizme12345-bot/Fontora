@@ -1,128 +1,122 @@
+import { ShieldCheck, Sparkles, Download } from 'lucide-react';
+
 export function SeoHelpfulContent() {
   return (
-    <div className="fontora-seo-content fontora-card p-7 sm:p-10 mt-8 space-y-8">
-      {/* About Section - Compact Bilingual */}
-      <div className="space-y-3">
-        <h2 className="text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-slate-100 tracking-tight">
-          About Fontora &amp; Multilingual Typography / فونٹورا اور ٹائپوگرافی کا تعارف
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    <div className="border-t border-zinc-200 dark:border-zinc-800 pt-12 space-y-12">
+      {/* Section Heading & 3-Card Highlights */}
+      <section className="space-y-6" aria-labelledby="why-fontora-heading">
+        <div className="max-w-2xl space-y-2">
+          <h2
+            id="why-fontora-heading"
+            className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight"
+          >
+            Why Creators Choose Fontora
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            An independent font library built to help designers, writers, and publishers find dependable typography without clutter or sign-ups.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article className="fontora-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/12 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              Clear &amp; Open Licensing
+            </h3>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Every font lists its license clearly so you know right away whether it fits personal artwork, client branding, websites, or published print work.
+            </p>
+          </article>
+
+          <article className="fontora-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/12 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <Sparkles className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              Test With Real Words
+            </h3>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Type your own headline, quote, or brand name in Urdu, Arabic, Hindi, English, or Roman Urdu to see how each typeface feels before downloading.
+            </p>
+          </article>
+
+          <article className="fontora-card p-6 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/12 border border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <Download className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
+              Ready for Every Project
+            </h3>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Download clean font files directly for desktop design software, mobile editing apps, social media graphics, and modern websites with zero waiting.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* Editorial Guide Block */}
+      <article className="fontora-card p-6 sm:p-8 space-y-4">
+        <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          How to Pick and Pair Fonts for Your Next Design
+        </h3>
+        <div className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-4xl">
           <p>
-            Fontora is a curated typography platform built for graphic designers, digital publishers, and web creators. Delivering a responsive <strong>Modern Font Preview</strong> engine, a high-fidelity <strong>Unicode Font Toolkit</strong>, and a dynamic <strong>Text Customizer</strong>, Fontora enables instant ligature and weight testing for Urdu Nastaleeq, Arabic, Hindi, English, and Roman Urdu fonts before direct one-click downloading.
+            Great typography gives every design an immediate sense of mood and clarity. Start by choosing one expressive typeface for headlines, posters, or thumbnails, then match it with a calm, clean companion font for longer paragraphs so readers stay comfortable from start to finish.
           </p>
-          <p className="rtl text-right" dir="rtl">
-            فونٹورا گرافک ڈیزائنرز، پبلشرز اور ڈیجیٹل تخلیق کاروں کے لیے ایک جدید ٹائپوگرافی پلیٹ فارم ہے۔ یہاں آپ <strong>ٹائپوگرافی پریویو</strong>، طاقتور <strong>یونیکوڈ فونٹ ٹول کٹ</strong> اور <strong>ٹیکسٹ کسٹمائزر</strong> کے ذریعے اردو، عربی، ہندی، انگریزی اور رومن اردو فونٹس کو ڈاؤن لوڈ کرنے سے پہلے براہِ راست ٹیسٹ کر سکتے ہیں۔
+          <p>
+            Before committing to a final style, preview your actual title and body text side by side on both large and small sizes. What looks bold on a desktop banner can feel tight on a phone screen—testing real sentences takes a few seconds and makes the finished layout look intentional and polished.
           </p>
         </div>
-      </div>
+      </article>
 
-      {/* Script Quick-Reference Comparison Table */}
-      <div className="border-t border-slate-200/80 dark:border-[#1B3552] pt-6 space-y-4">
-        <h3 className="text-base sm:text-lg font-bold text-[#0A2540] dark:text-slate-100">
-          Multilingual Script Quick-Reference Guide
+      {/* Frequently Asked Questions */}
+      <section className="space-y-5" aria-labelledby="faq-heading">
+        <h3
+          id="faq-heading"
+          className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100"
+        >
+          Frequently Asked Questions
         </h3>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Each writing system uses distinct baseline mechanics, line-height minimums, and OpenType shaping features. Use this reference before embedding fonts on your website or exporting print artwork.
-        </p>
-        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#1B3552]">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead>
-              <tr className="bg-[#F7F9FC] dark:bg-[#08192B] text-[#0A2540] dark:text-white border-b border-slate-200 dark:border-[#1B3552]">
-                <th className="px-4 py-3 font-bold whitespace-nowrap">Script</th>
-                <th className="px-4 py-3 font-bold whitespace-nowrap">Direction</th>
-                <th className="px-4 py-3 font-bold whitespace-nowrap">Line Height</th>
-                <th className="px-4 py-3 font-bold whitespace-nowrap">Best Use Cases</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#1B3552] bg-white dark:bg-[#0B1E33]">
-              <tr className="text-slate-600 dark:text-slate-300">
-                <td className="px-4 py-3 font-semibold text-[#0A2540] dark:text-slate-100">Urdu Nastaleeq</td>
-                <td className="px-4 py-3">RTL (dir=&quot;rtl&quot;)</td>
-                <td className="px-4 py-3">2.0 – 2.5</td>
-                <td className="px-4 py-3">Poetry, quotes, headlines, posters, literary books</td>
-              </tr>
-              <tr className="text-slate-600 dark:text-slate-300">
-                <td className="px-4 py-3 font-semibold text-[#0A2540] dark:text-slate-100">Urdu / Arabic Naskh</td>
-                <td className="px-4 py-3">RTL (dir=&quot;rtl&quot;)</td>
-                <td className="px-4 py-3">1.7 – 2.0</td>
-                <td className="px-4 py-3">News portals, mobile UIs, body articles, Quranic text</td>
-              </tr>
-              <tr className="text-slate-600 dark:text-slate-300">
-                <td className="px-4 py-3 font-semibold text-[#0A2540] dark:text-slate-100">Hindi Devanagari</td>
-                <td className="px-4 py-3">LTR (lang=&quot;hi&quot;)</td>
-                <td className="px-4 py-3">1.55 – 1.75</td>
-                <td className="px-4 py-3">Educational sites, posters, bilingual interfaces</td>
-              </tr>
-              <tr className="text-slate-600 dark:text-slate-300">
-                <td className="px-4 py-3 font-semibold text-[#0A2540] dark:text-slate-100">English (Latin)</td>
-                <td className="px-4 py-3">LTR (lang=&quot;en&quot;)</td>
-                <td className="px-4 py-3">1.4 – 1.6</td>
-                <td className="px-4 py-3">SaaS products, editorial blogs, code docs, branding</td>
-              </tr>
-              <tr className="text-slate-600 dark:text-slate-300">
-                <td className="px-4 py-3 font-semibold text-[#0A2540] dark:text-slate-100">Roman Urdu</td>
-                <td className="px-4 py-3">LTR (lang=&quot;en&quot;)</td>
-                <td className="px-4 py-3">1.35 – 1.55</td>
-                <td className="px-4 py-3">YouTube thumbnails, Instagram Reels, social quotes</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* How to Use Section */}
-      <div className="border-t border-slate-200/80 dark:border-[#1B3552] pt-6 space-y-4">
-        <h3 className="text-base sm:text-lg font-bold text-[#0A2540] dark:text-slate-100">
-          How to Use / استعمال کا طریقہ
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <span className="font-bold text-[#0070F3] dark:text-[#60A5FA] block mb-1">1. Browse &amp; Filter</span>
-            <p className="text-slate-600 dark:text-slate-300">Select Urdu, Arabic, Hindi, English, or Roman Urdu categories and inspect license badges before choosing a font.</p>
-          </div>
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <span className="font-bold text-[#0070F3] dark:text-[#60A5FA] block mb-1">2. Live Preview &amp; CSS</span>
-            <p className="text-slate-600 dark:text-slate-300">Type real sentences, adjust font size, verify RTL/LTR shaping, and copy ready-to-use CSS @font-face rules in one click.</p>
-          </div>
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <span className="font-bold text-[#0070F3] dark:text-[#60A5FA] block mb-1">3. Install on Any Device</span>
-            <p className="text-slate-600 dark:text-slate-300">Download TTF/OTF files for Windows, macOS, Adobe Photoshop, PixelLab, CapCut, or Procreate with zero sign-up required.</p>
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ Section */}
-      <div className="border-t border-slate-200/80 dark:border-[#1B3552] pt-6 space-y-4">
-        <h3 className="text-base sm:text-lg font-bold text-[#0A2540] dark:text-slate-100">
-          Frequently Asked Questions (FAQ) / اکثر پوچھے گئے سوالات
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <h4 className="font-bold text-[#0A2540] dark:text-slate-100 mb-1">1. Commercial Use License?</h4>
-            <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-              Fonts cataloged under the SIL Open Font License (OFL) or Apache 2.0 are free for personal, client, and commercial projects, including websites and monetized videos.
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="fontora-card p-5 space-y-1.5">
+            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Are fonts on Fontora free for commercial use?
+            </h4>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Many fonts here use open-source licenses such as SIL OFL or Apache 2.0, which allow free personal and commercial work. Always check the license badge on the font page before publishing.
             </p>
           </div>
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <h4 className="font-bold text-[#0A2540] dark:text-slate-100 mb-1">2. Unicode Font Toolkit Accuracy?</h4>
-            <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-              Our preview engine handles UTF-8 encoding and native browser OpenType shaping so ligatures remain joined cleanly across Windows, macOS, iOS, and Android.
+
+          <div className="fontora-card p-5 space-y-1.5">
+            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Can I preview my own text before downloading?
+            </h4>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Yes. Enter any phrase in the preview bar above or open any font page to inspect sizes, weights, and full appearance immediately without installing anything first.
             </p>
           </div>
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <h4 className="font-bold text-[#0A2540] dark:text-slate-100 mb-1">3. Adobe &amp; Office Compatibility?</h4>
-            <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-              Downloaded TTF/OTF fonts work natively in Photoshop, Premiere Pro, InDesign, and Word. For Urdu and Arabic, enable the Middle Eastern / World-Ready text engine in preferences.
+
+          <div className="fontora-card p-5 space-y-1.5">
+            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              How do I install a downloaded font?
+            </h4>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Open the downloaded file on Windows and click Install, or double-click on macOS to add it via Font Book. Mobile editors like PixelLab and CapCut let you import the file directly from your downloads folder.
             </p>
           </div>
-          <div className="bg-[#F7F9FC] dark:bg-[#08192B] p-4 rounded-lg border border-slate-200/80 dark:border-[#1B3552]">
-            <h4 className="font-bold text-[#0A2540] dark:text-slate-100 mb-1">4. Registration or Account Needed?</h4>
-            <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
-              No account or personal data is required. Saved font bookmarks and dark/light theme preferences stay stored locally on your device via browser localStorage.
+
+          <div className="fontora-card p-5 space-y-1.5">
+            <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Do I need an account to save or download fonts?
+            </h4>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              No sign-up is required. You can browse, compare, save favorites right in your browser, and download any font file immediately at no cost.
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

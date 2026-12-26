@@ -64,17 +64,17 @@ export function GuideDetailView({
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       {/* Breadcrumb Back */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
         <button
           type="button"
           onClick={() => navigate('guides')}
-          className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0070F3] dark:hover:text-[#60A5FA] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-zinc-300 hover:text-[#4F46E5] dark:hover:text-[#818CF8] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Typography Guides</span>
         </button>
         <span aria-hidden="true">/</span>
-        <span className="truncate text-[#0A2540] dark:text-slate-100 font-medium">
+        <span className="truncate text-[#18181B] dark:text-zinc-100 font-medium">
           {guide.shortTitle}
         </span>
       </nav>
@@ -83,8 +83,8 @@ export function GuideDetailView({
       <article className="space-y-8">
         {/* Header Card */}
         <header className="fontora-card p-8 sm:p-10 space-y-5">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span className="font-semibold text-[#0070F3] dark:text-[#60A5FA] uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500 dark:text-zinc-400">
+            <span className="font-semibold text-[#4F46E5] dark:text-[#818CF8] uppercase tracking-wider">
               {guide.category}
             </span>
             <span aria-hidden="true">·</span>
@@ -104,21 +104,21 @@ export function GuideDetailView({
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0A2540] dark:text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] dark:text-white tracking-tight leading-tight">
             {guide.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 dark:text-zinc-300 leading-relaxed">
             {guide.excerpt}
           </p>
 
           {/* Quick Jump Links */}
-          <div className="pt-4 border-t border-slate-100 dark:border-[#1B3552] flex flex-wrap gap-2">
+          <div className="pt-4 border-t border-slate-100 dark:border-[#27272A] flex flex-wrap gap-2">
             {guide.sections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] text-[#0A2540] dark:text-slate-200 border border-slate-200 dark:border-[#1B3552] hover:border-[#0070F3] transition-colors"
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#FAFAFA] dark:bg-[#18181B] text-[#18181B] dark:text-zinc-200 border border-slate-200 dark:border-[#27272A] hover:border-[#4F46E5] transition-colors"
               >
                 {section.heading}
               </a>
@@ -133,21 +133,21 @@ export function GuideDetailView({
             id={section.id}
             className="fontora-card p-8 sm:p-10 space-y-5 scroll-mt-24"
           >
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white border-b border-slate-100 dark:border-[#1B3552] pb-3">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#18181B] dark:text-white border-b border-slate-100 dark:border-[#27272A] pb-3">
               {section.heading}
             </h2>
 
-            <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
               {section.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
 
             {section.bullets && (
-              <ul className="space-y-2.5 bg-[#F7F9FC] dark:bg-[#08192B] p-5 rounded-lg border border-slate-200/80 dark:border-[#1B3552] text-sm text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2.5 bg-[#FAFAFA] dark:bg-[#18181B] p-5 rounded-lg border border-slate-200/80 dark:border-[#27272A] text-sm text-slate-700 dark:text-zinc-300">
                 {section.bullets.map((bullet, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0070F3] dark:text-[#60A5FA] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8] shrink-0 mt-0.5" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -155,10 +155,10 @@ export function GuideDetailView({
             )}
 
             {section.table && (
-              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#1B3552]">
+              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#27272A]">
                 <table className="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#F7F9FC] dark:bg-[#08192B] text-[#0A2540] dark:text-white border-b border-slate-200 dark:border-[#1B3552]">
+                    <tr className="bg-[#FAFAFA] dark:bg-[#18181B] text-[#18181B] dark:text-white border-b border-slate-200 dark:border-[#27272A]">
                       {section.table.headers.map((header, idx) => (
                         <th key={idx} className="px-4 py-3 font-bold whitespace-nowrap">
                           {header}
@@ -166,13 +166,13 @@ export function GuideDetailView({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#1B3552] bg-white dark:bg-[#0B1E33]">
+                  <tbody className="divide-y divide-slate-100 dark:divide-[#27272A] bg-white dark:bg-[#121215]">
                     {section.table.rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="text-slate-600 dark:text-slate-300">
+                      <tr key={rIdx} className="text-slate-600 dark:text-zinc-300">
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className={`px-4 py-3 ${cIdx === 0 ? 'font-semibold text-[#0A2540] dark:text-slate-100' : ''}`}
+                            className={`px-4 py-3 ${cIdx === 0 ? 'font-semibold text-[#18181B] dark:text-zinc-100' : ''}`}
                           >
                             {cell}
                           </td>
@@ -185,10 +185,10 @@ export function GuideDetailView({
             )}
 
             {section.codeSnippet && (
-              <div className="bg-[#0A2540] dark:bg-[#061322] rounded-lg border border-[#1B3552] overflow-hidden">
+              <div className="bg-[#18181B] dark:bg-[#09090B] rounded-lg border border-[#27272A] overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
                   <span className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-[#60A5FA]" />
+                    <Code2 className="w-4 h-4 text-[#818CF8]" />
                     <span>{section.codeSnippet.label}</span>
                   </span>
                   <button
@@ -218,9 +218,9 @@ export function GuideDetailView({
         {/* FAQ */}
         {guide.faq.length > 0 && (
           <section className="fontora-card p-8 sm:p-10 space-y-5">
-            <div className="flex items-center gap-2 border-b border-slate-100 dark:border-[#1B3552] pb-3">
-              <HelpCircle className="w-5 h-5 text-[#0070F3] dark:text-[#60A5FA]" />
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0A2540] dark:text-white">
+            <div className="flex items-center gap-2 border-b border-slate-100 dark:border-[#27272A] pb-3">
+              <HelpCircle className="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#18181B] dark:text-white">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -228,12 +228,12 @@ export function GuideDetailView({
               {guide.faq.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#F7F9FC] dark:bg-[#08192B] p-5 rounded-lg border border-slate-200/80 dark:border-[#1B3552] space-y-1.5"
+                  className="bg-[#FAFAFA] dark:bg-[#18181B] p-5 rounded-lg border border-slate-200/80 dark:border-[#27272A] space-y-1.5"
                 >
-                  <h3 className="font-bold text-[#0A2540] dark:text-white text-sm sm:text-base">
+                  <h3 className="font-bold text-[#18181B] dark:text-white text-sm sm:text-base">
                     {item.question}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
                     {item.answer}
                   </p>
                 </div>
@@ -245,14 +245,14 @@ export function GuideDetailView({
         {/* Related Fonts */}
         {relatedFonts.length > 0 && (
           <section className="fontora-card p-8 space-y-5">
-            <div className="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-[#1B3552] pb-3">
-              <h2 className="text-lg sm:text-xl font-bold text-[#0A2540] dark:text-white">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-[#27272A] pb-3">
+              <h2 className="text-lg sm:text-xl font-bold text-[#18181B] dark:text-white">
                 Recommended Fonts Mentioned in This Guide
               </h2>
               <button
                 type="button"
                 onClick={() => navigate('fonts')}
-                className="text-xs font-semibold text-[#0070F3] dark:text-[#60A5FA] hover:underline cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-[#4F46E5] dark:text-[#818CF8] hover:underline cursor-pointer whitespace-nowrap"
               >
                 All Fonts →
               </button>
@@ -266,15 +266,15 @@ export function GuideDetailView({
                     e.preventDefault();
                     onSelectFont(font);
                   }}
-                  className="p-4 rounded-lg bg-[#F7F9FC] dark:bg-[#08192B] border border-slate-200 dark:border-[#1B3552] hover:border-[#0070F3] transition-colors space-y-1.5 group"
+                  className="p-4 rounded-lg bg-[#FAFAFA] dark:bg-[#18181B] border border-slate-200 dark:border-[#27272A] hover:border-[#4F46E5] transition-colors space-y-1.5 group"
                 >
-                  <div className="text-[11px] font-semibold text-[#0070F3] dark:text-[#60A5FA]">
+                  <div className="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8]">
                     {font.language} · {font.category}
                   </div>
-                  <div className="font-bold text-sm text-[#0A2540] dark:text-white group-hover:text-[#0070F3] dark:group-hover:text-[#60A5FA] transition-colors">
+                  <div className="font-bold text-sm text-[#18181B] dark:text-white group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] transition-colors">
                     {font.name}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-zinc-400">
                     {font.fontFormat} · {font.fileSize}
                   </div>
                 </a>
@@ -286,14 +286,14 @@ export function GuideDetailView({
 
       {/* Continue Reading */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#1B3552] pb-3">
-          <h2 className="text-xl font-bold text-[#0A2540] dark:text-white">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#27272A] pb-3">
+          <h2 className="text-xl font-bold text-[#18181B] dark:text-white">
             More Typography Guides
           </h2>
           <button
             type="button"
             onClick={() => navigate('guides')}
-            className="text-xs font-semibold text-[#0070F3] dark:text-[#60A5FA] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#4F46E5] dark:text-[#818CF8] hover:underline cursor-pointer"
           >
             View All Guides →
           </button>
@@ -307,17 +307,17 @@ export function GuideDetailView({
                 e.preventDefault();
                 navigate(`guides/${other.slug}`);
               }}
-              className="fontora-card p-5 space-y-2 hover:border-[#0070F3] transition-colors group flex flex-col justify-between"
+              className="fontora-card p-5 space-y-2 hover:border-[#4F46E5] transition-colors group flex flex-col justify-between"
             >
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold text-[#0070F3] dark:text-[#60A5FA]">
+                <span className="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8]">
                   {other.category} · {other.readTime}
                 </span>
-                <h3 className="font-bold text-sm text-[#0A2540] dark:text-white leading-snug group-hover:text-[#0070F3] dark:group-hover:text-[#60A5FA]">
+                <h3 className="font-bold text-sm text-[#18181B] dark:text-white leading-snug group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8]">
                   {other.shortTitle}
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-[#0070F3] dark:group-hover:text-[#60A5FA] pt-2">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-zinc-400 group-hover:text-[#4F46E5] dark:group-hover:text-[#818CF8] pt-2">
                 <span>Read</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>

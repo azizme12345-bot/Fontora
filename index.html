@@ -1,92 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- ======================================================== -->
-    <!-- GOOGLE SEARCH CONSOLE OWNER VERIFICATION META TAG        -->
-    <!-- Replace 'YOUR_GOOGLE_VERIFICATION_CODE_HERE' with your   -->
-    <!-- actual verification token from Google Search Console.    -->
-    <!-- ======================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Default to dark/black theme before React hydrates; switch to light only if user saved it -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('fontora_dark_mode');
+          if (saved !== null && JSON.parse(saved) === false) {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Privacy, Color Scheme & Mobile Browser UI -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Google Search Console & AdSense -->
     <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
-    
+
     <!-- Favicon & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    
-    <!-- SEO Meta Tags & Canonical URL -->
-    <title>Fontora - Multilingual Font Platform</title>
+
+    <!-- Core SEO Meta Tags & Canonical URL -->
+    <title>Fontora - Multilingual Font Platform &amp; Typography Guides</title>
     <meta name="application-name" content="Fontora" />
     <meta name="apple-mobile-web-app-title" content="Fontora" />
-    <meta name="description" content="Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization." />
-    <meta name="keywords" content="Urdu fonts, Arabic fonts, Hindi fonts, English fonts, Roman Urdu fonts, Nastaleeq, Naskh, Fontora, free font download, multilingual typography" />
+    <meta name="author" content="Fontora Editorial Team" />
+    <meta name="description" content="Discover, compare, preview, and download Urdu, Arabic, Hindi, English, and Roman Urdu fonts with interactive tools and practical typography guides." />
     <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://fontora-ten.vercel.app/" />
 
-    <!-- Open Graph (OG) Meta Tags for Social Media Sharing & Site Name -->
+    <!-- Open Graph (OG) Meta Tags -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Fontora" />
-    <meta property="og:title" content="Fontora - Multilingual Font Platform" />
-    <meta property="og:description" content="Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization." />
+    <meta property="og:title" content="Fontora - Multilingual Font Platform &amp; Typography Guides" />
+    <meta property="og:description" content="Discover, compare, preview, and download Urdu, Arabic, Hindi, English, and Roman Urdu fonts with interactive tools and practical typography guides." />
     <meta property="og:url" content="https://fontora-ten.vercel.app/" />
     <meta property="og:image" content="https://fontora-ten.vercel.app/logo-512.png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="Fontora Logo" />
 
-    <!-- Twitter Cards -->
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fontora - Multilingual Font Platform" />
-    <meta name="twitter:description" content="Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization." />
+    <meta name="twitter:title" content="Fontora - Multilingual Font Platform &amp; Typography Guides" />
+    <meta name="twitter:description" content="Discover, compare, preview, and download Urdu, Arabic, Hindi, English, and Roman Urdu fonts with interactive tools and practical typography guides." />
     <meta name="twitter:image" content="https://fontora-ten.vercel.app/logo-512.png" />
     <meta name="twitter:image:alt" content="Fontora Logo" />
 
-    <!-- Google Structured Data (JSON-LD Schema) -->
+    <!-- Unified Schema.org Structured Data (@graph JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Fontora",
-      "alternateName": ["Fontora Fonts", "Fontora Platform"],
-      "url": "https://fontora-ten.vercel.app/"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Fontora",
-      "url": "https://fontora-ten.vercel.app/",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "All",
-      "description": "Professional Font Discovery, Preview and Download Platform for Urdu, Arabic, Hindi, English, and Roman Urdu fonts.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Fontora",
-      "url": "https://fontora-ten.vercel.app/",
-      "logo": "https://fontora-ten.vercel.app/logo-512.png"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://fontora-ten.vercel.app/#organization",
+          "name": "Fontora",
+          "url": "https://fontora-ten.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://fontora-ten.vercel.app/logo-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "email": "azizme12345@gmail.com"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://fontora-ten.vercel.app/#website",
+          "name": "Fontora",
+          "alternateName": ["Fontora Fonts", "Fontora Platform"],
+          "url": "https://fontora-ten.vercel.app/",
+          "inLanguage": ["en", "ur", "ar", "hi"],
+          "publisher": {
+            "@id": "https://fontora-ten.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://fontora-ten.vercel.app/#webapp",
+          "name": "Fontora",
+          "url": "https://fontora-ten.vercel.app/",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "description": "Multilingual font discovery, live preview, side-by-side comparison, Unicode glyph inspection, and typography guide platform for Urdu, Arabic, Hindi, English, and Roman Urdu.",
+          "publisher": {
+            "@id": "https://fontora-ten.vercel.app/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      ]
     }
     </script>
 
-    <!-- Google Fonts Preconnect & Stylesheets -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Cinzel:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Cairo:wght@300;400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&family=Scheherazade+New:wght@400;700&family=Lateef&family=Gulzar&display=swap" rel="stylesheet">
+    <!-- Resource Hints for Faster Font & CDN Loading -->
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;600;700&family=Noto+Sans+Devanagari:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Cinzel:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&family=Cairo:wght@300;400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&family=Scheherazade+New:wght@400;700&family=Lateef&family=Gulzar&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <noscript>
+      <div style="max-width:720px;margin:48px auto;padding:24px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;color:#F4F4F5;background:#121215;border:1px solid #27272A;border-radius:12px;">
+        <h1>Fontora — Multilingual Font Platform</h1>
+        <p>Discover, preview, compare, and download Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography tools and practical guides.</p>
+        <p>Please enable JavaScript to use the interactive type tester, glyph inspector, and side-by-side comparison tool.</p>
+        <p>
+          <a href="/fonts">All Fonts</a> ·
+          <a href="/guides">Typography Guides</a> ·
+          <a href="/compare">Compare Fonts</a> ·
+          <a href="/about">About Us</a> ·
+          <a href="/privacy-policy">Privacy Policy</a> ·
+          <a href="/terms">Terms of Service</a> ·
+          <a href="/contact">Contact Us</a>
+        </p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

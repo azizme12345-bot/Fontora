@@ -27,54 +27,56 @@ export function Header({
 
   const navLinkClass = (route: string) => {
     const isActive =
-      currentRoute === route || (route === 'guides' && currentRoute === 'guide-detail');
-    return `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-neutral-900 dark:hover:text-white ${
+      currentRoute === route ||
+      (route === 'guides' && currentRoute === 'guide-detail') ||
+      (route === 'fonts' &&
+        (currentRoute === 'font-detail' ||
+          currentRoute === 'popular-fonts' ||
+          currentRoute === 'urdu-fonts' ||
+          currentRoute === 'arabic-fonts' ||
+          currentRoute === 'hindi-fonts' ||
+          currentRoute === 'english-fonts' ||
+          currentRoute === 'roman-urdu-fonts'));
+    return `relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
       isActive
-        ? 'text-neutral-900 dark:text-white font-semibold after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#0070F3]'
-        : 'text-neutral-600 dark:text-slate-300'
+        ? 'text-zinc-900 dark:text-zinc-100 font-semibold after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-indigo-500'
+        : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
     }`;
   };
 
   const mobileLinkClass = (route: string) => {
     const isActive =
       currentRoute === route || (route === 'guides' && currentRoute === 'guide-detail');
-    return `block w-full text-left px-4 py-3 rounded-lg font-medium text-sm transition-colors ${
+    return `block w-full text-left px-4 py-2.5 rounded-lg font-medium text-sm transition-colors ${
       isActive
-        ? 'bg-[#0070F3] text-white font-semibold'
-        : 'text-neutral-700 hover:bg-neutral-100 dark:text-slate-200 dark:hover:bg-white/10'
+        ? 'bg-indigo-600 text-white font-semibold'
+        : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80'
     }`;
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-[#061322] text-neutral-900 dark:text-white border-b border-slate-200 dark:border-white/10 shadow-sm transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Brand Wordmark */}
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-[#09090B]/82 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/90 dark:border-zinc-800/90 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Brand Wordmark (text-only) */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="flex items-center cursor-pointer group shrink-0"
+          className="flex items-center cursor-pointer shrink-0"
           aria-label="Fontora Home"
         >
-          <span className="font-bold text-lg sm:text-xl tracking-tight text-neutral-900 dark:text-white whitespace-nowrap">
+          <span className="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
             Fontora
           </span>
         </a>
 
-        {/* Primary Single-Line Navigation */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-5 font-medium text-xs lg:text-sm" aria-label="Main Navigation">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('home');
-            }}
-            className={navLinkClass('home')}
-          >
-            Home
-          </a>
+        {/* Clean Streamlined Desktop Navigation */}
+        <nav
+          className="hidden md:flex items-center gap-7 font-medium text-sm"
+          aria-label="Main Navigation"
+        >
           <a
             href="/fonts"
             onClick={(e) => {
@@ -96,16 +98,6 @@ export function Header({
             Categories
           </a>
           <a
-            href="/guides"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('guides');
-            }}
-            className={navLinkClass('guides')}
-          >
-            Guides
-          </a>
-          <a
             href="/compare"
             onClick={(e) => {
               e.preventDefault();
@@ -116,44 +108,14 @@ export function Header({
             Compare
           </a>
           <a
-            href="/about"
+            href="/guides"
             onClick={(e) => {
               e.preventDefault();
-              handleNav('about');
+              handleNav('guides');
             }}
-            className={navLinkClass('about')}
+            className={navLinkClass('guides')}
           >
-            About
-          </a>
-          <a
-            href="/privacy-policy"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('privacy-policy');
-            }}
-            className={navLinkClass('privacy-policy')}
-          >
-            Privacy
-          </a>
-          <a
-            href="/terms"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('terms');
-            }}
-            className={navLinkClass('terms')}
-          >
-            Terms
-          </a>
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('contact');
-            }}
-            className={navLinkClass('contact')}
-          >
-            Contact
+            Guides
           </a>
         </nav>
 
@@ -161,12 +123,16 @@ export function Header({
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onToggleDarkMode}
-            className="p-2 text-neutral-700 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 dark:text-slate-200 dark:hover:text-white dark:bg-white/10 dark:hover:bg-white/15 dark:border-white/10 rounded-lg transition-colors cursor-pointer"
-            title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label="Toggle Dark Mode"
+            onClick={onOpenSearch}
+            className="flex items-center gap-2 px-3 py-2 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-700 border border-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-800 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            title="Search fonts (Cmd+K)"
+            aria-label="Search fonts"
           >
-            {darkMode ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-neutral-700 dark:text-slate-200" />}
+            <Search className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 bg-white dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 text-[10px] rounded border border-zinc-200 dark:border-zinc-700 font-mono">
+              ⌘K
+            </kbd>
           </button>
 
           <a
@@ -175,30 +141,44 @@ export function Header({
               e.preventDefault();
               handleNav('favorites');
             }}
-            className={`hidden sm:flex items-center gap-1.5 px-2.5 lg:px-3 py-2 rounded-lg text-xs font-semibold transition-colors border whitespace-nowrap shrink-0 ${
+            className={`hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors border whitespace-nowrap shrink-0 ${
               currentRoute === 'favorites'
-                ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-[#0A2540] dark:border-white'
-                : 'bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border-neutral-200 dark:bg-white/10 dark:hover:bg-white/15 dark:text-slate-100 dark:border-white/15'
+                ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
+                : 'bg-zinc-100 hover:bg-zinc-200/80 text-zinc-700 border-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-800'
             }`}
             title="My Saved Fonts"
           >
-            <Heart className={`w-3.5 h-3.5 ${favoritesCount > 0 ? 'fill-rose-500 text-rose-500 dark:fill-rose-400 dark:text-rose-400' : 'text-neutral-600 dark:text-slate-300'}`} />
-            <span className="hidden lg:inline">Saved</span>
+            <Heart
+              className={`w-3.5 h-3.5 ${
+                favoritesCount > 0 ? 'fill-rose-500 text-rose-500' : ''
+              }`}
+            />
+            <span>Saved</span>
             {favoritesCount > 0 && (
-              <span className="ml-0.5 text-xs font-bold tabular-nums opacity-90">
-                ({favoritesCount})
+              <span className="text-[11px] font-bold tabular-nums opacity-85">
+                {favoritesCount}
               </span>
             )}
           </a>
 
           <button
             type="button"
-            onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3.5 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-200 dark:bg-[#0070F3] dark:hover:bg-[#005CC8] dark:text-white dark:border-transparent rounded-lg text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer whitespace-nowrap shrink-0"
-            title="Search fonts (Cmd+K)"
+            onClick={onToggleDarkMode}
+            className="flex items-center gap-1.5 px-3 py-2 text-zinc-700 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/80 border border-zinc-200 dark:text-zinc-200 dark:hover:text-white dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:border-zinc-800 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            title={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+            aria-label={darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
           >
-            <Search className="w-4 h-4" />
-            <span className="hidden sm:inline">Search Fonts</span>
+            {darkMode ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-zinc-700" />
+                <span className="hidden sm:inline">Dark</span>
+              </>
+            )}
           </button>
 
           <a
@@ -207,55 +187,61 @@ export function Header({
               e.preventDefault();
               handleNav('favorites');
             }}
-            className="sm:hidden relative p-2 text-neutral-700 hover:bg-neutral-100 dark:text-slate-200 dark:hover:bg-white/10 rounded-lg transition-colors"
+            className="sm:hidden p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800 rounded-xl transition-colors"
             aria-label="Favorites"
           >
-            <Heart className={`w-5 h-5 ${favoritesCount > 0 ? 'fill-rose-500 text-rose-500 dark:fill-rose-400 dark:text-rose-400' : ''}`} />
+            <Heart
+              className={`w-5 h-5 ${
+                favoritesCount > 0 ? 'fill-rose-500 text-rose-500' : ''
+              }`}
+            />
           </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-neutral-700 hover:bg-neutral-100 dark:text-slate-200 dark:hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+            className="md:hidden p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white dark:bg-[#061322] border-t border-slate-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-1 shadow-xl">
+        <div className="md:hidden bg-white dark:bg-[#121215] border-t border-zinc-200 dark:border-zinc-800 px-4 pt-3 pb-6 space-y-1 shadow-2xl">
           <a href="/" onClick={(e) => { e.preventDefault(); handleNav('home'); }} className={mobileLinkClass('home')}>
             Home
           </a>
           <a href="/fonts" onClick={(e) => { e.preventDefault(); handleNav('fonts'); }} className={mobileLinkClass('fonts')}>
-            Browse All Fonts
+            All Fonts
           </a>
           <a href="/categories" onClick={(e) => { e.preventDefault(); handleNav('categories'); }} className={mobileLinkClass('categories')}>
-            Font Categories
+            Categories
           </a>
           <a href="/popular-fonts" onClick={(e) => { e.preventDefault(); handleNav('popular-fonts'); }} className={mobileLinkClass('popular-fonts')}>
             Popular Fonts
           </a>
-          <a href="/guides" onClick={(e) => { e.preventDefault(); handleNav('guides'); }} className={mobileLinkClass('guides')}>
-            Typography Guides
-          </a>
           <a href="/compare" onClick={(e) => { e.preventDefault(); handleNav('compare'); }} className={mobileLinkClass('compare')}>
             Compare Fonts
           </a>
+          <a href="/guides" onClick={(e) => { e.preventDefault(); handleNav('guides'); }} className={mobileLinkClass('guides')}>
+            Typography Guides
+          </a>
+          <div className="my-2 border-t border-zinc-200 dark:border-zinc-800" />
           <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} className={mobileLinkClass('about')}>
             About Us
+          </a>
+          <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} className={mobileLinkClass('contact')}>
+            Contact Us
           </a>
           <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); handleNav('privacy-policy'); }} className={mobileLinkClass('privacy-policy')}>
             Privacy Policy
           </a>
           <a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} className={mobileLinkClass('terms')}>
             Terms of Service
-          </a>
-          <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} className={mobileLinkClass('contact')}>
-            Contact Us
           </a>
         </div>
       )}
