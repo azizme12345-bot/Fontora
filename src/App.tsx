@@ -15,6 +15,9 @@ import { ContactView } from './views/ContactView';
 import { GuidesView } from './views/GuidesView';
 import { GuideDetailView } from './views/GuideDetailView';
 import { CompareView } from './views/CompareView';
+import { NotFoundView } from './views/NotFoundView';
+import { CookieBanner } from './components/CookieBanner';
+import { BackToTop } from './components/BackToTop';
 import { GlyphInspector } from './components/GlyphInspector';
 import { TYPOGRAPHY_GUIDES, TypographyGuide, getGuideBySlug } from './data/guides';
 import { downloadFontFile } from './utils/downloadFont';
@@ -102,9 +105,9 @@ function parseRouteFromUrl(): {
     if (found) {
       return { route: 'font-detail', font: found, guide: null };
     }
-    return { route: 'fonts', font: null, guide: null };
+    return { route: 'not-found', font: null, guide: null };
   }
-  return { route: 'home', font: null, guide: null };
+  return { route: 'not-found', font: null, guide: null };
 }
 
 function updateMetadata(route: string, font: Font | null, guide: TypographyGuide | null) {
@@ -185,6 +188,11 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
     title = 'My Saved Fonts - Fontora Collection';
     desc = 'View and test your saved collection of favorite Urdu, Arabic, and English typefaces.';
     canonical = `${baseUrl}/favorites`;
+    robots = 'noindex, nofollow';
+  } else if (route === 'not-found') {
+    title = 'Page Not Found (404) | Fontora';
+    desc = 'The requested page could not be found on Fontora.';
+    canonical = `${baseUrl}/`;
     robots = 'noindex, nofollow';
   }
 
@@ -374,7 +382,7 @@ export default function App({ initialRoute }: AppProps) {
 
   return (
     <div className={`min-h-screen flex flex-col font-sans selection:bg-[#6366F1] selection:text-white transition-colors ${
-      darkMode ? 'bg-[#09090B] text-zinc-100 dark' : 'bg-[#FAFAFA] text-zinc-900'
+      darkMode ? 'bg-[#09090B] text-zinc-100 dark' : 'bg-white text-zinc-900'
     }`}>
       {/* Toast Notification */}
       {toastMessage && (
@@ -560,10 +568,21 @@ export default function App({ initialRoute }: AppProps) {
             navigate={navigate}
           />
         )}
+
+        {currentRoute === 'not-found' && (
+          <NotFoundView
+            navigate={navigate}
+            onOpenSearch={() => setIsSearchModalOpen(true)}
+          />
+        )}
       </main>
 
       {/* Footer */}
       <Footer navigate={navigate} />
+
+      {/* Privacy Notice & Scroll Helper */}
+      <CookieBanner navigate={navigate} />
+      <BackToTop />
 
       {/* Search Modal */}
       <SearchModal

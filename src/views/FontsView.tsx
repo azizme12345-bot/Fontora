@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Font, LANGUAGES, CATEGORIES_BY_LANGUAGE } from '../data/fonts';
-import { FontCard } from '../components/FontCard';
+import { FontSpecimenRow } from '../components/FontSpecimenRow';
 import { Search, SlidersHorizontal, ArrowUpDown, X } from 'lucide-react';
 
 interface FontsViewProps {
@@ -16,6 +16,8 @@ interface FontsViewProps {
   pageDetail?: string;
   popularOnly?: boolean;
 }
+
+const PAGE_SIZE = 24;
 
 export function FontsView({
   fonts,
@@ -34,6 +36,7 @@ export function FontsView({
   const [selectedLanguage, setSelectedLanguage] = useState<string>(initialLanguage);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [sortBy, setSortBy] = useState<'popularity' | 'name'>('popularity');
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   useEffect(() => {
     setSelectedLanguage(initialLanguage);
@@ -42,6 +45,10 @@ export function FontsView({
   useEffect(() => {
     setSelectedCategory(initialCategory);
   }, [initialCategory]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [selectedLanguage, selectedCategory, searchQuery, sortBy, popularOnly]);
 
   const categoriesForLang =
     selectedLanguage === 'All' ? [] : CATEGORIES_BY_LANGUAGE[selectedLanguage] || [];
@@ -127,8 +134,8 @@ export function FontsView({
         </div>
       </div>
 
-      {/* Filter and Search Card */}
-      <div className="fontora-card p-6 space-y-6">
+      {/* Editorial Filter & Search Controls */}
+      <div className="space-y-5 pb-6 border-b border-zinc-200 dark:border-zinc-800/90">
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 dark:text-zinc-500" />
           <input
@@ -136,7 +143,7 @@ export function FontsView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search fonts by name, style, or keywords (e.g., Nastaleeq, Amiri, Sans)..."
-            className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg pl-12 pr-10 py-3 text-[#18181B] dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
+            className="w-full bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-lg pl-12 pr-10 py-3 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
           />
           {searchQuery && (
             <button
@@ -229,7 +236,11 @@ export function FontsView({
       {/* Active filters status */}
       <div className="flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400 font-medium px-1">
         <span className="tabular-nums">
-          Showing <strong className="text-[#18181B] dark:text-white">{filteredFonts.length}</strong> fonts
+          Showing{' '}
+          <strong className="text-[#18181B] dark:text-white">
+            {Math.min(visibleCount, filteredFonts.length)}
+          </strong>{' '}
+          of <strong className="text-[#18181B] dark:text-white">{filteredFonts.length}</strong> fonts
           {selectedLanguage !== 'All' && ` in ${selectedLanguage}`}
           {selectedCategory !== 'All' && ` (${selectedCategory})`}
         </span>
@@ -248,27 +259,49 @@ export function FontsView({
         )}
       </div>
 
-      {/* Font Cards Grid */}
+      {/* Editorial Font Specimen Listing */}
       {filteredFonts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredFonts.map((font) => (
-            <FontCard
-              key={font.id}
-              font={font}
-              isFavorite={favorites.includes(font.id)}
-              onToggleFavorite={onToggleFavorite}
-              onSelectFont={onSelectFont}
-              onDownload={onDownload}
-            />
-          ))}
+        <div className="space-y-8">
+          <div className="border-t border-zinc-200 dark:border-zinc-800/90">
+            {filteredFonts.slice(0, visibleCount).map((font) => (
+              <FontSpecimenRow
+                key={font.id}
+                font={font}
+                isFavorite={favorites.includes(font.id)}
+                onToggleFavorite={onToggleFavorite}
+                onSelectFont={onSelectFont}
+                onDownload={onDownload}
+              />
+            ))}
+          </div>
+
+          {visibleCount < filteredFonts.length && (
+            <div className="flex flex-col items-center gap-3 pt-4">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Load More Fonts ({Math.min(PAGE_SIZE, filteredFonts.length - visibleCount)} more ·{' '}
+                {filteredFonts.length - visibleCount} remaining)
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredFonts.length)}
+                className="text-xs font-semibold text-zinc-500 hover:text-indigo-500 dark:text-zinc-400 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+              >
+                Show all {filteredFonts.length} fonts
+              </button>
+            </div>
+          )}
         </div>
       ) : (
-        <div className="fontora-card p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-[#FAFAFA] dark:bg-[#18181B] rounded-lg flex items-center justify-center mx-auto text-slate-400 dark:text-zinc-500">
+        <div className="border-y border-zinc-200 dark:border-zinc-800/90 py-16 text-center space-y-4">
+          <div className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto text-zinc-400 dark:text-zinc-500">
             <SlidersHorizontal className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-[#18181B] dark:text-zinc-100">No fonts found</h3>
-          <p className="text-slate-500 dark:text-zinc-400 text-sm max-w-md mx-auto">
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">No fonts found</h3>
+          <p className="text-zinc-500 dark:text-zinc-400 text-sm max-w-md mx-auto">
             We couldn't find any fonts matching your current search and filter criteria. Try clearing some filters.
           </p>
           <button
@@ -278,7 +311,7 @@ export function FontsView({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 bg-[#4F46E5] text-white rounded-lg text-xs font-semibold hover:bg-[#4338CA] transition-colors cursor-pointer"
+            className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-4 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

@@ -1,0 +1,24 @@
+{
+  "name": "Fontora — Multilingual Font Platform",
+  "short_name": "Fontora",
+  "description": "Discover, compare, preview, and download 340+ Urdu, Arabic, Hindi, English, and Roman Urdu fonts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

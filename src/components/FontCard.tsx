@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Font } from '../data/fonts';
 import { ensureGoogleFontLoaded } from '../utils/loadGoogleFont';
 import {
@@ -74,9 +74,27 @@ export function FontCard({
   const [shared, setShared] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
   const [copiedCss, setCopiedCss] = useState(false);
+  const cardRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    ensureGoogleFontLoaded(font.cssFontFamily);
+    if (typeof window === 'undefined') return;
+    if (typeof IntersectionObserver === 'undefined') {
+      ensureGoogleFontLoaded(font.cssFontFamily);
+      return;
+    }
+    const el = cardRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          ensureGoogleFontLoaded(font.cssFontFamily);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [font.cssFontFamily]);
 
   const trimmedCustom = customPreviewText?.trim() || '';
@@ -160,6 +178,7 @@ export function FontCard({
 
   return (
     <article
+      ref={cardRef}
       onClick={handleCardClick}
       className="group fontora-card fontora-card-hover flex flex-col overflow-hidden cursor-pointer text-left h-full"
     >
@@ -229,7 +248,7 @@ export function FontCard({
       </header>
 
       {/* Live Specimen Preview Stage */}
-      <div className="relative px-5 py-4 bg-white dark:bg-[#121215] flex-1 flex flex-col justify-between gap-3 min-h-[148px] border-b border-zinc-200/80 dark:border-zinc-800">
+      <div className="relative px-5 py-5 bg-white dark:bg-[#121215] flex-1 flex flex-col justify-between gap-3 min-h-[184px] border-b border-zinc-200/80 dark:border-zinc-800">
         {/* Top Specimen Toolbar */}
         <div className="flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-zinc-500 uppercase tracking-wider">
           <span>{isRTL ? 'RTL Specimen' : 'LTR Specimen'}</span>
@@ -256,16 +275,17 @@ export function FontCard({
 
         {/* Rendered Typeface Sample */}
         <div
-          className={`w-full my-auto py-1 text-zinc-900 dark:text-zinc-100 transition-colors break-words ${
-            previewSize ? '' : 'text-[19px] sm:text-[21px]'
+          className={`w-full my-auto text-zinc-900 dark:text-zinc-100 transition-colors break-words ${
+            previewSize ? '' : 'text-[22px] sm:text-[24px]'
           } ${
             isNastaleeq
-              ? 'text-right leading-[2.45]'
+              ? 'text-right leading-[2.5] py-3'
               : isRTL
-              ? 'text-right leading-[2.15]'
-              : 'text-left leading-[1.65]'
+              ? 'text-right leading-[2.15] py-2'
+              : 'text-left leading-[1.65] py-1'
           }`}
           dir={isRTL ? 'rtl' : 'ltr'}
+          lang={!trimmedCustom ? (font.language === 'Urdu' ? 'ur' : font.language === 'Arabic' ? 'ar' : undefined) : undefined}
           style={{
             fontFamily: font.cssFontFamily,
             ...(previewSize ? { fontSize: `${previewSize}px` } : {}),

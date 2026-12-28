@@ -55,7 +55,7 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#FAFAFA]/85 dark:bg-[#09090B]/82 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/90 dark:border-zinc-800/90 transition-colors">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-[#09090B]/90 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/90 dark:border-zinc-800/90 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand Wordmark (text-only) */}
         <a

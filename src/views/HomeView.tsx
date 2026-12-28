@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Font } from '../data/fonts';
-import { FontCard } from '../components/FontCard';
+import { FontSpecimenRow } from '../components/FontSpecimenRow';
 import { SeoHelpfulContent } from '../components/SeoHelpfulContent';
 import { TYPOGRAPHY_GUIDES } from '../data/guides';
 import {
@@ -43,7 +43,7 @@ export function HomeView({
   const [selectedLanguage, setSelectedLanguage] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [customText, setCustomText] = useState<string>('');
-  const [previewSize, setPreviewSize] = useState<number>(22);
+  const [previewSize, setPreviewSize] = useState<number>(36);
 
   const popularFonts = useMemo(
     () => fonts.filter((f) => f.isPopular || f.popularity > 90),
@@ -71,12 +71,12 @@ export function HomeView({
   }, [fonts, popularFonts, selectedLanguage, searchQuery]);
 
   const hasCustomControls =
-    searchQuery.trim() !== '' || customText.trim() !== '' || previewSize !== 22;
+    searchQuery.trim() !== '' || customText.trim() !== '' || previewSize !== 36;
 
   const handleReset = () => {
     setSearchQuery('');
     setCustomText('');
-    setPreviewSize(22);
+    setPreviewSize(36);
     setSelectedLanguage('All');
   };
 
@@ -103,12 +103,12 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Interactive Live Type Tester Toolbar (non-sticky on mobile, sticky on desktop) */}
+      {/* Interactive Live Type Tester Toolbar (clean flat editorial bar, non-sticky on mobile) */}
       <section
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="md:sticky md:top-[65px] z-40 bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-md border-y border-zinc-200 dark:border-zinc-800/90"
         aria-label="Font search and live preview controls"
       >
-        <div className="md:sticky md:top-[72px] z-40 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 sm:p-4 shadow-xl shadow-black/5 dark:shadow-black/35 space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_auto] gap-3 items-center">
             {/* Search Input */}
             <div className="relative">
@@ -122,7 +122,7 @@ export function HomeView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={`Search ${fonts.length} fonts or designers...`}
                 aria-label="Search fonts or designers"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181B] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-indigo-500 focus:outline-hidden transition-colors"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-indigo-500 focus:outline-hidden transition-colors"
               />
             </div>
 
@@ -133,28 +133,28 @@ export function HomeView({
               onChange={(e) => setCustomText(e.target.value)}
               placeholder="Type here to preview live (English / اردو / عربي / हिन्दी)..."
               aria-label="Custom live preview text"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#18181B] text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-indigo-500 focus:outline-hidden transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-indigo-500 focus:outline-hidden transition-colors"
             />
 
             {/* Size Slider */}
-            <div className="flex items-center justify-between md:justify-start gap-2.5 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#18181B] border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+            <div className="flex items-center justify-between md:justify-start gap-2.5 px-3 py-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
               <span className="tabular-nums w-9 shrink-0">{previewSize}px</span>
               <input
                 type="range"
-                min={18}
-                max={42}
+                min={28}
+                max={56}
                 value={previewSize}
                 onChange={(e) => setPreviewSize(Number(e.target.value))}
                 aria-label="Font preview size"
-                className="w-full md:w-24 accent-indigo-500 cursor-pointer"
+                className="w-full md:w-28 accent-indigo-500 cursor-pointer"
               />
             </div>
           </div>
 
           {/* Script Filter Tabs */}
-          <div className="flex items-center justify-between gap-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800">
+          <div className="flex items-center justify-between gap-3 pt-2">
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-0.5"
+              className="flex items-center gap-4 sm:gap-6 overflow-x-auto pb-0.5"
               role="tablist"
               aria-label="Filter fonts by language"
             >
@@ -167,10 +167,10 @@ export function HomeView({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedLanguage(item.name)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                    className={`pb-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border-b-2 ${
                       isActive
-                        ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100'
-                        : 'bg-zinc-100/80 text-zinc-600 border-zinc-200 hover:text-zinc-900 dark:bg-[#18181B] dark:text-zinc-400 dark:border-zinc-800 dark:hover:text-zinc-100'
+                        ? 'text-zinc-900 dark:text-white border-indigo-600 dark:border-indigo-400 font-semibold'
+                        : 'text-zinc-500 dark:text-zinc-400 border-transparent hover:text-zinc-900 dark:hover:text-zinc-100'
                     }`}
                   >
                     {item.label}
@@ -183,7 +183,7 @@ export function HomeView({
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 py-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
                 title="Reset filters and preview"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -194,9 +194,9 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Featured / Live Filtered Fonts Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-end justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4 gap-4">
+      {/* Featured / Live Filtered Fonts — Editorial Specimen List */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between border-b border-zinc-200 dark:border-zinc-800/90 pb-5 gap-4">
           <div>
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">
               {selectedLanguage === 'All'
@@ -218,17 +218,17 @@ export function HomeView({
                   : `${selectedLanguage.toLowerCase().replace(/\s+/g, '-')}-fonts`
               )
             }
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors cursor-pointer group whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors cursor-pointer group whitespace-nowrap shrink-0 pb-0.5"
           >
             <span>{selectedLanguage === 'All' ? 'All Fonts' : `All ${selectedLanguage}`}</span>
-            <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
 
         {filteredFonts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div>
             {filteredFonts.slice(0, 9).map((font) => (
-              <FontCard
+              <FontSpecimenRow
                 key={font.id}
                 font={font}
                 isFavorite={favorites.includes(font.id)}
@@ -236,12 +236,12 @@ export function HomeView({
                 onSelectFont={onSelectFont}
                 onDownload={onDownload}
                 customPreviewText={customText}
-                previewSize={previewSize !== 22 ? previewSize : undefined}
+                previewSize={previewSize}
               />
             ))}
           </div>
         ) : (
-          <div className="fontora-card p-10 text-center space-y-3">
+          <div className="border-b border-zinc-200 dark:border-zinc-800 py-16 text-center space-y-3">
             <p className="text-base font-bold text-zinc-900 dark:text-zinc-100">
               No matching fonts found
             </p>
@@ -251,7 +251,7 @@ export function HomeView({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-4 transition-colors cursor-pointer pt-1"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>

@@ -1,5 +1,5 @@
 import { Font } from '../data/fonts';
-import { FontCard } from '../components/FontCard';
+import { FontSpecimenRow } from '../components/FontSpecimenRow';
 import { Heart, ArrowRight } from 'lucide-react';
 
 interface FavoritesViewProps {
@@ -52,31 +52,31 @@ export function FavoritesView({
         )}
       </div>
 
-      {/* Grid or Empty State */}
+      {/* Editorial Specimen List or Empty State */}
       {favoriteFonts.length === 0 ? (
-        <div className="fontora-card p-16 text-center space-y-6">
-          <div className="w-16 h-16 bg-[#FAFAFA] dark:bg-[#18181B] text-rose-500 rounded-lg flex items-center justify-center mx-auto border border-slate-200 dark:border-[#27272A]">
+        <div className="border-b border-zinc-200 dark:border-zinc-800/90 py-20 text-center space-y-6">
+          <div className="w-14 h-14 text-rose-500 flex items-center justify-center mx-auto">
             <Heart className="w-8 h-8" />
           </div>
           <div className="space-y-2 max-w-md mx-auto">
-            <h3 className="text-2xl font-bold text-[#18181B] dark:text-white">No favorite fonts yet</h3>
-            <p className="text-slate-500 dark:text-zinc-400 text-sm">
-              Click the heart icon on any font card while browsing to save it here for quick comparison and downloading.
+            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">No favorite fonts yet</h3>
+            <p className="text-zinc-500 dark:text-zinc-400 text-sm">
+              Click Save on any font while browsing to keep it here for quick comparison and downloading.
             </p>
           </div>
           <button
             type="button"
             onClick={() => navigate('fonts')}
-            className="px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold rounded-lg text-sm transition-colors shadow-xs inline-flex items-center gap-2 cursor-pointer"
+            className="px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Browse Font Catalog</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="border-t border-zinc-200 dark:border-zinc-800/90">
           {favoriteFonts.map((font) => (
-            <FontCard
+            <FontSpecimenRow
               key={font.id}
               font={font}
               isFavorite={true}

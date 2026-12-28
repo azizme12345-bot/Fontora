@@ -47,6 +47,7 @@ export function FontDetailView({
   const [fontSize, setFontSize] = useState(20);
   const [copied, setCopied] = useState(false);
   const [cssCopied, setCssCopied] = useState(false);
+  const [embedCopied, setEmbedCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
 
   useEffect(() => {
@@ -94,6 +95,18 @@ export function FontDetailView({
       return false;
     }
     return false;
+  };
+
+  const familyMatch = font.cssFontFamily.match(/["']([^"']+)["']/);
+  const rawFamily = (familyMatch ? familyMatch[1] : font.name).trim();
+  const googleEmbedHref = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(rawFamily).replace(/%20/g, '+')}&display=swap`;
+  const htmlEmbedSnippet = `<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="${googleEmbedHref}" rel="stylesheet">`;
+
+  const handleCopyEmbed = async () => {
+    if (await copySafely(htmlEmbedSnippet)) {
+      setEmbedCopied(true);
+      setTimeout(() => setEmbedCopied(false), 2000);
+    }
   };
 
   const handleCopy = async () => {
@@ -447,6 +460,27 @@ export function FontDetailView({
               ))}
             </div>
           )}
+
+          {/* Copyable HTML <link> Embed Snippet */}
+          <div className="bg-[#18181B] dark:bg-[#09090B] rounded-lg border border-[#27272A] overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+              <span className="text-xs font-semibold text-slate-200 flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-[#818CF8]" />
+                <span>HTML Embed (&lt;head&gt;)</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyEmbed}
+                className="px-3 py-1.5 bg-white/10 hover:bg-white/15 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                {embedCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{embedCopied ? 'Copied' : 'Copy HTML'}</span>
+              </button>
+            </div>
+            <pre className="p-4 text-xs text-slate-200 overflow-x-auto font-mono leading-relaxed">
+              <code>{htmlEmbedSnippet}</code>
+            </pre>
+          </div>
 
           {/* Copyable CSS Snippet */}
           <div className="bg-[#18181B] dark:bg-[#09090B] rounded-lg border border-[#27272A] overflow-hidden">

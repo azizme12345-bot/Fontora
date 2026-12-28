@@ -12,7 +12,7 @@ export const CORE_PAGES = [
   { path: '', title: 'Fontora - Multilingual Font Platform & Typography Preview', desc: 'Discover, preview, and download stunning Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live typography customization.', priority: '1.0', changefreq: 'daily' },
   { path: 'guides', title: 'Typography Guides & Multilingual Font Tutorials | Fontora', desc: 'Original guides on Urdu Nastaleeq vs. Naskh, Arabic calligraphy styles, Hindi Devanagari CSS, font licensing, and mobile installation.', priority: '0.95', changefreq: 'weekly' },
   { path: 'compare', title: 'Side-by-Side Font Comparison Tool | Fontora', desc: 'Compare any two Urdu, Arabic, Hindi, or English typefaces simultaneously with synchronized custom text and sizing.', priority: '0.9', changefreq: 'weekly' },
-  { path: 'fonts', title: 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora', desc: 'Browse 140+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.', priority: '0.9', changefreq: 'daily' },
+  { path: 'fonts', title: 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora', desc: 'Browse 340+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.', priority: '0.9', changefreq: 'daily' },
   { path: 'categories', title: 'Font Categories - Nastaleeq, Naskh, Calligraphy & Display | Fontora', desc: 'Browse fonts categorized by artistic style: Nastaleeq, Naskh, Arabic Calligraphy, Serif, Sans-Serif, and Handwriting.', priority: '0.8', changefreq: 'weekly' },
   { path: 'popular-fonts', title: 'Popular Fonts - Multilingual Typefaces | Fontora', desc: 'Explore popular Urdu Nastaleeq, Arabic, Hindi, and English fonts on Fontora.', priority: '0.9', changefreq: 'daily' },
   { path: 'urdu-fonts', title: 'Urdu Fonts - Download Free Jameel Noori Nastaleeq & Naskh | Fontora', desc: 'Download top Urdu fonts including Jameel Noori Nastaleeq, Alvi Naskh, Gulzar, and Quranic calligraphy for professional design.', priority: '0.9', changefreq: 'weekly' },
@@ -129,7 +129,15 @@ if (fs.existsSync(distDir)) {
   if (fs.existsSync(templatePath)) {
     const template = fs.readFileSync(templatePath, 'utf8');
 
-    const renderAndSave = (routePath, title, desc, canonical, robotsMeta = 'index, follow') => {
+    const renderAndSave = (
+      routePath,
+      title,
+      desc,
+      canonical,
+      robotsMeta = 'index, follow',
+      extraJsonLd = null,
+      customFilePath = null
+    ) => {
       global.window = {
         location: { pathname: routePath ? `/${routePath}` : '/' },
         addEventListener: () => {},
@@ -165,7 +173,9 @@ if (fs.existsSync(distDir)) {
       let appHtml = '';
       try {
         let activeRoute = routePath === '' ? 'home' : routePath;
-        if (routePath.startsWith('fonts/')) {
+        if (routePath === '404') {
+          activeRoute = 'not-found';
+        } else if (routePath.startsWith('fonts/')) {
           activeRoute = 'font-detail';
         } else if (routePath.startsWith('guides/')) {
           activeRoute = 'guide-detail';
@@ -192,6 +202,19 @@ if (fs.existsSync(distDir)) {
         .replace(/<div id="root">.*?<\/div>/, `<div id="root">${appHtml}</div>`)
         .replace(/<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`);
 
+      if (extraJsonLd) {
+        const jsonLdString = JSON.stringify(extraJsonLd).replace(/</g, '\\u003c');
+        html = html.replace(
+          '</head>',
+          `  <script type="application/ld+json">${jsonLdString}</script>\n  </head>`
+        );
+      }
+
+      if (customFilePath) {
+        fs.writeFileSync(path.join(distDir, customFilePath), html);
+        return;
+      }
+
       let targetDir = distDir;
       if (routePath !== '') {
         targetDir = path.join(distDir, routePath);
@@ -202,31 +225,133 @@ if (fs.existsSync(distDir)) {
       fs.writeFileSync(path.join(targetDir, 'index.html'), html);
     };
 
+    const HOME_FAQ_SCHEMA = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Are fonts on Fontora free for commercial use?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Many fonts here use open-source licenses such as SIL OFL or Apache 2.0, which allow free personal and commercial work. Always check the license badge on the font page before publishing.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I preview my own text before downloading?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Enter any phrase in the preview bar above or open any font page to inspect sizes, weights, and full appearance immediately without installing anything first.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I install a downloaded font?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Open the downloaded file on Windows and click Install, or double-click on macOS to add it via Font Book. Mobile editors like PixelLab and CapCut let you import the file directly from your downloads folder.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I need an account to save or download fonts?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No sign-up is required. You can browse, compare, save favorites right in your browser, and download any font file immediately at no cost.',
+          },
+        },
+      ],
+    };
+
     // Prerender core pages
     CORE_PAGES.forEach(page => {
       const canonical = page.path ? `${baseUrl}/${page.path}` : `${baseUrl}/`;
-      renderAndSave(page.path, page.title, page.desc, canonical, page.robots || 'index, follow');
+      const extraSchema = page.path === '' ? HOME_FAQ_SCHEMA : null;
+      renderAndSave(page.path, page.title, page.desc, canonical, page.robots || 'index, follow', extraSchema);
     });
 
-    // Prerender original typography guides
+    // Prerender original typography guides with Article + BreadcrumbList schema
     TYPOGRAPHY_GUIDES.forEach(guide => {
       const routePath = `guides/${guide.slug}`;
       const title = `${guide.title} | Fontora`;
       const desc = guide.metaDescription;
       const canonical = `${baseUrl}/guides/${guide.slug}`;
-      renderAndSave(routePath, title, desc, canonical, 'index, follow');
+      const guideSchema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+              { '@type': 'ListItem', position: 2, name: 'Typography Guides', item: `${baseUrl}/guides` },
+              { '@type': 'ListItem', position: 3, name: guide.shortTitle || guide.title, item: canonical },
+            ],
+          },
+          {
+            '@type': 'Article',
+            headline: guide.title,
+            description: guide.metaDescription,
+            datePublished: guide.publishedDate || today,
+            dateModified: guide.updatedDate || today,
+            author: { '@type': 'Organization', name: 'Fontora Editorial Team' },
+            publisher: { '@id': `${baseUrl}/#organization` },
+            mainEntityOfPage: canonical,
+            image: `${baseUrl}/logo-512.png`,
+          },
+        ],
+      };
+      renderAndSave(routePath, title, desc, canonical, 'index, follow', guideSchema);
     });
 
-    // Prerender font detail pages (canonical + index only for unique font files)
+    // Prerender font detail pages (canonical + index + schema only for unique primary font files)
     VALID_FONTS.forEach(font => {
       const routePath = `fonts/${font.slug}`;
       const title = `${font.name} - Free Download & Live Preview | Fontora`;
       const desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
       const primary = PRIMARY_FONT_BY_URL.get(font.fontFileUrl) || font;
       const canonical = `${baseUrl}/fonts/${primary.slug}`;
-      const robots = primary.slug === font.slug ? 'index, follow' : 'noindex, follow';
-      renderAndSave(routePath, title, desc, canonical, robots);
+      const isPrimary = primary.slug === font.slug;
+      const robots = isPrimary ? 'index, follow' : 'noindex, follow';
+      const fontSchema = isPrimary
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+                  { '@type': 'ListItem', position: 2, name: 'Fonts', item: `${baseUrl}/fonts` },
+                  { '@type': 'ListItem', position: 3, name: font.name, item: canonical },
+                ],
+              },
+              {
+                '@type': 'SoftwareApplication',
+                name: font.name,
+                applicationCategory: 'DesignApplication',
+                operatingSystem: 'Windows, macOS, Linux, Android, iOS',
+                description: font.description,
+                url: canonical,
+                creator: { '@type': 'Organization', name: font.designer },
+                license: font.license,
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+              },
+            ],
+          }
+        : null;
+      renderAndSave(routePath, title, desc, canonical, robots, fontSchema);
     });
+
+    // Emit dedicated 404.html (noindex, nofollow)
+    renderAndSave(
+      '404',
+      'Page Not Found (404) | Fontora',
+      'The requested page could not be found on Fontora.',
+      `${baseUrl}/`,
+      'noindex, nofollow',
+      null,
+      '404.html'
+    );
 
     console.log(`Successfully prerendered ${CORE_PAGES.length} core pages, ${TYPOGRAPHY_GUIDES.length} typography guides, and ${VALID_FONTS.length} font pages into dist/`);
   }

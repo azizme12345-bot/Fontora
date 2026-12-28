@@ -37,7 +37,7 @@ export function AboutView() {
             <h2 className="text-xl font-bold">Our Mission &amp; Platform Purpose</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300">
-            Typography bridges culture, readability, and digital identity. While Latin typefaces benefit from dozens of preview tools, South Asian and Middle Eastern scripts—including Nastaleeq, Naskh, Kufi, and Devanagari—often lack unified, browser-native testing environments. Fontora solves this by organizing 140+ curated fonts into one clean, fast, registration-free directory.
+            Typography bridges culture, readability, and digital identity. While Latin typefaces benefit from dozens of preview tools, South Asian and Middle Eastern scripts—including Nastaleeq, Naskh, Kufi, and Devanagari—often lack unified, browser-native testing environments. Fontora solves this by organizing 340+ curated fonts into one clean, fast, registration-free directory.
           </p>
         </section>
 

@@ -16,7 +16,7 @@
 }
 
 :root {
-  --fontora-bg: #FAFAFA;
+  --fontora-bg: #FFFFFF;
   --fontora-surface: #FFFFFF;
   --fontora-surface-subtle: #F4F4F5;
   --fontora-navy: #18181B;
@@ -63,8 +63,6 @@ html.dark {
     text-rendering: optimizeLegibility;
     font-feature-settings: "kern" 1, "liga" 1;
     background-color: var(--fontora-bg);
-    background-image: radial-gradient(var(--fontora-dot) 1px, transparent 1px);
-    background-size: 24px 24px;
     color: var(--fontora-text);
     line-height: 1.6;
     transition: background-color 220ms ease, color 220ms ease;
@@ -82,7 +80,9 @@ html.dark {
   [dir="rtl"],
   .rtl {
     text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Accessible keyboard focus indicators */
