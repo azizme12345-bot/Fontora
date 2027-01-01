@@ -49,7 +49,7 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
       { label: 'Explore Urdu Fonts', route: 'urdu-fonts' },
       { label: 'CSS RTL Web Guide', route: 'guides/css-font-face-rtl-web-performance' },
     ],
-    relatedFontSlugs: ['jameel-noori-nastaleeq', 'gulzar-nastaleeq', 'noto-naskh-urdu-bold'],
+    relatedFontSlugs: ['gulzar-nastaleeq', 'noto-naskh-arabic', 'jameel-noori-nastaleeq'],
     sections: [
       {
         id: 'visual-structure',
@@ -142,7 +142,7 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
       { label: 'Browse All Fonts', route: 'fonts' },
       { label: 'Roman Urdu Social Guide', route: 'guides/roman-urdu-social-media-typography' },
     ],
-    relatedFontSlugs: ['jameel-noori-nastaleeq', 'amiri-quranic-pro', 'noto-sans-devanagari'],
+    relatedFontSlugs: ['gulzar-nastaleeq', 'amiri-arabic', 'noto-sans-devanagari'],
     sections: [
       {
         id: 'windows-macos',
@@ -273,6 +273,19 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
           ],
         },
       },
+      {
+        id: 'variable-font-loading',
+        heading: 'Using Variable Fonts vs. Static Weights on Multilingual Sites',
+        paragraphs: [
+          'Modern Google Fonts releases such as Roboto, Open Sans, Noto Sans Arabic, and Noto Naskh Arabic ship as variable TTF/WOFF2 files. One variable file carries an entire continuous range of weights (for example 400 through 700), avoiding four separate network handshakes when your layout combines Regular paragraphs, Medium UI tabs, SemiBold cards, and Bold headings.',
+          'The trade-off is file weight when a variable font covers multiple scripts or optical size axes. Before shipping a variable asset to mobile audiences on 3G or 4G networks, inspect the actual byte size in browser DevTools and subset to only the character ranges your page renders.',
+        ],
+        bullets: [
+          'Declare explicit font-weight: 100 900 inside @font-face when loading a variable weight font so browsers never synthesize faux bold strokes.',
+          'Combine preconnect links for external font hosts with font-display: swap to shorten connection latency without blocking text paint.',
+          'Test line-wrapping with real Urdu, Arabic, and Hindi headlines because fallback system fonts often have different widths than custom webfonts.',
+        ],
+      },
     ],
     faq: [
       {
@@ -284,6 +297,11 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
         question: 'Should I preload every font on my website?',
         answer:
           'No. Over-preloading competes with hero images and CSS stylesheets for bandwidth. Preload only the single most visible above-the-fold typeface.',
+      },
+      {
+        question: 'Why do English words inside an Urdu paragraph sometimes jump to the wrong side?',
+        answer:
+          'The Unicode Bidirectional Algorithm relies on surrounding strong characters for neutral punctuation. Wrapping embedded Latin names, numbers, or URLs inside <bdi> or <span dir="ltr"> anchors them cleanly in reading order.',
       },
     ],
   },
@@ -360,12 +378,30 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
 }`,
         },
       },
+      {
+        id: 'common-pairing-mistakes',
+        heading: 'Common Bilingual Pairing Mistakes to Avoid',
+        paragraphs: [
+          'Even strong individual fonts clash when combined without checking baseline rhythm, density, and stroke weight. The quickest way to spot a mismatch is to place a bilingual headline next to a two-line paragraph inside a real mobile frame at 375px width and look for uneven darkness or cramped spacing.',
+          'Avoid pairing two expressive display faces together—for instance, putting a decorative brush English script directly beside ornate Diwani Arabic. When both scripts compete for attention, scanning speed drops sharply. Let one typeface establish cultural voice while the companion stays calm, open, and readable.',
+        ],
+        bullets: [
+          'Never force English uppercase ALL-CAPS tracking onto adjacent Urdu or Arabic words; keep tracking at 0 on connected scripts.',
+          'Verify numerals: decide consistently whether your project uses Western digits (0–9) or Eastern Arabic-Indic digits (٠–٩) across headings and tables.',
+          'Test bold weights side by side—some Arabic sans fonts appear heavier at weight 700 than their Latin companion at the same numeric weight.',
+        ],
+      },
     ],
     faq: [
       {
         question: 'Why does Urdu text look smaller than English at the exact same pixel size?',
         answer:
           'Urdu fonts reserve vertical space inside their em-box for stacked diagonal ligatures and diacritic dots, leaving smaller core letter bodies compared to Latin fonts.',
+      },
+      {
+        question: 'Can I pair a serif English heading with a sans-serif Urdu or Arabic body?',
+        answer:
+          'Yes. Contrast works well as long as stroke energy feels intentional—for example, Playfair Display or Lora headings above clean Noto Naskh Arabic or Almarai reading copy.',
       },
     ],
   },
@@ -386,7 +422,7 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
       { label: 'About Fontora Standards', route: 'about' },
       { label: 'Terms of Service', route: 'terms' },
     ],
-    relatedFontSlugs: ['poppins-sans', 'amiri-quranic-pro', 'fira-code-mono'],
+    relatedFontSlugs: ['poppins-sans', 'amiri-arabic', 'fira-code-mono'],
     sections: [
       {
         id: 'why-licenses-matter',
@@ -426,6 +462,14 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
           'Never rename and re-upload someone else’s unmodified font file as your own creation.',
         ],
       },
+      {
+        id: 'verifying-license-before-launch',
+        heading: 'How to Verify a Font’s Real Upstream License',
+        paragraphs: [
+          'Never rely solely on a third-party blog post or directory badge when launching a commercial brand, app, or printed book. Download or inspect the original OFL.txt, LICENSE.txt, or UFL.txt notice hosted in the font designer’s or Google Fonts repository so you confirm Reserved Font Names (RFN) and exact attribution obligations.',
+          'When a catalog entry uses a proprietary or community font name—such as traditional desktop Urdu Nastaleeq packages—check whether the license permits web embedding (@font-face) and server redistribution. Many older freeware downloads permit personal desktop printing while restricting commercial app bundling or re-hosting.',
+        ],
+      },
     ],
     faq: [
       {
@@ -437,6 +481,11 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
         question: 'Do I have to credit the font designer inside my poster or thumbnail?',
         answer:
           'No visible credit is required on finished artwork or video frames under SIL OFL 1.1, though retaining the license file when bundling the font binary inside software is required.',
+      },
+      {
+        question: 'What is a Reserved Font Name (RFN) in SIL OFL 1.1?',
+        answer:
+          'If you modify an OFL font file (for example, adding glyphs or creating a subsetted derivative), you may not distribute your modified version under a Reserved Font Name declared by the original author.',
       },
     ],
   },
@@ -457,7 +506,7 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
       { label: 'Explore Arabic Fonts', route: 'arabic-fonts' },
       { label: 'Bilingual Pairing Guide', route: 'guides/bilingual-font-pairing-guide' },
     ],
-    relatedFontSlugs: ['amiri-quranic-pro', 'cairo-modern-arabic', 'baghdad-diwani'],
+    relatedFontSlugs: ['amiri-arabic', 'cairo-modern-arabic', 'reem-kufi'],
     sections: [
       {
         id: 'major-arabic-styles',
@@ -472,7 +521,7 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
             ['Naskh / Quranic', 'Balanced curves, full harakat vocalization support', 'Books, Quranic verses, news, educational portals'],
             ['Modern Geometric Sans', 'Minimal stroke contrast, uniform open counters', 'Mobile apps, dashboards, e-commerce, UI buttons'],
             ['Kufi / Square Kufi', 'Architectural geometry, angular terminals', 'Logos, exhibition titles, branding, signage'],
-            ['Diwani / Ornamental', 'Sweeping curved ligatures, high decorative density', 'Certificates, invitations, cultural event headers'],
+            ['Diwani / Ruqaa', 'Swift diagonal strokes or sweeping curved ligatures', 'Certificates, invitations, poetry cards, headers'],
           ],
         },
       },
@@ -484,12 +533,30 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
           'Typefaces built on scholarly standards—such as Amiri and Scheherazade New—carefully position stacked marks so Quranic passages, poetry, and language-learning cards remain effortless to read.',
         ],
       },
+      {
+        id: 'arabic-web-choosing',
+        heading: 'Matching Arabic Font Choices to Screen Context',
+        paragraphs: [
+          'For modern websites, news apps, and e-commerce product pages, geometric sans families such as Cairo, Tajawal, Almarai, and Noto Kufi Arabic stay legible at 14px–16px UI sizes without awkward line heights. For expressive display titles, posters, or cultural campaigns, Aref Ruqaa, Reem Kufi, Changa, and Lemonada deliver instant personality while remaining open-source and web-ready.',
+          'Before finalizing any Arabic webfont, preview mixed sentences containing Arabic words, English brand names, percentages, and punctuation marks. Also confirm that kashida stretching is only applied sparingly in headlines—overusing tatweel can distort mobile line wrapping.',
+        ],
+        bullets: [
+          'Always declare dir="rtl" and lang="ar" on Arabic sections so browsers select proper Arabic presentation forms.',
+          'Set line-height around 1.75–1.95 for vocalized Naskh text with stacked harakat, and 1.55–1.7 for unvocalized modern sans copy.',
+          'Keep letter-spacing strictly at 0 so adjacent Arabic characters never detach from their cursive baseline.',
+        ],
+      },
     ],
     faq: [
       {
         question: 'Which Arabic font works best for modern bilingual websites?',
         answer:
-          'Modern geometric Arabic sans-serifs like Cairo and Noto Sans Arabic pair cleanly with Latin UI fonts such as Inter and Poppins while maintaining sharp legibility at small sizes.',
+          'Modern geometric Arabic sans-serifs like Cairo, Tajawal, Almarai, and Noto Sans Arabic pair cleanly with Latin UI fonts such as Inter and Poppins while maintaining sharp legibility at small sizes.',
+      },
+      {
+        question: 'What is the difference between Kufi and Ruqaa?',
+        answer:
+          'Kufi is built on structured vertical and horizontal geometry suited for bold logos and headlines, while Ruqaa mirrors quick classical handwriting with gentle diagonal baselines ideal for invitations and short quotes.',
       },
     ],
   },
@@ -554,12 +621,34 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
 }`,
         },
       },
+      {
+        id: 'testing-conjuncts',
+        heading: 'Practical Devanagari Stress-Test Checklist',
+        paragraphs: [
+          'Many low-quality display fonts render isolated consonants accurately but fail when combining consonant clusters (conjuncts or juktakshar) with reph marks and nasal dots. Always inspect complex words like "प्रकृति", "अंतर्राष्ट्रीय", "स्वतंत्रता", and "शक्ति" before approving a font for print or production web UI.',
+          'On mobile screens and thumbnails, choose open-counter sans-serifs like Noto Sans Devanagari or Poppins Devanagari for body text and labels, saving expressive brush or decorative fonts for short hero headlines of two to four words.',
+        ],
+        table: {
+          headers: ['Use Case', 'Recommended Style', 'Line Height & Weight'],
+          rows: [
+            ['Websites & Apps', 'Humanist / Neutral Sans (Noto Sans Devanagari)', '1.65 – 1.75 / Regular & Medium'],
+            ['Marketing & Posters', 'Geometric Sans (Poppins Devanagari)', '1.3 – 1.45 / SemiBold & Bold'],
+            ['Books & Long Articles', 'Traditional Serif (Noto Serif Devanagari)', '1.65 – 1.8 / Regular'],
+            ['Quotes & Casual Cards', 'Handwriting / Display (Kalam, Yatra One)', '1.45 – 1.6 / Regular & Bold'],
+          ],
+        },
+      },
     ],
     faq: [
       {
         question: 'Why should letter-spacing stay at zero for Devanagari text?',
         answer:
           'Unlike English uppercase tracking, positive letter-spacing splits the continuous horizontal shirorekha bar connecting each Hindi word, disrupting natural reading flow.',
+      },
+      {
+        question: 'Why do Hindi vowel marks sometimes get clipped inside buttons or cards?',
+        answer:
+          'Tight fixed heights combined with overflow: hidden chop off upper i/e/ai matras and lower u/oo marks. Use vertical padding instead of rigid fixed button heights.',
       },
     ],
   },
@@ -611,12 +700,30 @@ export const TYPOGRAPHY_GUIDES: TypographyGuide[] = [
           'Limit every graphic to 2 font weights or 1 display + 1 neutral pairing for a clean, trustworthy aesthetic.',
         ],
       },
+      {
+        id: 'platform-safe-zones',
+        heading: 'Safe Margins, Contrast & Export Tips for Reels and Thumbnails',
+        paragraphs: [
+          'Short-form vertical videos place UI buttons, profile names, captions, and audio tickers along the right edge and bottom quarter of the screen. Place Roman Urdu headlines inside the central visual window so nothing important gets obscured inside TikTok, Instagram Reels, or YouTube Shorts players.',
+          'Export static quote cards as crisp PNG files rather than heavily compressed JPEGs when placing sharp high-contrast text over solid backgrounds. Compression halos blur thin horizontal serifs and make Roman Urdu phrases tiring to read during fast scrolling.',
+        ],
+        bullets: [
+          'Maintain at least 12% side padding on portrait 9:16 cards so text never kisses smartphone screen edges.',
+          'Stick to 3–6 words per slide on carousel graphics; split longer poetry couplets across multiple readable frames.',
+          'When pairing Roman Urdu quotes with English hashtags or CTA text, use one consistent accent color rather than multiple neon hues.',
+        ],
+      },
     ],
     faq: [
       {
         question: 'Can I mix English and Roman Urdu words in the same headline?',
         answer:
           'Yes—because both use the Latin alphabet, mixing them feels natural. Use bold weight or accent color on the 1–2 most important emotional words for clear rhythm.',
+      },
+      {
+        question: 'Which free fonts look sharpest on small Roman Urdu YouTube thumbnails?',
+        answer:
+          'Bold geometric and condensed sans-serifs like Montserrat, Oswald, League Spartan, Barlow Condensed, and Space Grotesk keep Roman Urdu letters unmistakable even on small mobile preview tiles.',
       },
     ],
   },

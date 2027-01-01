@@ -1,4 +1,7 @@
 import { EXTRA_FONTS_DATA } from './extraFonts';
+import { VERIFIED_UPSTREAM_FONT_META } from './verifiedUpstreamMeta';
+import { EDITORIAL_FONT_DESCRIPTIONS } from './editorialDescriptions';
+import { isExactFontMatch } from '../utils/fontMatch';
 
 export interface Font {
   id: string;
@@ -20,6 +23,10 @@ export interface Font {
   isPopular?: boolean;
   fileSize: string;
   weights: string[];
+  needsManualReview?: boolean;
+  actualFileFamily?: string;
+  actualFileDesigner?: string;
+  actualFileLicense?: string;
 }
 
 export const CATEGORIES_BY_LANGUAGE: Record<string, string[]> = {
@@ -32,7 +39,7 @@ export const CATEGORIES_BY_LANGUAGE: Record<string, string[]> = {
 
 export const LANGUAGES = ['Urdu', 'Arabic', 'Hindi', 'English', 'Roman Urdu'] as const;
 
-export const FONTS_DATA: Font[] = [
+const RAW_FONTS_DATA: Font[] = [
 // --- URDU FONTS ---
   {
     id: 'jameel-noori-nastaleeq',
@@ -647,8 +654,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Handwriting',
     description: "Amber Cursive Script is an English font in the Handwriting category. Designed by Cursive Arts, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Italic.",previewText: 'Clarity creates real impact',
-    cssFontFamily: '"Amiri", cursive',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Italic.ttf',
+    cssFontFamily: '"Dancing Script", cursive',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/dancingscript/DancingScript%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Cursive Arts',
     license: 'SIL Open Font License 1.1',
@@ -687,8 +694,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Slab Serif',
     description: "Titan Slab Serif is an English font in the Slab Serif category. Designed by Heavy Metal Types, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Bold, Black.",previewText: 'Letters carry true meaning',
-    cssFontFamily: '"Playfair Display", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf',
+    cssFontFamily: '"Arvo", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/arvo/Arvo-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Heavy Metal Types',
     license: 'SIL Open Font License 1.1',
@@ -707,8 +714,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Monospace',
     description: "CodePro Monospace is an English font in the Monospace category. Designed by Terminal Guild, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'Light guides every line',
-    cssFontFamily: '"Space Grotesk", monospace',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf',
+    cssFontFamily: '"JetBrains Mono", monospace',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Terminal Guild',
     license: 'SIL Open Font License 1.1',
@@ -1149,8 +1156,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Urdu',
     category: 'Naskh',
     description: "Noto Naskh Urdu Bold is an Urdu font in the Naskh category. Designed by Google Fonts Team, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Bold.",previewText: 'خواب دیکھنا اچھا ہے',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Noto Naskh Arabic", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Google Fonts Team',
     license: 'SIL Open Font License 1.1',
@@ -1929,8 +1936,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Modern Arabic',
     description: "Almarai Arabic Sans is an Arabic font in the Modern Arabic category. Designed by Boutros Fonts, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Bold.",previewText: 'الجمال في بساطة التصميم الحديث',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Almarai", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/almarai/Almarai-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Boutros Fonts',
     license: 'SIL Open Font License 1.1',
@@ -1949,8 +1956,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Modern Arabic',
     description: "Tajawal Elegant Sans is an Arabic font in the Modern Arabic category. Designed by Boutros Fonts, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'نقدم لكم أفضل تجربة طباعة',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Tajawal", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/tajawal/Tajawal-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Boutros Fonts',
     license: 'SIL Open Font License 1.1',
@@ -1969,8 +1976,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Modern Arabic',
     description: "Changa Bold Arabic is an Arabic font in the Modern Arabic category. Designed by Eduardo Tunni, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Bold.",previewText: 'تصميم جريء وعناوين عربية قوية',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Changa", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/changa/Changa%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Eduardo Tunni',
     license: 'SIL Open Font License 1.1',
@@ -1989,8 +1996,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Traditional Arabic',
     description: "Harmattan Classic Arabic is an Arabic font in the Traditional Arabic category. Designed by SIL International, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular.",previewText: 'العلم يرفع بيوتا لا عماد',
-    cssFontFamily: '"Lateef", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lateef/Lateef-Regular.ttf',
+    cssFontFamily: '"Harmattan", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/harmattan/Harmattan-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'SIL International',
     license: 'SIL Open Font License 1.1',
@@ -2009,8 +2016,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Arabic Calligraphy',
     description: "Reem Kufi Ink Pro is an Arabic font in the Arabic Calligraphy category. Designed by Khaled Hosny, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular.",previewText: 'الخط العربي بالحبر الرقمي الحديث',
-    cssFontFamily: '"Amiri", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Regular.ttf',
+    cssFontFamily: '"Reem Kufi Ink", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/reemkufiink/ReemKufiInk-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Khaled Hosny',
     license: 'SIL Open Font License 1.1',
@@ -2029,8 +2036,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Traditional Arabic',
     description: "Noto Naskh Arabic Global is an Arabic font in the Traditional Arabic category. Designed by Google Fonts Team, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'الخط القياسي العالمي للغة العربية',
-    cssFontFamily: '"Noto Sans Arabic", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Noto Naskh Arabic", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Google Fonts Team',
     license: 'SIL Open Font License 1.1',
@@ -2049,8 +2056,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Arabic Calligraphy',
     description: "Noto Kufi Arabic Modern is an Arabic font in the Arabic Calligraphy category. Designed by Google Fonts Team, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'تصميم واجهة عربية متناسقة وحديثة',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Noto Kufi Arabic", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Google Fonts Team',
     license: 'SIL Open Font License 1.1',
@@ -2069,8 +2076,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Modern Arabic',
     description: "Lemonada Modern Arabic is an Arabic font in the Modern Arabic category. Designed by Mohamed Gaber, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, SemiBold.",previewText: 'أضف لمسة حيوية لمشروعك الإبداعي',
-    cssFontFamily: '"Noto Sans Arabic", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Lemonada", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lemonada/Lemonada%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Mohamed Gaber',
     license: 'SIL Open Font License 1.1',
@@ -2089,8 +2096,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Arabic Calligraphy',
     description: "Aref Ruqaa Pro Calligraphy is an Arabic font in the Arabic Calligraphy category. Designed by Abdullah Aref, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'خط الرقعة بلمسة تقنية حديثة',
-    cssFontFamily: '"Amiri", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Regular.ttf',
+    cssFontFamily: '"Aref Ruqaa", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/arefruqaa/ArefRuqaa-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Abdullah Aref',
     license: 'SIL Open Font License 1.1',
@@ -2109,8 +2116,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Modern Arabic',
     description: "El Messiri Elegant Arabic is an Arabic font in the Modern Arabic category. Designed by Mostafa El Messiri, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Medium, Bold.",previewText: 'الأناقة في تصميم الخطوط العربية',
-    cssFontFamily: '"Amiri", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/amiri/Amiri-Regular.ttf',
+    cssFontFamily: '"El Messiri", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/elmessiri/ElMessiri%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Mostafa El Messiri',
     license: 'SIL Open Font License 1.1',
@@ -2149,8 +2156,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Arabic Calligraphy',
     description: "Vibes Artistic Arabic is an Arabic font in the Arabic Calligraphy category. Designed by Ehab Vibes, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular.",previewText: 'أتمنى لكم يوما سعيدا ومباركا',
-    cssFontFamily: '"Lateef", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lateef/Lateef-Regular.ttf',
+    cssFontFamily: '"Vibes", cursive',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/vibes/Vibes-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Ehab Vibes',
     license: 'SIL Open Font License 1.1',
@@ -2169,8 +2176,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Arabic',
     category: 'Traditional Arabic',
     description: "Markazi Text Arabic Book is an Arabic font in the Traditional Arabic category. Designed by Fiona Ross & Borna Izadpanah, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Medium, Bold.",previewText: 'المجلة الأكاديمية للدراسات والبحوث التاريخية',
-    cssFontFamily: '"Noto Sans Arabic", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf',
+    cssFontFamily: '"Markazi Text", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/markazitext/MarkaziText%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Fiona Ross & Borna Izadpanah',
     license: 'SIL Open Font License 1.1',
@@ -2209,8 +2216,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Roboto Sans Official is an English font in the Sans Serif category. Designed by Christian Robertson / Google, this TTF typeface is available under the Apache License 2.0. It supports weights including Light, Regular, Medium, Bold, Black.",previewText: 'Words shape our world',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Roboto", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Christian Robertson / Google',
     license: 'Apache License 2.0',
@@ -2229,8 +2236,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Open Sans Popular is an English font in the Sans Serif category. Designed by Steve Matteson, this TTF typeface is available under the Apache License 2.0. It supports weights including Regular, SemiBold, Bold.",previewText: 'Design with quiet grace',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Open Sans", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/opensans/OpenSans%5Bwdth%2Cwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Steve Matteson',
     license: 'Apache License 2.0',
@@ -2249,8 +2256,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Lato Elegant Sans is an English font in the Sans Serif category. Designed by Łukasz Dziedzic, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Bold.",previewText: 'Beauty in every letter',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Lato", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lato/Lato-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Łukasz Dziedzic',
     license: 'SIL Open Font License 1.1',
@@ -2269,8 +2276,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Montserrat Headline King is an English font in the Sans Serif category. Designed by Julieta Ulanovsky, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, SemiBold, Bold, Black.",previewText: 'Simple ideas last longer',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Montserrat", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/montserrat/Montserrat%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Julieta Ulanovsky',
     license: 'SIL Open Font License 1.1',
@@ -2309,8 +2316,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Display',
     description: "Oswald Bold Condensed is an English font in the Display category. Designed by Vernon Adams, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Medium, Bold.",previewText: 'Type tells the story',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Oswald", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/oswald/Oswald%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Vernon Adams',
     license: 'SIL Open Font License 1.1',
@@ -2329,8 +2336,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Source Sans Pro Official is an English font in the Sans Serif category. Designed by Paul D. Hunt / Adobe, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Medium, Bold.",previewText: 'Dreams begin with words',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Source Sans 3", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Paul D. Hunt / Adobe',
     license: 'SIL Open Font License 1.1',
@@ -2349,8 +2356,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Raleway Stylish Sans is an English font in the Sans Serif category. Designed by Matt McInerney, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Medium, Bold.",previewText: 'Clarity creates real impact',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Raleway", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/raleway/Raleway%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Matt McInerney',
     license: 'SIL Open Font License 1.1',
@@ -2369,8 +2376,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Serif',
     description: "Merriweather Classic Serif is an English font in the Serif category. Designed by Sorkin Type, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Bold.",previewText: 'Art lives in detail',
-    cssFontFamily: '"Playfair Display", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf',
+    cssFontFamily: '"Merriweather", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/merriweather/Merriweather%5Bopsz%2Cwdth%2Cwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Sorkin Type',
     license: 'SIL Open Font License 1.1',
@@ -2409,8 +2416,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Serif',
     description: "Lora Elegant Book Serif is an English font in the Serif category. Designed by Cyreal, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Italic, Bold.",previewText: 'Light guides every line',
-    cssFontFamily: '"Playfair Display", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf',
+    cssFontFamily: '"Lora", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lora/Lora%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Cyreal',
     license: 'SIL Open Font License 1.1',
@@ -2429,8 +2436,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Nunito Friendly Rounded is an English font in the Sans Serif category. Designed by Vernon Adams, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Medium, Bold.",previewText: 'Calm voices echo far',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Nunito", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/nunito/Nunito%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Vernon Adams',
     license: 'SIL Open Font License 1.1',
@@ -2449,8 +2456,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Ubuntu Modern Sans is an English font in the Sans Serif category. Designed by Dalton Maag / Canonical, this TTF typeface is available under the Ubuntu Font License 1.0. It supports weights including Light, Regular, Medium, Bold.",previewText: 'Words shape our world',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Ubuntu", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ufl/ubuntu/Ubuntu-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Dalton Maag / Canonical',
     license: 'Ubuntu Font License 1.0',
@@ -2469,8 +2476,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "PT Sans Standard is an English font in the Sans Serif category. Designed by ParaType, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'Design with quiet grace',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"PT Sans", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/ptsans/PT_Sans-Web-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'ParaType',
     license: 'SIL Open Font License 1.1',
@@ -2489,8 +2496,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Serif',
     description: "PT Serif Book is an English font in the Serif category. Designed by ParaType, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Italic, Bold.",previewText: 'Beauty in every letter',
-    cssFontFamily: '"Playfair Display", serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf',
+    cssFontFamily: '"PT Serif", serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/ptserif/PT_Serif-Web-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'ParaType',
     license: 'SIL Open Font License 1.1',
@@ -2509,8 +2516,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Handwriting',
     description: "Dancing Script Cursive is an English font in the Handwriting category. Designed by Pablo Impallari, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'Simple ideas last longer',
-    cssFontFamily: '"Inter", cursive',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Dancing Script", cursive',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/dancingscript/DancingScript%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Pablo Impallari',
     license: 'SIL Open Font License 1.1',
@@ -2529,8 +2536,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Handwriting',
     description: "Pacifico Surf Script is an English font in the Handwriting category. Designed by Vernon Adams, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular.",previewText: 'Craft speaks without noise',
-    cssFontFamily: '"Inter", cursive',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Pacifico", cursive',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/pacifico/Pacifico-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Vernon Adams',
     license: 'SIL Open Font License 1.1',
@@ -2549,8 +2556,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Handwriting',
     description: "Caveat Hand Marker is an English font in the Handwriting category. Designed by Pablo Impallari, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'Type tells the story',
-    cssFontFamily: '"Inter", cursive',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Caveat", cursive',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/caveat/Caveat%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Pablo Impallari',
     license: 'SIL Open Font License 1.1',
@@ -2609,8 +2616,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Quicksand Clean Rounded is an English font in the Sans Serif category. Designed by Andrew Paglinawan, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Medium, Bold.",previewText: 'Art lives in detail',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Quicksand", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/quicksand/Quicksand%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Andrew Paglinawan',
     license: 'SIL Open Font License 1.1',
@@ -2629,8 +2636,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Play Modern Sans Tech is an English font in the Sans Serif category. Designed by Jonas Hecksher, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Bold.",previewText: 'Letters carry true meaning',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Play", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/play/Play-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Jonas Hecksher',
     license: 'SIL Open Font License 1.1',
@@ -2649,8 +2656,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Display',
     description: "Barlow Condensed Grotesque is an English font in the Display category. Designed by Jeremy Tribby, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular, Medium, Bold, Black.",previewText: 'Light guides every line',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Barlow Condensed", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/barlowcondensed/BarlowCondensed-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Jeremy Tribby',
     license: 'SIL Open Font License 1.1',
@@ -2669,8 +2676,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Josefin Sans Vintage geometric is an English font in the Sans Serif category. Designed by Santiago Orozco, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Bold.",previewText: 'Calm voices echo far',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Josefin Sans", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Santiago Orozco',
     license: 'SIL Open Font License 1.1',
@@ -2689,8 +2696,8 @@ export const FONTS_DATA: Font[] = [
     language: 'English',
     category: 'Sans Serif',
     description: "Mulish Clean Mobile Sans is an English font in the Sans Serif category. Designed by Jacques Le Bailly, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Light, Regular, Bold.",previewText: 'Words shape our world',
-    cssFontFamily: '"Inter", sans-serif',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf',
+    cssFontFamily: '"Mulish", sans-serif',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/mulish/Mulish%5Bwght%5D.ttf',
     fontFormat: 'TTF',
     designer: 'Jacques Le Bailly',
     license: 'SIL Open Font License 1.1',
@@ -2849,8 +2856,8 @@ export const FONTS_DATA: Font[] = [
     language: 'Roman Urdu',
     category: 'Handwriting',
     description: "Vintage Typewriter Roman Urdu is a Roman Urdu font in the Handwriting category. Designed by Retro Scribe PK, this TTF typeface is available under the SIL Open Font License 1.1. It supports weights including Regular.",previewText: 'Har lafz khaas hai',
-    cssFontFamily: '"Fira Code", monospace',
-    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/firacode/FiraCode%5Bwght%5D.ttf',
+    cssFontFamily: '"Special Elite", monospace',
+    fontFileUrl: 'https://cdn.jsdelivr.net/gh/google/fonts@main/apache/specialelite/SpecialElite-Regular.ttf',
     fontFormat: 'TTF',
     designer: 'Retro Scribe PK',
     license: 'SIL Open Font License 1.1',
@@ -2904,3 +2911,71 @@ export const FONTS_DATA: Font[] = [
   },
   ...EXTRA_FONTS_DATA,
 ];
+
+function buildContextualDescription(
+  font: Font,
+  exact: boolean,
+  actualFamily: string,
+  actualDesigner: string,
+  nextLicense: string,
+  nextFileSize: string
+): string {
+  const editorial = EDITORIAL_FONT_DESCRIPTIONS[font.slug] || EDITORIAL_FONT_DESCRIPTIONS[font.id];
+  if (editorial) {
+    return editorial;
+  }
+
+  const tagHint = font.tags && font.tags.length > 0 ? font.tags.slice(0, 3).join(', ').toLowerCase() : font.category.toLowerCase();
+  const weightCount = font.weights?.length || 1;
+  const weightLabel = weightCount > 1 ? `${font.weights.join(', ')} styles` : `${font.weights?.[0] || 'Regular'} weight`;
+
+  if (!exact) {
+    return `${font.name} is cataloged for ${font.language} ${font.category.toLowerCase()} typography (${tagHint}). Because an original standalone file for this entry is not hosted in our open-source upstream source, preview and download currently serve ${actualFamily} (${nextFileSize}, ${nextLicense}, credited to ${actualDesigner || 'its upstream author'}).`;
+  }
+
+  const scriptTips: Record<Font['language'], string> = {
+    Urdu: 'Set RTL direction and avoid positive letter-spacing so connected Urdu strokes join properly.',
+    Arabic: 'Use RTL alignment with zero letter-spacing to preserve cursive joins and vowel mark positioning.',
+    Hindi: 'Leave extra vertical line-height for Devanagari upper and lower matras around the shirorekha bar.',
+    English: 'Test both headline sizes and paragraph text to verify counter spacing and visual rhythm.',
+    'Roman Urdu': 'Keep short punchy phrases at medium-to-bold weights for crisp mobile feed legibility.',
+  };
+
+  const designerCredit = actualDesigner || font.designer;
+  return `${font.name} brings ${font.category.toLowerCase()} character (${tagHint}) to ${font.language} projects, featuring ${weightLabel} in a ${nextFileSize} ${font.fontFormat} download credited to ${designerCredit} under the ${nextLicense}. ${scriptTips[font.language]}`;
+}
+
+export const FONTS_DATA: Font[] = RAW_FONTS_DATA.map((font) => {
+  const meta = VERIFIED_UPSTREAM_FONT_META[font.fontFileUrl];
+  if (!meta) return font;
+
+  const exact = isExactFontMatch({
+    slug: font.slug,
+    name: font.name,
+    actualFamily: meta.family,
+    fontFileUrl: font.fontFileUrl,
+  });
+  const nextDesigner = exact && meta.designer ? meta.designer : font.designer;
+  const nextLicense = meta.license || font.license;
+  const nextFileSize = meta.fileSize || font.fileSize;
+  const nextDescription = buildContextualDescription(
+    font,
+    exact,
+    meta.family,
+    meta.designer,
+    nextLicense,
+    nextFileSize
+  );
+
+  return {
+    ...font,
+    designer: nextDesigner,
+    license: nextLicense,
+    fileSize: nextFileSize,
+    description: nextDescription,
+    needsManualReview: !exact,
+    actualFileFamily: meta.family,
+    actualFileDesigner: meta.designer,
+    actualFileLicense: meta.license,
+  };
+});

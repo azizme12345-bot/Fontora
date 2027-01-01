@@ -289,7 +289,7 @@ export function FontSpecimenRow({
         <button
           type="button"
           onClick={handleCopySampleClick}
-          className="inline-flex items-center gap-1.5 py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 py-2 sm:py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
           title="Copy sample text"
           aria-label={`Copy sample text for ${font.name}`}
         >
@@ -309,7 +309,7 @@ export function FontSpecimenRow({
         <button
           type="button"
           onClick={handleCopyCssClick}
-          className="inline-flex items-center gap-1.5 py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 py-2 sm:py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
           title="Copy CSS font-family rule"
           aria-label={`Copy CSS rule for ${font.name}`}
         >
@@ -329,7 +329,7 @@ export function FontSpecimenRow({
         <button
           type="button"
           onClick={handleShareClick}
-          className="inline-flex items-center gap-1.5 py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 py-2 sm:py-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer whitespace-nowrap"
           title={shared ? 'Link copied!' : `Share ${font.name}`}
           aria-label={shared ? `${font.name} link copied` : `Share ${font.name}`}
         >
@@ -350,7 +350,7 @@ export function FontSpecimenRow({
           type="button"
           onClick={handleFavoriteClick}
           aria-pressed={isFavorite}
-          className={`inline-flex items-center gap-1.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 py-2 sm:py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
             isFavorite
               ? 'text-rose-600 dark:text-rose-400'
               : 'text-zinc-500 dark:text-zinc-400 hover:text-rose-500 dark:hover:text-rose-400'
@@ -367,7 +367,7 @@ export function FontSpecimenRow({
         <button
           type="button"
           onClick={handleDownloadClick}
-          className={`inline-flex items-center gap-1.5 py-1.5 font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 py-2 sm:py-1.5 font-semibold transition-colors cursor-pointer whitespace-nowrap ${
             downloaded
               ? 'text-emerald-600 dark:text-emerald-400'
               : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 underline underline-offset-4 decoration-indigo-500/40 hover:decoration-indigo-500'

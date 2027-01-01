@@ -20,12 +20,18 @@ import { CookieBanner } from './components/CookieBanner';
 import { BackToTop } from './components/BackToTop';
 import { GlyphInspector } from './components/GlyphInspector';
 import { TYPOGRAPHY_GUIDES, TypographyGuide, getGuideBySlug } from './data/guides';
-import { downloadFontFile } from './utils/downloadFont';
+import { downloadFontFile, getActualFontFamily, getActualFontFilename, isVerifiedExactFontMatch } from './utils/downloadFont';
 
-// Map each unique fontFileUrl to its single highest-popularity canonical font page
+// Map each unique fontFileUrl to its single canonical font page.
+// Always prefer verified exact-match font records ahead of substitute/alias entries.
 const PRIMARY_FONT_BY_URL = new Map<string, Font>();
 [...FONTS_DATA]
-  .sort((a, b) => b.popularity - a.popularity)
+  .sort((a, b) => {
+    const aExact = isVerifiedExactFontMatch(a) ? 1 : 0;
+    const bExact = isVerifiedExactFontMatch(b) ? 1 : 0;
+    if (aExact !== bExact) return bExact - aExact;
+    return b.popularity - a.popularity;
+  })
   .forEach((f) => {
     if (!PRIMARY_FONT_BY_URL.has(f.fontFileUrl)) {
       PRIMARY_FONT_BY_URL.set(f.fontFileUrl, f);
@@ -119,9 +125,16 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
   let robots = 'index, follow';
 
   if (route === 'font-detail' && font) {
-    title = `${font.name} - Free Download & Live Preview | Fontora`;
-    desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
     const primaryFont = PRIMARY_FONT_BY_URL.get(font.fontFileUrl) || font;
+    const isExactMatch = isVerifiedExactFontMatch(font);
+    const actualFamily = getActualFontFamily(font);
+    const actualFilename = getActualFontFilename(font);
+    title = isExactMatch
+      ? `${font.name} - Free Download & Live Preview | Fontora`
+      : `${font.name} (${actualFamily} Substitute) - Preview | Fontora`;
+    desc = isExactMatch
+      ? font.description
+      : `${font.name} preview page. Serves the open-source substitute font ${actualFamily} (${actualFilename}, ${font.fileSize}) under the ${font.license}.`;
     canonical = `${baseUrl}/fonts/${primaryFont.slug}`;
     robots = primaryFont.slug === font.slug ? 'index, follow' : 'noindex, follow';
   } else if (route === 'guides') {
@@ -149,20 +162,20 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
     desc = 'Explore popular Urdu Nastaleeq, Arabic, Hindi, and English fonts on Fontora.';
     canonical = `${baseUrl}/popular-fonts`;
   } else if (route === 'urdu-fonts') {
-    title = 'Urdu Fonts - Download Free Jameel Noori Nastaleeq & Naskh | Fontora';
-    desc = 'Download top Urdu fonts including Jameel Noori Nastaleeq, Alvi Naskh, Gulzar, and Quranic calligraphy for professional design.';
+    title = 'Urdu Fonts - Nastaleeq, Naskh & Calligraphy Preview | Fontora';
+    desc = 'Preview and download open-source Urdu Nastaleeq, Naskh, and calligraphy fonts including Gulzar, Noto Nastaliq Urdu, Noto Naskh Arabic, and Lateef.';
     canonical = `${baseUrl}/urdu-fonts`;
   } else if (route === 'arabic-fonts') {
     title = 'Arabic Fonts - Quranic, Calligraphy & Modern Sans | Fontora';
-    desc = 'Explore premium Arabic typefaces: Amiri Quranic, Cairo, Reem Kufi, and Scheherazade with live ligature testing.';
+    desc = 'Explore open-source Arabic typefaces including Amiri, Cairo, Tajawal, Almarai, Reem Kufi, and Scheherazade New with live preview.';
     canonical = `${baseUrl}/arabic-fonts`;
   } else if (route === 'hindi-fonts') {
     title = 'Hindi Devanagari Fonts - Free Download & Live Preview | Fontora';
-    desc = 'Discover beautiful Devanagari and Hindi fonts for websites, branding, posters, and graphic design.';
+    desc = 'Discover open-source Devanagari and Hindi fonts including Noto Sans Devanagari and Poppins for websites, branding, and posters.';
     canonical = `${baseUrl}/hindi-fonts`;
   } else if (route === 'english-fonts') {
     title = 'English Fonts - Modern Serif, Sans-Serif & Display | Fontora';
-    desc = 'Collection of high-legibility English typefaces: Inter, Roboto, Playfair Display, Montserrat, and Fira Code.';
+    desc = 'Preview and download verified open-source English typefaces: Roboto, Inter, Open Sans, Lato, Montserrat, Merriweather, Lora, and Playfair Display.';
     canonical = `${baseUrl}/english-fonts`;
   } else if (route === 'roman-urdu-fonts') {
     title = 'Roman Urdu Fonts - Stylish Social Media Typography | Fontora';

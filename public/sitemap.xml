@@ -151,7 +151,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/jameel-noori-nastaleeq</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/inter-clean-sans</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -169,13 +169,43 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/open-sans-popular</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/montserrat-headline</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/lato-elegant</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/plus-jakarta-sans</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/noto-naskh-urdu-bold</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/tajawal-elegant-sans</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/source-sans-pro</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/pacifico-fun-script</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -187,7 +217,25 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/mono-code-pro</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/almarai-arabic-sans</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/noto-kufi-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/merriweather-classic-serif</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/dancing-script-handwritten</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -205,7 +253,31 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/noto-naskh-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/oswald-bold-condensed</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/caveat-handwritten</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/fira-code-mono</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/mulish-clean-sans</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -217,7 +289,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/handwriting-amber</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/raleway-stylish</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/ubuntu-modern</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -236,6 +314,36 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/noto-sans-devanagari</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/lora-elegant-serif</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/quicksand-rounded</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/josefin-sans-elegant</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/aref-ruqaa-pro</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/nunito-rounded</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -265,13 +373,19 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/rajdhani-tech-devanagari</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/space-grotesk-eng</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/noto-naskh-arabic-urdu</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/reem-kufi-ink</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/rajdhani-tech-devanagari</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -302,12 +416,6 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/geist-en</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/baghdad-diwani</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -349,7 +457,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/urdu-kids-storybook</loc>
+    <loc>https://fontora-ten.vercel.app/fonts/barlow-condensed</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -422,6 +530,18 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/great-vibes-roman-urdu</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/changa-bold-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/pt-sans</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -511,6 +631,24 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/lateef-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/lemonada-modern-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/pt-serif</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/lalezar-urdu</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -578,6 +716,12 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/fredoka-en</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/markazi-text-arabic</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -673,19 +817,19 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/reem-kufi</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/play-modern-sans</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/mirza-urdu</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/tajawal-urdu</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/aref-ruqaa-urdu</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -757,19 +901,13 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/harmattan-classic-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/gotu-elegant-devanagari</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/harmattan-urdu</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/almarai-urdu</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -907,12 +1045,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/changa-urdu</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://fontora-ten.vercel.app/fonts/fustat-arabic</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -973,19 +1105,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://fontora-ten.vercel.app/fonts/markazi-text-urdu</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://fontora-ten.vercel.app/fonts/alkalami-arabic</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/reem-kufi-ink-arabic</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -1057,6 +1177,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://fontora-ten.vercel.app/fonts/vibes-artistic-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://fontora-ten.vercel.app/fonts/jomhuria-arabic</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1100,12 +1226,6 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/cookie-en</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://fontora-ten.vercel.app/fonts/lemonada-urdu</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -1220,6 +1340,24 @@
   </url>
   <url>
     <loc>https://fontora-ten.vercel.app/fonts/oi-arabic</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/jameel-noori-nastaleeq</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/modern-urdu-headline</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://fontora-ten.vercel.app/fonts/roman-urdu-vintage-typewriter</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>

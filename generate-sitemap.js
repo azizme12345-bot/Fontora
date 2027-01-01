@@ -16,10 +16,10 @@ export const CORE_PAGES = [
   { path: 'fonts', title: 'All Fonts Directory - Urdu, Arabic, Hindi & English | Fontora', desc: 'Browse 340+ open-source and community typefaces across Urdu, Arabic, Devanagari, and Latin scripts.', priority: '0.9', changefreq: 'daily' },
   { path: 'categories', title: 'Font Categories - Nastaleeq, Naskh, Calligraphy & Display | Fontora', desc: 'Browse fonts categorized by artistic style: Nastaleeq, Naskh, Arabic Calligraphy, Serif, Sans-Serif, and Handwriting.', priority: '0.8', changefreq: 'weekly' },
   { path: 'popular-fonts', title: 'Popular Fonts - Multilingual Typefaces | Fontora', desc: 'Explore popular Urdu Nastaleeq, Arabic, Hindi, and English fonts on Fontora.', priority: '0.9', changefreq: 'daily' },
-  { path: 'urdu-fonts', title: 'Urdu Fonts - Download Free Jameel Noori Nastaleeq & Naskh | Fontora', desc: 'Download top Urdu fonts including Jameel Noori Nastaleeq, Alvi Naskh, Gulzar, and Quranic calligraphy for professional design.', priority: '0.9', changefreq: 'weekly' },
-  { path: 'arabic-fonts', title: 'Arabic Fonts - Quranic, Calligraphy & Modern Sans | Fontora', desc: 'Explore premium Arabic typefaces: Amiri Quranic, Cairo, Reem Kufi, and Scheherazade with live ligature testing.', priority: '0.9', changefreq: 'weekly' },
-  { path: 'hindi-fonts', title: 'Hindi Devanagari Fonts - Free Download & Live Preview | Fontora', desc: 'Discover beautiful Devanagari and Hindi fonts for websites, branding, posters, and graphic design.', priority: '0.8', changefreq: 'weekly' },
-  { path: 'english-fonts', title: 'English Fonts - Modern Serif, Sans-Serif & Display | Fontora', desc: 'Collection of high-legibility English typefaces: Inter, Roboto, Playfair Display, Montserrat, and Fira Code.', priority: '0.8', changefreq: 'weekly' },
+  { path: 'urdu-fonts', title: 'Urdu Fonts - Nastaleeq, Naskh & Calligraphy Preview | Fontora', desc: 'Preview and download open-source Urdu Nastaleeq, Naskh, and calligraphy fonts including Gulzar, Noto Nastaliq Urdu, Noto Naskh Arabic, and Lateef.', priority: '0.9', changefreq: 'weekly' },
+  { path: 'arabic-fonts', title: 'Arabic Fonts - Quranic, Calligraphy & Modern Sans | Fontora', desc: 'Explore open-source Arabic typefaces including Amiri, Cairo, Tajawal, Almarai, Reem Kufi, and Scheherazade New with live preview.', priority: '0.9', changefreq: 'weekly' },
+  { path: 'hindi-fonts', title: 'Hindi Devanagari Fonts - Free Download & Live Preview | Fontora', desc: 'Discover open-source Devanagari and Hindi fonts including Noto Sans Devanagari and Poppins for websites, branding, and posters.', priority: '0.8', changefreq: 'weekly' },
+  { path: 'english-fonts', title: 'English Fonts - Modern Serif, Sans-Serif & Display | Fontora', desc: 'Preview and download verified open-source English typefaces: Roboto, Inter, Open Sans, Lato, Montserrat, Merriweather, Lora, and Playfair Display.', priority: '0.8', changefreq: 'weekly' },
   { path: 'roman-urdu-fonts', title: 'Roman Urdu Fonts - Stylish Social Media Typography | Fontora', desc: 'Aesthetic, bold, and modern typography tailored for Roman Urdu quotes, Instagram reels, and YouTube thumbnails.', priority: '0.8', changefreq: 'weekly' },
   { path: 'about', title: 'About Us - Fontora Multilingual Typography Platform', desc: 'Learn about Fontora, our interactive multilingual font tester, CSS tools, and open-source licensing standards.', priority: '0.7', changefreq: 'monthly' },
   { path: 'privacy-policy', title: 'Privacy Policy - Google AdSense & User Data | Fontora', desc: "Read Fontora's Privacy Policy covering local storage, log files, third-party CDNs, and Google AdSense cookie disclosures.", priority: '0.6', changefreq: 'monthly' },
@@ -44,10 +44,16 @@ const VALID_FONTS = FONTS_DATA.filter((font) => {
   return true;
 });
 
-// Select one single canonical primary font per unique fontFileUrl for sitemap & indexing
+// Select one single canonical primary font per unique fontFileUrl for sitemap & indexing.
+// Always prefer verified exact-match font records ahead of substitute/alias entries.
 const PRIMARY_FONT_BY_URL = new Map();
 [...VALID_FONTS]
-  .sort((a, b) => b.popularity - a.popularity)
+  .sort((a, b) => {
+    const aExact = isVerifiedExactFontMatch(a) ? 1 : 0;
+    const bExact = isVerifiedExactFontMatch(b) ? 1 : 0;
+    if (aExact !== bExact) return bExact - aExact;
+    return b.popularity - a.popularity;
+  })
   .forEach((font) => {
     if (!PRIMARY_FONT_BY_URL.has(font.fontFileUrl)) {
       PRIMARY_FONT_BY_URL.set(font.fontFileUrl, font);
@@ -308,8 +314,6 @@ if (fs.existsSync(distDir)) {
     // Prerender font detail pages (canonical + index + schema only for unique primary font files)
     VALID_FONTS.forEach(font => {
       const routePath = `fonts/${font.slug}`;
-      const title = `${font.name} - Free Download & Live Preview | Fontora`;
-      const desc = `${font.description} Free download ${font.name} in ${font.fontFormat} format with interactive multi-script preview.`;
       const primary = PRIMARY_FONT_BY_URL.get(font.fontFileUrl) || font;
       const canonical = `${baseUrl}/fonts/${primary.slug}`;
       const isPrimary = primary.slug === font.slug;
@@ -317,6 +321,12 @@ if (fs.existsSync(distDir)) {
       const isExactMatch = isVerifiedExactFontMatch(font);
       const actualFamily = getActualFontFamily(font);
       const actualFilename = getActualFontFilename(font);
+      const title = isExactMatch
+        ? `${font.name} - Free Download & Live Preview | Fontora`
+        : `${font.name} (${actualFamily} Substitute) - Preview | Fontora`;
+      const desc = isExactMatch
+        ? font.description
+        : `${font.name} preview page. Serves the open-source substitute font ${actualFamily} (${actualFilename}, ${font.fileSize}) under the ${font.license}.`;
       const fontSchema = isPrimary
         ? {
             '@context': 'https://schema.org',

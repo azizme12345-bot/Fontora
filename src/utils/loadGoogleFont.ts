@@ -45,6 +45,10 @@ export function ensureGoogleFontLoaded(cssFontFamily: string): void {
 
   requestedFamilies.add(normalized);
 
+  if (document.head.querySelector(`link[data-fontora-dynamic-font="${normalized}"]`)) {
+    return;
+  }
+
   const familyQuery = encodeURIComponent(rawName).replace(/%20/g, '+');
   const link = document.createElement('link');
   link.rel = 'stylesheet';

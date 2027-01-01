@@ -66,6 +66,7 @@ export function ContactView() {
   const mailtoSubject = `[Fontora Contact] ${subject}${trimmedName ? ` - from ${trimmedName}` : ''}`;
   const fullMessageBody = `Name: ${trimmedName}\nEmail: ${trimmedEmail}\nSubject: ${subject}\n\nMessage:\n${trimmedMessage}`;
   const mailtoLink = `mailto:${contactEmail}?subject=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(fullMessageBody)}`;
+  const gmailComposeLink = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(mailtoSubject)}&body=${encodeURIComponent(fullMessageBody)}`;
 
   const handleCopyEmail = async () => {
     if (await copyText(contactEmail)) {
@@ -194,7 +195,7 @@ export function ContactView() {
               <h2>Prepare an Email Message</h2>
             </div>
             <p className="text-xs text-slate-500 dark:text-zinc-400">
-              Fontora does not send messages through a server form. Submitting below opens a pre-filled draft in your email app — or copy the text and send it via webmail.
+              Fontora runs as a static web app without a server mail endpoint. Submitting below prepares a pre-filled draft for your email app, Gmail webmail, or one-click clipboard copy — nothing is sent automatically until you press Send.
             </p>
           </div>
 
@@ -220,6 +221,15 @@ export function ContactView() {
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open Email App</span>
+                </a>
+                <a
+                  href={gmailComposeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white dark:bg-[#18181B] border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-900 dark:text-indigo-200 hover:bg-indigo-100/60 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Compose in Gmail</span>
                 </a>
                 <button
                   type="button"

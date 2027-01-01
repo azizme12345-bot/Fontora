@@ -25,9 +25,9 @@ interface HomeViewProps {
 
 const LANGUAGE_FILTERS = [
   { name: 'All', label: 'All Fonts' },
-  { name: 'Urdu', label: 'Urdu (اردو)' },
-  { name: 'Arabic', label: 'Arabic (عربي)' },
-  { name: 'Hindi', label: 'Hindi (हिन्दी)' },
+  { name: 'Urdu', label: 'Urdu' },
+  { name: 'Arabic', label: 'Arabic' },
+  { name: 'Hindi', label: 'Hindi' },
   { name: 'English', label: 'English' },
   { name: 'Roman Urdu', label: 'Roman Urdu' },
 ];
@@ -43,7 +43,7 @@ export function HomeView({
   const [selectedLanguage, setSelectedLanguage] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [customText, setCustomText] = useState<string>('');
-  const [previewSize, setPreviewSize] = useState<number>(36);
+  const previewSize = 36;
 
   const popularFonts = useMemo(
     () => fonts.filter((f) => f.isPopular || f.popularity > 90),
@@ -70,13 +70,11 @@ export function HomeView({
     );
   }, [fonts, popularFonts, selectedLanguage, searchQuery]);
 
-  const hasCustomControls =
-    searchQuery.trim() !== '' || customText.trim() !== '' || previewSize !== 36;
+  const hasCustomControls = searchQuery.trim() !== '' || customText.trim() !== '';
 
   const handleReset = () => {
     setSearchQuery('');
     setCustomText('');
-    setPreviewSize(36);
     setSelectedLanguage('All');
   };
 
@@ -108,8 +106,8 @@ export function HomeView({
         className="md:sticky md:top-[65px] z-40 bg-white/95 dark:bg-[#09090B]/95 backdrop-blur-md border-y border-zinc-200 dark:border-zinc-800/90"
         aria-label="Font search and live preview controls"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_auto] gap-3 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-2.5 items-center">
             {/* Search Input */}
             <div className="relative">
               <Search
@@ -135,26 +133,12 @@ export function HomeView({
               aria-label="Custom live preview text"
               className="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-indigo-500 focus:outline-hidden transition-colors"
             />
-
-            {/* Size Slider */}
-            <div className="flex items-center justify-between md:justify-start gap-2.5 px-3 py-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
-              <span className="tabular-nums w-9 shrink-0">{previewSize}px</span>
-              <input
-                type="range"
-                min={28}
-                max={56}
-                value={previewSize}
-                onChange={(e) => setPreviewSize(Number(e.target.value))}
-                aria-label="Font preview size"
-                className="w-full md:w-28 accent-indigo-500 cursor-pointer"
-              />
-            </div>
           </div>
 
           {/* Script Filter Tabs */}
-          <div className="flex items-center justify-between gap-3 pt-2">
+          <div className="flex items-center justify-between gap-3">
             <div
-              className="flex items-center gap-4 sm:gap-6 overflow-x-auto pb-0.5"
+              className="flex items-center gap-4 sm:gap-6 overflow-x-auto pb-0.5 touch-pan-x overscroll-x-contain"
               role="tablist"
               aria-label="Filter fonts by language"
             >
@@ -265,7 +249,7 @@ export function HomeView({
         <div className="fontora-card py-4 px-5 sm:px-6 flex flex-wrap items-center justify-around gap-4 text-xs text-zinc-800 dark:text-zinc-200">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-            <span className="font-semibold">Open-Source Licenses (SIL OFL &amp; Apache 2.0)</span>
+            <span className="font-semibold">Open-Source Licenses (SIL OFL, Apache 2.0 &amp; UFL)</span>
           </div>
           <span className="hidden sm:inline-block text-zinc-300 dark:text-zinc-700" aria-hidden="true">·</span>
           <div className="flex items-center gap-2">

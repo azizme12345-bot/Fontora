@@ -175,7 +175,9 @@ export function FontDetailView({
               <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 max-w-2xl leading-relaxed">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                 <span>
-                  <strong>File verification notice:</strong> The original font binary for <em>{font.name}</em> is not hosted here. This page previews and downloads the open-source <strong>{actualFamily}</strong> file (<code className="font-mono">{actualFilename}</code>) as a substitute. Confirm the license inside the downloaded file before commercial use.
+                  <strong>Manual review / substitute file notice:</strong> The original font binary for <em>{font.name}</em> is not hosted here. This page previews and downloads the open-source <strong>{actualFamily}</strong> file (<code className="font-mono">{actualFilename}</code>, {font.fileSize}
+                  {font.actualFileDesigner ? `, upstream designer: ${font.actualFileDesigner}` : ''}
+                  {font.actualFileLicense ? `, license: ${font.actualFileLicense}` : ''}) as a substitute. Confirm the license inside the downloaded file before commercial use.
                 </span>
               </div>
             )}

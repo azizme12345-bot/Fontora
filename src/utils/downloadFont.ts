@@ -1,4 +1,5 @@
 import { Font } from '../data/fonts';
+import { isExactFontMatch } from './fontMatch';
 
 /**
  * Extracts the real filename served by the source URL (decoded),
@@ -33,31 +34,12 @@ export function getActualFontFamily(font: Font): string {
  * underlying font file being previewed and downloaded.
  */
 export function isVerifiedExactFontMatch(font: Font): boolean {
-  const normalize = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/\[.*?\]/g, '')
-      .replace(/-(regular|bold|medium|light|italic|variable).*$/i, '')
-      .replace(/\.(ttf|otf|woff2?)$/i, '')
-      .replace(/[^a-z0-9]/g, '');
-
-  const actualFileNorm = normalize(getActualFontFilename(font));
-  const actualFamNorm = normalize(getActualFontFamily(font));
-  const nameNorm = normalize(font.name);
-
-  if (!actualFileNorm || !nameNorm) return false;
-  if (nameNorm === actualFamNorm || nameNorm === actualFileNorm) return true;
-  if (nameNorm.includes(actualFamNorm) && actualFamNorm.length >= 4) return true;
-  if (actualFamNorm.includes(nameNorm) && nameNorm.length >= 4) return true;
-
-  // Allow first significant word match for localized/styled Google font entries
-  // (e.g. "Hind Devanagari" -> "Hind", "Vazirmatn Urdu" -> "Vazirmatn")
-  const firstWord = font.name.toLowerCase().split(/\s+/)[0].replace(/[^a-z0-9]/g, '');
-  if (firstWord.length >= 4 && actualFamNorm.startsWith(firstWord)) {
-    return true;
-  }
-
-  return false;
+  return isExactFontMatch({
+    slug: font.slug,
+    name: font.name,
+    actualFamily: font.actualFileFamily || getActualFontFamily(font),
+    fontFileUrl: font.fontFileUrl,
+  });
 }
 
 /**
