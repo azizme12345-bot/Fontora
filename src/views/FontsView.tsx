@@ -8,7 +8,7 @@ interface FontsViewProps {
   favorites: string[];
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   initialLanguage?: string;
   initialCategory?: string;
   pageTitle?: string;
@@ -126,6 +126,7 @@ export function FontsView({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
+            aria-label="Sort fonts"
             className="bg-white dark:bg-[#121215] border border-slate-200 dark:border-[#27272A] rounded-lg px-3 py-2 text-xs font-semibold text-[#18181B] dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] cursor-pointer shadow-2xs"
           >
             <option value="popularity">Most Popular</option>
@@ -142,6 +143,7 @@ export function FontsView({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search fonts by name, style, or keywords"
             placeholder="Search fonts by name, style, or keywords (e.g., Nastaleeq, Amiri, Sans)..."
             className="w-full bg-transparent border border-zinc-200 dark:border-zinc-800 rounded-lg pl-12 pr-10 py-3 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
           />

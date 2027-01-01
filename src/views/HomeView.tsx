@@ -18,7 +18,7 @@ interface HomeViewProps {
   favorites: string[];
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e?: React.MouseEvent) => void;
+  onDownload: (font: Font, e?: React.MouseEvent) => Promise<boolean> | void;
   navigate: (route: string, params?: any) => void;
   onOpenSearch: () => void;
 }
@@ -98,7 +98,7 @@ export function HomeView({
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-            Test, compare, and download high-craft Urdu, Arabic, Hindi, English, and Roman Urdu fonts with instant live previews, one-click CSS snippets, and verified licenses.
+            Test, compare, and download high-craft Urdu, Arabic, Hindi, English, and Roman Urdu fonts with instant live previews, one-click CSS snippets, and open-source license info.
           </p>
         </div>
       </section>
@@ -265,7 +265,7 @@ export function HomeView({
         <div className="fontora-card py-4 px-5 sm:px-6 flex flex-wrap items-center justify-around gap-4 text-xs text-zinc-800 dark:text-zinc-200">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-            <span className="font-semibold">SIL Open Font License &amp; Free Use</span>
+            <span className="font-semibold">Open-Source Licenses (SIL OFL &amp; Apache 2.0)</span>
           </div>
           <span className="hidden sm:inline-block text-zinc-300 dark:text-zinc-700" aria-hidden="true">·</span>
           <div className="flex items-center gap-2">

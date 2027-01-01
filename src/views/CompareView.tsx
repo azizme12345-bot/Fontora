@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Font } from '../data/fonts';
 import { ensureGoogleFontLoaded } from '../utils/loadGoogleFont';
-import { ArrowLeft, Search, Sliders, Check, Copy, Download, Heart } from 'lucide-react';
+import { getActualFontFamily, isVerifiedExactFontMatch } from '../utils/downloadFont';
+import { ArrowLeft, Download, Heart } from 'lucide-react';
 
 interface CompareViewProps {
   fonts: Font[];
   favorites: string[];
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   navigate: (route: string) => void;
 }
 
@@ -145,16 +146,18 @@ export function CompareView({
               <span className="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8] uppercase">
                 {fontA.language} · {fontA.category}
               </span>
-              <h3 className="font-bold text-lg text-[#18181B] dark:text-white">
+              <h2 className="font-bold text-lg text-[#18181B] dark:text-white">
                 {fontA.name}
-              </h3>
+              </h2>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={(e) => onToggleFavorite(fontA.id, e)}
                 className="p-2 rounded-lg bg-white dark:bg-[#121215] border border-slate-200 dark:border-[#27272A] hover:bg-slate-50 cursor-pointer"
-                title="Favorite"
+                title={favorites.includes(fontA.id) ? 'Remove from favorites' : 'Save to favorites'}
+                aria-label={favorites.includes(fontA.id) ? `Remove ${fontA.name} from favorites` : `Save ${fontA.name} to favorites`}
+                aria-pressed={favorites.includes(fontA.id)}
               >
                 <Heart className={`w-4 h-4 ${favorites.includes(fontA.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-400'}`} />
               </button>
@@ -182,8 +185,11 @@ export function CompareView({
             </div>
           </div>
 
-          <div className="px-5 py-3 bg-[#FAFAFA]/60 dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272A] flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
-            <span>{fontA.designer} ({fontA.fontFormat})</span>
+          <div className="px-5 py-3 bg-[#FAFAFA]/60 dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272A] flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
+            <span className="truncate">
+              {fontA.designer} ({fontA.fontFormat})
+              {!isVerifiedExactFontMatch(fontA) ? ` · File: ${getActualFontFamily(fontA)}` : ''}
+            </span>
             <button
               type="button"
               onClick={(e) => onDownload(fontA, e)}
@@ -202,16 +208,18 @@ export function CompareView({
               <span className="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8] uppercase">
                 {fontB.language} · {fontB.category}
               </span>
-              <h3 className="font-bold text-lg text-[#18181B] dark:text-white">
+              <h2 className="font-bold text-lg text-[#18181B] dark:text-white">
                 {fontB.name}
-              </h3>
+              </h2>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={(e) => onToggleFavorite(fontB.id, e)}
                 className="p-2 rounded-lg bg-white dark:bg-[#121215] border border-slate-200 dark:border-[#27272A] hover:bg-slate-50 cursor-pointer"
-                title="Favorite"
+                title={favorites.includes(fontB.id) ? 'Remove from favorites' : 'Save to favorites'}
+                aria-label={favorites.includes(fontB.id) ? `Remove ${fontB.name} from favorites` : `Save ${fontB.name} to favorites`}
+                aria-pressed={favorites.includes(fontB.id)}
               >
                 <Heart className={`w-4 h-4 ${favorites.includes(fontB.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-400'}`} />
               </button>
@@ -239,8 +247,11 @@ export function CompareView({
             </div>
           </div>
 
-          <div className="px-5 py-3 bg-[#FAFAFA]/60 dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272A] flex items-center justify-between text-xs text-slate-500 dark:text-zinc-400">
-            <span>{fontB.designer} ({fontB.fontFormat})</span>
+          <div className="px-5 py-3 bg-[#FAFAFA]/60 dark:bg-[#18181B] border-t border-slate-200 dark:border-[#27272A] flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-zinc-400">
+            <span className="truncate">
+              {fontB.designer} ({fontB.fontFormat})
+              {!isVerifiedExactFontMatch(fontB) ? ` · File: ${getActualFontFamily(fontB)}` : ''}
+            </span>
             <button
               type="button"
               onClick={(e) => onDownload(fontB, e)}

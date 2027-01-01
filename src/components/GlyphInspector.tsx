@@ -1,27 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Font } from '../data/fonts';
-import { Check, Copy, Sliders } from 'lucide-react';
+import { Check, Sliders } from 'lucide-react';
 
 interface GlyphInspectorProps {
   font: Font;
 }
 
+function getDefaultSampleForLanguage(language: Font['language']): string {
+  switch (language) {
+    case 'Urdu':
+      return 'آ ب پ ت ٹ ث ج ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ء ی ے';
+    case 'Arabic':
+      return 'أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هو ي';
+    case 'Hindi':
+      return 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह';
+    case 'Roman Urdu':
+      return 'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9';
+    case 'English':
+    default:
+      return 'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 ! @ # $ % & * + ?';
+  }
+}
+
 export function GlyphInspector({ font }: GlyphInspectorProps) {
-  const [sampleText, setSampleText] = useState(() => {
-    switch (font.language) {
-      case 'Urdu':
-        return 'آ ب پ ت ٹ ث ج ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ء ی ے';
-      case 'Arabic':
-        return 'أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هو ي';
-      case 'Hindi':
-        return 'अ आ इ ई उ ऊ ऋ ए ऐ ओ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह';
-      case 'Roman Urdu':
-        return 'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0123456789';
-      case 'English':
-      default:
-        return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 !@#$%^&*()_+?><';
-    }
-  });
+  const [sampleText, setSampleText] = useState(() => getDefaultSampleForLanguage(font.language));
+
+  useEffect(() => {
+    setSampleText(getDefaultSampleForLanguage(font.language));
+  }, [font.language]);
 
   const [copiedChar, setCopiedChar] = useState<string | null>(null);
 
@@ -81,9 +87,10 @@ export function GlyphInspector({ font }: GlyphInspectorProps) {
         <input
           id="inspector-custom-input"
           type="text"
+          dir={isRTL ? 'rtl' : 'ltr'}
           value={sampleText}
           onChange={(e) => setSampleText(e.target.value)}
-          className="w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-[#18181B] dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5]"
+          className={`w-full bg-[#FAFAFA] dark:bg-[#09090B] border border-slate-200 dark:border-[#27272A] rounded-lg px-4 py-2.5 text-sm text-[#18181B] dark:text-zinc-100 focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] ${isRTL ? 'text-right' : 'text-left'}`}
         />
       </div>
 

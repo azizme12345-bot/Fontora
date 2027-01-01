@@ -101,16 +101,16 @@ export function AboutView() {
             <h2 className="text-xl font-bold">Font Licensing &amp; Usage Standards</h2>
           </div>
           <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300">
-            Fonts cataloged on Fontora originate from verified open-source repositories (such as the SIL Open Font License 1.1, Apache License 2.0, and Ubuntu Font License), academic calligraphy projects, and community freeware releases.
+            Fontora catalogs open-source typefaces hosted on the public Google Fonts repository (primarily under the SIL Open Font License 1.1, Apache License 2.0, and Ubuntu Font License 1.0) alongside legacy catalog entries that currently serve compatible open-source substitute files.
           </p>
           <div className="bg-[#FAFAFA] dark:bg-[#18181B] rounded-lg p-5 border border-slate-200 dark:border-[#27272A] space-y-2.5 text-sm text-slate-600 dark:text-zinc-300">
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8] shrink-0 mt-0.5" />
-              <span><strong className="text-[#18181B] dark:text-zinc-100">Open-Source Typefaces:</strong> Free for personal and commercial web, app, and print usage under their respective open licenses (e.g., SIL OFL 1.1, Apache 2.0).</span>
+              <span><strong className="text-[#18181B] dark:text-zinc-100">Open-Source Typefaces:</strong> Review the upstream repository license text (such as <code className="font-mono text-xs">OFL.txt</code> or <code className="font-mono text-xs">LICENSE.txt</code>) before commercial redistribution or embedding.</span>
             </div>
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8] shrink-0 mt-0.5" />
-              <span><strong className="text-[#18181B] dark:text-zinc-100">Community &amp; Freeware Fonts:</strong> Released for personal and general design work; please verify the specific license badge shown on each font page before commercial redistribution.</span>
+              <span><strong className="text-[#18181B] dark:text-zinc-100">Substitute Files Marked Clearly:</strong> Whenever a legacy font listing downloads a compatible open-source fallback file instead of its original binary, Fontora identifies the actual served family and filename directly on the font page.</span>
             </div>
           </div>
         </section>

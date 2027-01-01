@@ -82,7 +82,7 @@ function parseRouteFromUrl(): {
     if (foundGuide) {
       return { route: 'guide-detail', font: null, guide: foundGuide };
     }
-    return { route: 'guides', font: null, guide: null };
+    return { route: 'not-found', font: null, guide: null };
   }
   if (path === '/about' || path === '/about-us') {
     return { route: 'about', font: null, guide: null };
@@ -207,6 +207,10 @@ function updateMetadata(route: string, font: Font | null, guide: TypographyGuide
   if (ogDesc) ogDesc.setAttribute('content', desc);
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.setAttribute('content', canonical);
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if (twitterTitle) twitterTitle.setAttribute('content', title);
+  const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+  if (twitterDesc) twitterDesc.setAttribute('content', desc);
   const canonicalTag = document.querySelector('link[rel="canonical"]');
   if (canonicalTag) canonicalTag.setAttribute('href', canonical);
 }
@@ -365,12 +369,12 @@ export default function App({ initialRoute }: AppProps) {
     });
   };
 
-  const handleDownloadFont = (font: Font, e?: React.MouseEvent) => {
+  const handleDownloadFont = (font: Font, e?: React.MouseEvent): Promise<boolean> => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
-    downloadFontFile(font, showToast);
+    return downloadFontFile(font, showToast);
   };
 
   const showToast = (msg: string) => {
@@ -451,7 +455,7 @@ export default function App({ initialRoute }: AppProps) {
             onDownload={handleDownloadFont}
             initialLanguage="Urdu"
             pageTitle="Urdu Fonts Collection"
-            pageSubtitle="Free download authentic Nastaleeq, Naskh, and Urdu calligraphic typefaces."
+            pageSubtitle="Browse and download open-source Nastaleeq, Naskh, and Urdu calligraphic typefaces."
             pageDetail="Nastaleeq, Naskh, and calligraphy fonts for Urdu text. Nastaleeq fonts suit poetry, quotes, and headings, while Naskh fonts are better for longer reading text. Preview each font with a full Urdu sentence, because letter shapes and joins look different from one font to another."
           />
         )}

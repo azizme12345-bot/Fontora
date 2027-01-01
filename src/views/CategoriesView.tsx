@@ -57,10 +57,11 @@ export function CategoriesView({ fonts, navigate }: CategoriesViewProps) {
                 {categories.map((cat) => {
                   const catCount = langFonts.filter((f) => f.category === cat).length;
                   return (
-                    <div
+                    <button
                       key={cat}
+                      type="button"
                       onClick={() => navigate('fonts', { language: lang, category: cat })}
-                      className="group bg-[#FAFAFA] dark:bg-[#18181B] hover:bg-white dark:hover:bg-[#18181B] p-5 rounded-lg border border-slate-200 dark:border-[#27272A] hover:border-[#4F46E5]/60 cursor-pointer transition-all duration-150 hover:-translate-y-0.5 flex flex-col justify-between shadow-2xs"
+                      className="text-left group bg-[#FAFAFA] dark:bg-[#18181B] hover:bg-white dark:hover:bg-[#18181B] p-5 rounded-lg border border-slate-200 dark:border-[#27272A] hover:border-[#4F46E5]/60 cursor-pointer transition-all duration-150 hover:-translate-y-0.5 flex flex-col justify-between shadow-2xs"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
@@ -80,7 +81,7 @@ export function CategoriesView({ fonts, navigate }: CategoriesViewProps) {
                         <span>View collection</span>
                         <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>

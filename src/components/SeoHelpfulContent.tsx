@@ -26,7 +26,7 @@ export function SeoHelpfulContent() {
               Clear &amp; Open Licensing
             </h3>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Every font lists its license clearly so you know right away whether it fits personal artwork, client branding, websites, or published print work.
+              Each font lists its upstream license summary and source file so you can check the included license terms before using it in personal, client, web, or print projects.
             </p>
           </article>
 

@@ -5,16 +5,20 @@ interface CookieBannerProps {
   navigate: (route: string) => void;
 }
 
-const CONSENT_KEY = 'fontora_cookie_notice_v1';
+const NOTICE_KEY = 'fontora_privacy_notice_dismissed_v2';
 
+/**
+ * Informational privacy notice only — NOT a Google-certified CMP or IAB TCF banner.
+ * EEA/UK/Switzerland & US state ad consent must be configured via Google AdSense
+ * Privacy & Messaging in the AdSense dashboard.
+ */
 export function CookieBanner({ navigate }: CookieBannerProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      const saved = localStorage.getItem(CONSENT_KEY);
-      if (!saved) {
+      if (!localStorage.getItem(NOTICE_KEY)) {
         setVisible(true);
       }
     } catch {
@@ -22,9 +26,9 @@ export function CookieBanner({ navigate }: CookieBannerProps) {
     }
   }, []);
 
-  const handleDismiss = (choice: 'accepted' | 'essential') => {
+  const handleClose = () => {
     try {
-      localStorage.setItem(CONSENT_KEY, choice);
+      localStorage.setItem(NOTICE_KEY, '1');
     } catch {
       // Ignore storage restrictions
     }
@@ -36,7 +40,7 @@ export function CookieBanner({ navigate }: CookieBannerProps) {
   return (
     <div
       role="region"
-      aria-label="Privacy and cookie notice"
+      aria-label="Privacy information notice"
       className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-40 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-2xl"
     >
       <div className="flex items-start gap-3">
@@ -45,7 +49,7 @@ export function CookieBanner({ navigate }: CookieBannerProps) {
         </div>
         <div className="flex-1 space-y-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
           <p>
-            Fontora saves favorites and theme preferences in your browser, and uses Google AdSense cookies to keep this library free.{' '}
+            This site stores favorites and theme preferences in your browser and loads third-party services including Google AdSense and Google Fonts. Read our{' '}
             <a
               href="/privacy-policy"
               onClick={(e) => {
@@ -56,27 +60,21 @@ export function CookieBanner({ navigate }: CookieBannerProps) {
             >
               Privacy Policy
             </a>
+            {' '}for details.
           </p>
           <div className="flex items-center gap-2 pt-0.5">
             <button
               type="button"
-              onClick={() => handleDismiss('accepted')}
-              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors cursor-pointer"
+              onClick={handleClose}
+              className="px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-white dark:text-zinc-950 font-semibold transition-colors cursor-pointer"
             >
-              Got it
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDismiss('essential')}
-              className="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-200 font-semibold transition-colors cursor-pointer"
-            >
-              Dismiss
+              Close notice
             </button>
           </div>
         </div>
         <button
           type="button"
-          onClick={() => handleDismiss('essential')}
+          onClick={handleClose}
           className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer shrink-0"
           aria-label="Close privacy notice"
         >

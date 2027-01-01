@@ -22,7 +22,7 @@ export function Footer({ navigate }: FooterProps) {
               </span>
             </a>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xs">
-              An open-source typography resource offering curated Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live testing and verified licenses.
+              An open-source typography resource offering curated Urdu, Arabic, Hindi, English, and Roman Urdu fonts with live testing and open-source license info.
             </p>
           </div>
 

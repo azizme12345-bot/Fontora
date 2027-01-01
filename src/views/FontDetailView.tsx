@@ -4,6 +4,7 @@ import { FontCard } from '../components/FontCard';
 import { GlyphInspector } from '../components/GlyphInspector';
 import { getRichFontDetailContent } from '../utils/fontDetailsContent';
 import { ensureGoogleFontLoaded } from '../utils/loadGoogleFont';
+import { getActualFontFilename, getActualFontFamily, isVerifiedExactFontMatch } from '../utils/downloadFont';
 import {
   Heart,
   Download,
@@ -22,6 +23,8 @@ import {
   Code2,
   CheckCircle2,
   Briefcase,
+  AlertCircle,
+  ExternalLink,
 } from 'lucide-react';
 
 interface FontDetailViewProps {
@@ -30,7 +33,7 @@ interface FontDetailViewProps {
   isFavorite: boolean;
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   navigate: (route: string) => void;
 }
 
@@ -123,13 +126,18 @@ export function FontDetailView({
     }
   };
 
-  const handleDownload = (e: React.MouseEvent) => {
-    setDownloaded(true);
-    onDownload(font, e);
-    setTimeout(() => setDownloaded(false), 2500);
+  const handleDownload = async (e: React.MouseEvent) => {
+    const result = await onDownload(font, e);
+    if (result !== false) {
+      setDownloaded(true);
+      setTimeout(() => setDownloaded(false), 2500);
+    }
   };
 
   const isRTL = font.language === 'Urdu' || font.language === 'Arabic';
+  const actualFilename = getActualFontFilename(font);
+  const actualFamily = getActualFontFamily(font);
+  const isExactMatch = isVerifiedExactFontMatch(font);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
@@ -163,6 +171,28 @@ export function FontDetailView({
             <p className="text-slate-600 dark:text-zinc-300 text-base max-w-2xl leading-relaxed">
               {font.description}
             </p>
+            {!isExactMatch && (
+              <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 max-w-2xl leading-relaxed">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                <span>
+                  <strong>File verification notice:</strong> The original font binary for <em>{font.name}</em> is not hosted here. This page previews and downloads the open-source <strong>{actualFamily}</strong> file (<code className="font-mono">{actualFilename}</code>) as a substitute. Confirm the license inside the downloaded file before commercial use.
+                </span>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-zinc-400 pt-1">
+              <span>
+                Served file: <code className="font-mono text-zinc-700 dark:text-zinc-200">{actualFilename}</code>
+              </span>
+              <a
+                href={font.fontFileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#4F46E5] dark:text-[#818CF8] hover:underline font-medium"
+              >
+                <span>Source file URL</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
           </div>
 
           {/* Action Buttons */}

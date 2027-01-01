@@ -7,7 +7,7 @@ interface FavoritesViewProps {
   favorites: string[];
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   navigate: (route: string) => void;
 }
 
@@ -59,7 +59,7 @@ export function FavoritesView({
             <Heart className="w-8 h-8" />
           </div>
           <div className="space-y-2 max-w-md mx-auto">
-            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">No favorite fonts yet</h3>
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">No favorite fonts yet</h2>
             <p className="text-zinc-500 dark:text-zinc-400 text-sm">
               Click Save on any font while browsing to keep it here for quick comparison and downloading.
             </p>

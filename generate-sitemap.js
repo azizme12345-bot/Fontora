@@ -5,6 +5,7 @@ import { renderToString } from 'react-dom/server';
 import App from './src/App.tsx';
 import { FONTS_DATA } from './src/data/fonts.ts';
 import { TYPOGRAPHY_GUIDES } from './src/data/guides.ts';
+import { getActualFontFamily, getActualFontFilename, isVerifiedExactFontMatch } from './src/utils/downloadFont.ts';
 
 const baseUrl = 'https://fontora-ten.vercel.app';
 
@@ -313,6 +314,9 @@ if (fs.existsSync(distDir)) {
       const canonical = `${baseUrl}/fonts/${primary.slug}`;
       const isPrimary = primary.slug === font.slug;
       const robots = isPrimary ? 'index, follow' : 'noindex, follow';
+      const isExactMatch = isVerifiedExactFontMatch(font);
+      const actualFamily = getActualFontFamily(font);
+      const actualFilename = getActualFontFilename(font);
       const fontSchema = isPrimary
         ? {
             '@context': 'https://schema.org',
@@ -327,12 +331,15 @@ if (fs.existsSync(distDir)) {
               },
               {
                 '@type': 'SoftwareApplication',
-                name: font.name,
+                name: isExactMatch ? font.name : actualFamily,
+                ...(isExactMatch ? {} : { alternateName: font.name }),
                 applicationCategory: 'DesignApplication',
                 operatingSystem: 'Windows, macOS, Linux, Android, iOS',
-                description: font.description,
+                description: isExactMatch
+                  ? font.description
+                  : `${font.description} Note: This page serves the open-source substitute font ${actualFamily} (${actualFilename}).`,
                 url: canonical,
-                creator: { '@type': 'Organization', name: font.designer },
+                ...(isExactMatch ? { creator: { '@type': 'Organization', name: font.designer } } : {}),
                 license: font.license,
                 offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
               },

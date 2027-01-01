@@ -17,7 +17,7 @@ interface FontCardProps {
   isFavorite: boolean;
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   customPreviewText?: string;
   previewSize?: number;
 }
@@ -117,12 +117,14 @@ export function FontCard({
     onToggleFavorite(font.id, e);
   };
 
-  const handleDownloadClick = (e: React.MouseEvent) => {
+  const handleDownloadClick = async (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    setDownloaded(true);
-    onDownload(font, e);
-    setTimeout(() => setDownloaded(false), 2500);
+    const result = await onDownload(font, e);
+    if (result !== false) {
+      setDownloaded(true);
+      setTimeout(() => setDownloaded(false), 2500);
+    }
   };
 
   const handleShareClick = async (e: React.MouseEvent) => {

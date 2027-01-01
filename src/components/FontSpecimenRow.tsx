@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Font } from '../data/fonts';
 import { ensureGoogleFontLoaded } from '../utils/loadGoogleFont';
+import { getActualFontFamily, isVerifiedExactFontMatch } from '../utils/downloadFont';
 import { Heart, Download, Check, Share2, Copy, Code2 } from 'lucide-react';
 
 interface FontSpecimenRowProps {
@@ -8,7 +9,7 @@ interface FontSpecimenRowProps {
   isFavorite: boolean;
   onToggleFavorite: (fontId: string, e: React.MouseEvent) => void;
   onSelectFont: (font: Font) => void;
-  onDownload: (font: Font, e: React.MouseEvent) => void;
+  onDownload: (font: Font, e: React.MouseEvent) => Promise<boolean> | void;
   customPreviewText?: string;
   previewSize?: number;
 }
@@ -24,11 +25,6 @@ function getShortLicense(license: string): string {
   if (lower.includes('crulp')) return 'CRULP Open';
   if (lower.includes('community')) return 'Community License';
   return license.split('(')[0].trim().slice(0, 18);
-}
-
-function formatDownloads(count: number): string {
-  if (!Number.isFinite(count) || count < 0) return '0';
-  return count.toLocaleString('en-US');
 }
 
 async function copyTextSafely(text: string): Promise<boolean> {
@@ -105,6 +101,8 @@ export function FontSpecimenRow({
   const isHindi = !trimmedCustom && font.language === 'Hindi';
   const detailUrl = `/fonts/${font.slug}`;
   const shortLicense = getShortLicense(font.license);
+  const actualFamily = getActualFontFamily(font);
+  const isExactMatch = isVerifiedExactFontMatch(font);
 
   const handleRowClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -117,12 +115,14 @@ export function FontSpecimenRow({
     onToggleFavorite(font.id, e);
   };
 
-  const handleDownloadClick = (e: React.MouseEvent) => {
+  const handleDownloadClick = async (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
-    setDownloaded(true);
-    onDownload(font, e);
-    setTimeout(() => setDownloaded(false), 2500);
+    const result = await onDownload(font, e);
+    if (result !== false) {
+      setDownloaded(true);
+      setTimeout(() => setDownloaded(false), 2500);
+    }
   };
 
   const handleShareClick = async (e: React.MouseEvent) => {
@@ -269,12 +269,16 @@ export function FontSpecimenRow({
         <span className="tabular-nums">
           {font.weights.length} {font.weights.length === 1 ? 'style' : 'styles'}
         </span>
-        <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">
-          ·
-        </span>
-        <span className="tabular-nums font-medium text-zinc-700 dark:text-zinc-300">
-          {formatDownloads(font.downloadCount)} downloads
-        </span>
+        {!isExactMatch && (
+          <>
+            <span className="text-zinc-300 dark:text-zinc-700" aria-hidden="true">
+              ·
+            </span>
+            <span title={`Served using open-source ${actualFamily} file`}>
+              File: {actualFamily}
+            </span>
+          </>
+        )}
       </p>
 
       {/* Subtle Unboxed Inline Actions */}
