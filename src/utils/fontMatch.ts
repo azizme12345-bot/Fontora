@@ -12,6 +12,17 @@ const VERIFIED_ALIAS_SLUGS: Record<string, string> = {
   'dm-serif-roman-urdu': 'dmserifdisplay',
   'source-sans-pro': 'sourcesans3',
   'oi-arabic': 'oi',
+  'playfair-roman-elite': 'playfairdisplay',
+  'bebas-neue-roman-urdu': 'bebasneue',
+  'cormorant-roman-urdu': 'cormorantgaramond',
+  'instrument-serif-roman-urdu': 'instrumentserif',
+  'abril-roman-urdu': 'abrilfatface',
+  'kaushan-roman-urdu': 'kaushanscript',
+  'russo-one-roman-urdu': 'russoone',
+  'archivo-black-roman-urdu': 'archivoblack',
+  'shadows-roman-urdu': 'shadowsintolight',
+  'amatic-roman-urdu': 'amaticsc',
+  'bodoni-roman-urdu': 'bodonimoda',
 };
 
 function normalizeFontToken(value: string): string {

@@ -89,6 +89,65 @@ export function CategoriesView({ fonts, navigate }: CategoriesViewProps) {
           );
         })}
       </div>
+
+      {/* Editorial Guide to Font Categories */}
+      <section className="fontora-card p-6 sm:p-8 space-y-6">
+        <div className="space-y-2 border-b border-slate-100 dark:border-[#27272A] pb-4">
+          <h2 className="text-2xl font-bold text-[#18181B] dark:text-white tracking-tight">
+            Understanding Font Categories &amp; Where to Use Them
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-w-4xl">
+            Choosing the right typeface begins with understanding the visual category behind it. Every script family carries its own reading rhythm, emotional tone, and technical behavior across print, desktop screens, and mobile devices. Browsing by category helps designers, students, publishers, and content creators shortlist fonts that actually fit the purpose of a project instead of picking solely by decorative appearance.
+          </p>
+        </div>
+
+        <div className="space-y-5 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Serif Fonts for Authority &amp; Editorial Reading
+            </h3>
+            <p>
+              Serif typefaces feature small finishing strokes at the ends of major letter stems. Those subtle guides create a classic, trustworthy tone that has anchored books, newspapers, academic journals, and print magazines for centuries. On modern digital displays, sturdy book serifs excel in long-form articles and essays, while high-contrast display serifs elevate luxury packaging, fashion mastheads, wedding invitations, and hero titles.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Sans-Serif Fonts for Interfaces, Web &amp; Mobile Clarity
+            </h3>
+            <p>
+              Sans-serif typefaces remove decorative strokes in favor of clean, open letterforms. Because their silhouettes stay crisp even at small pixel sizes, sans-serif fonts are the standard choice for websites, SaaS dashboards, mobile apps, navigation menus, form labels, and e-commerce product pages. Geometric sans-serifs convey a bold, contemporary brand feel, while humanist and neo-grotesque styles maximize readability across dense paragraphs and bilingual interfaces.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Urdu Calligraphy, Nastaleeq &amp; Naskh
+            </h3>
+            <p>
+              Urdu typography splits broadly into expressive diagonal calligraphy and structured horizontal text styles. Traditional Nastaleeq cascades gracefully from right to left and remains the beloved choice for poetry anthologies, cultural banners, book covers, posters, and literary headlines. Naskh keeps letters aligned along a steady horizontal baseline with generous spacing, making it much easier to scan on smartphones, websites, tables, and mixed Urdu-English documents. Ornate Urdu calligraphy and Islamic script categories are best reserved for ceremonial headers, certificates, greeting cards, and short display titles rather than body text.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Arabic Calligraphy, Hindi Devanagari &amp; Roman Urdu
+            </h3>
+            <p>
+              Arabic categories range from vocalized Quranic Naskh—designed to position vowel marks accurately—to angular Kufi lettering for architectural logos and flowing Ruqaa or Diwani scripts for artistic titles. Modern geometric Arabic sans-serifs bridge cultural warmth with crisp UI legibility. In Hindi Devanagari typography, selecting a balanced category ensures upper and lower vowel signs (matras) remain clear around the continuous shirorekha top bar. Meanwhile, Roman Urdu categories focus on bold, high-legibility Latin faces tailored for Instagram Reels, YouTube thumbnails, quote cards, and fast-scrolling social feeds.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Display, Handwriting, Slab Serif &amp; Monospace Styles
+            </h3>
+            <p>
+              Specialized categories solve targeted creative needs. Display and Slab Serif typefaces command immediate attention on posters, packaging, and event banners, while Handwriting and script fonts add a personal, human touch to invitations, cafe menus, and social stickers. Monospace fonts give every character equal horizontal width, making them essential for code blocks, documentation, technical tables, and tabular numbers. For polished results, limit most designs to one expressive headline category paired with one neutral reading category, and always confirm the license terms on each font page before publishing commercial work.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

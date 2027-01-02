@@ -136,6 +136,72 @@ export function GuidesView({ navigate }: GuidesViewProps) {
           Suggest a Topic
         </button>
       </section>
+
+      {/* Practical Foundations Overview */}
+      <section className="fontora-card p-6 sm:p-8 space-y-6">
+        <div className="space-y-2 border-b border-slate-100 dark:border-[#27272A] pb-4">
+          <h2 className="text-2xl font-bold text-[#18181B] dark:text-white tracking-tight">
+            Core Essentials: Installing Fonts, Web Usage &amp; Typography Basics
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-w-4xl">
+            Good typography turns raw text into clear, welcoming communication. Whether you are preparing a printed brochure, editing short-form videos on a smartphone, or launching a multilingual website, following a reliable setup workflow saves hours of troubleshooting and keeps every script rendering smoothly across devices.
+          </p>
+        </div>
+
+        <div className="space-y-5 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Installing Custom Fonts on Desktop &amp; Mobile Devices
+            </h3>
+            <p>
+              Most downloadable font packages arrive as TrueType (TTF) or OpenType (OTF) files. On Windows 10 and 11, extract any compressed archive first, right-click the font file, and choose Install for all users so applications like Microsoft Word, Adobe Photoshop, and Premiere Pro detect it reliably. On macOS, double-click the file to preview its glyphs inside Apple Font Book and confirm installation. On Android, apps such as PixelLab, CapCut, and InShot import TTF files directly from your Downloads folder through their built-in custom font pickers. Always restart open design editors after adding new typefaces, because desktop software caches font lists at launch.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Using Fonts on Websites Without Hurting Speed
+            </h3>
+            <p>
+              When embedding fonts on a website, load only the weights your layout genuinely needs—typically Regular, Medium or SemiBold, and Bold. In CSS, declare your typeface using{' '}
+              <code className="font-mono text-xs bg-[#FAFAFA] dark:bg-[#18181B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-[#27272A]">
+                @font-face
+              </code>{' '}
+              with{' '}
+              <code className="font-mono text-xs bg-[#FAFAFA] dark:bg-[#18181B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-[#27272A]">
+                font-display: swap
+              </code>{' '}
+              so visitors can read text immediately while custom files download in the background. Serve compressed WOFF2 files ahead of TTF when self-hosting, and apply{' '}
+              <code className="font-mono text-xs bg-[#FAFAFA] dark:bg-[#18181B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-[#27272A]">
+                unicode-range
+              </code>{' '}
+              rules so pages only download character subsets for scripts actually displayed on screen. For Urdu and Arabic content, explicitly set{' '}
+              <code className="font-mono text-xs bg-[#FAFAFA] dark:bg-[#18181B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-[#27272A]">
+                dir=&quot;rtl&quot;
+              </code>{' '}
+              along with accurate language tags (<code className="font-mono text-xs">lang=&quot;ur&quot;</code>, <code className="font-mono text-xs">lang=&quot;ar&quot;</code>, or <code className="font-mono text-xs">lang=&quot;hi&quot;</code>) so browsers apply authentic ligature shaping and bidi ordering.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Fundamental Principles of Clean Typography
+            </h3>
+            <p>
+              Strong layouts rely on clear visual hierarchy, balanced spacing, and restrained contrast. Establish distinct size and weight steps between headings, subheadings, and body copy so readers can scan effortlessly. Keep body line length comfortable—roughly 50 to 75 characters on desktop screens—and calibrate line height to match the script. Latin sans-serif paragraphs read smoothly around 1.5 to 1.65, Hindi Devanagari benefits from 1.6 to 1.75 to clear upper and lower vowel marks, horizontal Arabic or Urdu Naskh works best near 1.75 to 1.9, and cascading Urdu Nastaleeq needs 2.0 to 2.5 to prevent overlapping lines. Equally important, always keep letter-spacing strictly at zero for Urdu, Arabic, and Devanagari so connected cursive strokes and the Hindi shirorekha bar never break apart.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Testing Contrast, Devices &amp; Licensing Before Publishing
+            </h3>
+            <p>
+              Before finalizing any client deliverable or publishing a web page, preview real sentences containing numbers, punctuation, and mixed English terms on both bright desktop monitors and smaller mobile phones. Verify strong foreground-to-background contrast so captions stay effortless to read in daylight. Finally, check the upstream license file (such as SIL Open Font License 1.1, Apache License 2.0, or Ubuntu Font License 1.0) bundled with your chosen typeface to confirm permitted personal, commercial, and embedding uses.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

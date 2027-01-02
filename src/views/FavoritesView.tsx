@@ -87,6 +87,60 @@ export function FavoritesView({
           ))}
         </div>
       )}
+
+      {/* How to Organize Projects with Saved Favorites */}
+      <section className="fontora-card p-6 sm:p-8 space-y-6">
+        <div className="space-y-2 border-b border-slate-100 dark:border-[#27272A] pb-4">
+          <h2 className="text-2xl font-bold text-[#18181B] dark:text-white tracking-tight">
+            How Saved Favorites Help You Organize Design Projects
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed max-w-4xl">
+            When exploring hundreds of Urdu, Arabic, Hindi, English, and Roman Urdu typefaces, downloading every promising font immediately quickly clutters your computer and slows down creative decisions. Using Favorites lets you curate a calm, focused shortlist directly in your browser before committing to final files.
+          </p>
+        </div>
+
+        <div className="space-y-5 text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Build a Clean Shortlist Before Downloading
+            </h3>
+            <p>
+              As you browse language directories or category pages, click Save on any typeface that matches the mood of your project—whether you are designing a poetry book cover, a bilingual news portal, a wedding card, or a YouTube thumbnail series. Bookmarking candidates keeps your exploration organized without filling your downloads folder with unused font binaries. Once you finish browsing, return to this page to review all of your shortlisted styles in one consistent vertical view.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Compare Mood, Weight &amp; Script Harmony
+            </h3>
+            <p>
+              Seeing your saved favorites stacked directly below each other makes it easy to spot visual differences that disappear when jumping between separate tabs. Check which Urdu Nastaleeq or Arabic Naskh face maintains the cleanest baseline, confirm whether Hindi vowel marks remain clear, and see how candidate English headings balance beside regional scripts. From any saved row, you can copy sample text, grab the ready-to-use CSS rule, open the detailed font page to inspect licensing and file notes, or download only the final winners.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Keep Multi-Project Workflows Tidy &amp; Repeatable
+            </h3>
+            <p>
+              Designers and social media managers often juggle several brand identities at once. After selecting the final pair of fonts for a client or campaign, remove older trial bookmarks so your Favorites page stays focused on active work. Pairing your shortlist with a simple project checklist—listing the chosen font names, served filenames, weights, and CSS snippets—makes future revisions faster and helps teammates install the exact same typeface files without guesswork.
+            </p>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-base font-bold text-[#18181B] dark:text-white">
+              Private Local Storage &amp; Quick Backup Tips
+            </h3>
+            <p>
+              Fontora requires no account, login, or cloud profile to save favorites. Every bookmark is stored privately inside your current browser&apos;s{' '}
+              <code className="font-mono text-xs bg-[#FAFAFA] dark:bg-[#18181B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-[#27272A]">
+                localStorage
+              </code>{' '}
+              on this device and is never uploaded to a Fontora server. Because local storage stays tied to a single browser, switching devices, opening an incognito window, or clearing site data will reset your list. Whenever you finish a shortlist for an important client project, download your chosen font files along with their original upstream license notices and keep a quick copy of the font links inside your project folder.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -63,15 +63,39 @@ export async function downloadFontFile(
   }
 
   try {
-    const response = await fetch(font.fontFileUrl, {
-      method: 'GET',
-      mode: 'cors',
-    });
+    const candidateUrls = [font.fontFileUrl];
+    const ghPrefix = 'https://cdn.jsdelivr.net/gh/google/fonts@main/';
+    if (font.fontFileUrl.startsWith(ghPrefix)) {
+      candidateUrls.push(
+        font.fontFileUrl.replace(ghPrefix, 'https://raw.githubusercontent.com/google/fonts/main/')
+      );
+    }
 
-    if (!response.ok) {
+    let response: Response | null = null;
+    let lastStatus = 0;
+
+    for (const candidateUrl of candidateUrls) {
+      try {
+        const res = await fetch(candidateUrl, {
+          method: 'GET',
+          mode: 'cors',
+        });
+        if (res.ok) {
+          response = res;
+          break;
+        }
+        lastStatus = res.status;
+      } catch {
+        // Try next mirror URL if network/CORS blocked
+      }
+    }
+
+    if (!response) {
       if (onNotify) {
         onNotify(
-          `Download unavailable (HTTP ${response.status}) for ${filename}. Please try again later or report it via Contact Us.`
+          lastStatus
+            ? `Download unavailable (HTTP ${lastStatus}) for ${filename}. Please try again later or report it via Contact Us.`
+            : `Download unavailable for ${filename}. Please try again later or report it via Contact Us.`
         );
       }
       return false;
